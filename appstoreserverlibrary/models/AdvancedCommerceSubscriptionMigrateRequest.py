@@ -7,9 +7,7 @@ import attr
 
 from .AdvancedCommerceRequest import AdvancedCommerceRequest
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
-from .AdvancedCommerceSubscriptionMigrateDescriptors import AdvancedCommerceSubscriptionMigrateDescriptors
 from .AdvancedCommerceSubscriptionMigrateItem import AdvancedCommerceSubscriptionMigrateItem
-from .AdvancedCommerceSubscriptionMigrateRenewalItem import AdvancedCommerceSubscriptionMigrateRenewalItem
 from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
@@ -26,13 +24,6 @@ class AdvancedCommerceSubscriptionMigrateRequest(AdvancedCommerceRequest):
     The metadata to include in server requests.
 
     https://developer.apple.com/documentation/advancedcommerceapi/requestinfo
-    """
-
-    descriptors: AdvancedCommerceSubscriptionMigrateDescriptors = attr.ib(kw_only=True, validator=validate_not_none)
-    """
-    The description and display name of the subscription to migrate to that you manage.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigratedescriptors
     """
 
     items: List[AdvancedCommerceSubscriptionMigrateItem] = attr.ib(kw_only=True, validator=HelperValidationUtils.items_validator)
@@ -56,11 +47,25 @@ class AdvancedCommerceSubscriptionMigrateRequest(AdvancedCommerceRequest):
     https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """
 
-    renewalItems: Optional[List[AdvancedCommerceSubscriptionMigrateRenewalItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    description: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.description_validator))
+    """
+    A string you provide that describes a SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/description
+    """
+
+    displayName: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.display_name_validator))
+    """
+    A string with a product name that you can localize and is suitable for display to customers.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/displayname
+    """
+
+    renewalItems: Optional[List[AdvancedCommerceSubscriptionMigrateItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
     """
     An optional array of subscription items that represents the items that renew at the next renewal period, if they differ from items.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigraterenewalitem
+    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitem
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)

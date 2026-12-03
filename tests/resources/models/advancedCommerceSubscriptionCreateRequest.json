@@ -1,28 +1,61 @@
 {
   "currency": "USD",
-  "descriptors": {
-    "description": "description",
-    "displayName": "display name"
-  },
+  "displayName": "display name",
   "items": [
     {
       "SKU": "sku",
       "description": "description",
       "displayName": "display name",
-      "price": 20000
+      "seatPriceTiers": [
+        {
+          "maximumSeatQuantity": 5,
+          "price": 20000
+        },
+        {
+          "price": 15000
+        }
+      ],
+      "finalQuantity": 3,
+      "offer": {
+        "period": "P1M",
+        "periodCount": 2,
+        "price": 10000
+      },
+      "partners": [
+        {
+          "id": "partner-1",
+          "name": "Partner One"
+        }
+      ]
     },
     {
-      "SKU": "sku",
+      "SKU": "bundleSku",
       "description": "description",
       "displayName": "display name",
-      "price": 30000
+      "price": 30000,
+      "taxCode": "itemTaxCode",
+      "period": "P1Y",
+      "previousTransactionId": "transactionId",
+      "isUnbundleable": false,
+      "bundleItems": [
+        {
+          "SKU": "bundleItemSku",
+          "description": "bundle item description",
+          "displayName": "bundle item",
+          "price": 15000,
+          "taxCode": "bundleItemTaxCode",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.bundle.item",
+          "previousTransactionId": "bundleItemTransactionId"
+        }
+      ]
     }
   ],
   "period": "P1M",
+  "principalAppAppleId": 9876543210,
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440001"
   },
   "taxCode": "taxCode",
-  "storefront": "USA",
-  "previousTransactionId": "transactionId"
+  "storefront": "USA"
 }

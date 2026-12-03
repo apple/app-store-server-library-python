@@ -6,6 +6,7 @@ from uuid import UUID
 from attr import define
 import attr
 
+from .AdditionalTransactionReason import AdditionalTransactionReason
 from .AdvancedCommerceTransactionInfo import AdvancedCommerceTransactionInfo
 from .BillingPlanType import BillingPlanType
 from .Environment import Environment
@@ -16,6 +17,7 @@ from .OfferType import OfferType
 from .RevocationReason import RevocationReason
 from .RevocationType import RevocationType
 from .TransactionCommitmentInfo import TransactionCommitmentInfo
+from .TransactionMultiSeatInfo import TransactionMultiSeatInfo
 from .TransactionReason import TransactionReason
 from .Type import Type
 
@@ -25,6 +27,18 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
     A decoded payload that contains transaction information.
 
     https://developer.apple.com/documentation/appstoreserverapi/jwstransactiondecodedpayload
+    """
+
+    additionalTransactionReason: Optional[AdditionalTransactionReason] = AdditionalTransactionReason.create_main_attr('rawAdditionalTransactionReason', kw_only=True)
+    """
+    The reason that more than one transaction represents the subscription period.
+
+    https://developer.apple.com/documentation/appstoreserverapi/additionaltransactionreason
+    """
+
+    rawAdditionalTransactionReason: Optional[str] = AdditionalTransactionReason.create_raw_attr('additionalTransactionReason')
+    """
+    See additionalTransactionReason
     """
 
     appAccountToken: Optional[UUID] = attr.ib(default=None, kw_only=True)
@@ -48,11 +62,30 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/bundleid
     """
 
+    billingPlanType: Optional[BillingPlanType] = BillingPlanType.create_main_attr('rawBillingPlanType', kw_only=True)
+    """
+    The billing plan of the subscription purchase, either billed up front or billed monthly with a 12-month commitment.
+
+    https://developer.apple.com/documentation/appstoreserverapi/billingplantype
+    """
+
+    rawBillingPlanType: Optional[str] = BillingPlanType.create_raw_attr('billingPlanType')
+    """
+    See billingPlanType
+    """
+
     currency: Optional[str] = attr.ib(default=None, kw_only=True)
     """
     The three-letter ISO 4217 currency code associated with the price parameter.
 
     https://developer.apple.com/documentation/appstoreserverapi/currency
+    """
+
+    commitmentInfo: Optional[TransactionCommitmentInfo] = attr.ib(default=None, kw_only=True)
+    """
+    Information about the commitment, such as the current billing period and when the commitment expires, for a monthly subscription with a 12-month commitment.
+
+    https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo
     """
 
     environment: Optional[Environment] = Environment.create_main_attr('rawEnvironment', kw_only=True)
@@ -76,7 +109,7 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
 
     inAppOwnershipType: Optional[InAppOwnershipType] = InAppOwnershipType.create_main_attr('rawInAppOwnershipType', kw_only=True)
     """
-    A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing, an organization, or a group.
+    A string that describes whether the transaction was purchased by the customer, was assigned to them by an organization or group, or is available to them through Family Sharing.
 
     https://developer.apple.com/documentation/appstoreserverapi/inappownershiptype
     """
@@ -91,6 +124,13 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
     A Boolean value that indicates whether the customer upgraded to another subscription.
 
     https://developer.apple.com/documentation/appstoreserverapi/isupgraded
+    """
+
+    multiSeatInfo: Optional[TransactionMultiSeatInfo] = attr.ib(default=None, kw_only=True)
+    """
+    Information about the seats in the transaction, for a subscription that a customer buys as a multiseat purchase.
+
+    https://developer.apple.com/documentation/appstoreserverapi/transactionmultiseatinfo
     """
 
     offerDiscountType: Optional[OfferDiscountType] = OfferDiscountType.create_main_attr('rawOfferDiscountType', kw_only=True)
@@ -143,6 +183,13 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
     The transaction identifier of the original purchase.
 
     https://developer.apple.com/documentation/appstoreserverapi/originaltransactionid
+    """
+
+    previousOriginalTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The subscription’s original transaction identifier, before you migrated the subscription.
+
+    https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid
     """
 
     price: Optional[int] = attr.ib(default=None, kw_only=True)
@@ -282,26 +329,4 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
     Transaction information that is present only for Advanced Commerce SKUs.
 
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommercetransactioninfo
-    """
-
-    billingPlanType: Optional[BillingPlanType] = BillingPlanType.create_main_attr('rawBillingPlanType', kw_only=True)
-    """
-    https://developer.apple.com/documentation/appstoreserverapi/billingplantype
-    """
-
-    rawBillingPlanType: Optional[str] = BillingPlanType.create_raw_attr('billingPlanType')
-    """
-    See billingPlanType
-    """
-
-    commitmentInfo: Optional[TransactionCommitmentInfo] = attr.ib(default=None, kw_only=True)
-    """
-    https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo
-    """
-
-    previousOriginalTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
-    """
-    The subscription’s original transaction identifier, before you migrated the subscription.
-
-    https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid
     """

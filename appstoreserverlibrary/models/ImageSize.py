@@ -17,5 +17,10 @@ class ImageSize(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
 
     BULLET_POINT = "BULLET_POINT"
     """
-    1024 by 1024 pixels, to use for bullet points only.
+    1024 x 1024 pixels, to use for bullet points only.
+    """
+
+    UNIVERSAL_ASSET = "UNIVERSAL_ASSET"
+    """
+    5244 x 2950 pixels.
     """

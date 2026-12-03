@@ -5,8 +5,11 @@ from typing import Optional, List
 from attr import define
 import attr
 
+from .AdvancedCommerceBundleItem import AdvancedCommerceBundleItem
 from .AdvancedCommerceOffer import AdvancedCommerceOffer
+from .AdvancedCommercePartner import AdvancedCommercePartner
 from .AdvancedCommerceRefund import AdvancedCommerceRefund
+from .AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 
 @define
 class AdvancedCommerceTransactionItem:
@@ -17,6 +20,11 @@ class AdvancedCommerceTransactionItem:
     SKU: Optional[str] = attr.ib(default=None, kw_only=True)
     """
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommercesku
+    """
+
+    bundleItem: Optional[AdvancedCommerceBundleItem] = attr.ib(default=None, kw_only=True)
+    """
+    https://developer.apple.com/documentation/appstoreserverapi/advancedcommercebundleitem
     """
 
     description: Optional[str] = attr.ib(default=None, kw_only=True)
@@ -34,6 +42,11 @@ class AdvancedCommerceTransactionItem:
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommerceoffer
     """
 
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True)
+    """
+    https://developer.apple.com/documentation/appstoreserverapi/advancedcommercepartners
+    """
+
     price: Optional[int] = attr.ib(default=None, kw_only=True)
     """
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommerceprice
@@ -49,4 +62,11 @@ class AdvancedCommerceTransactionItem:
     The UNIX time, in milliseconds, that the App Store refunded the transaction or revoked it from Family Sharing.
 
     https://developer.apple.com/documentation/appstoreserverapi/revocationdate
+    """
+
+    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.max_len(5)))
+    """
+    The price tiers that your app provides for the seats of an Advanced Commerce subscription item.
+
+    https://developer.apple.com/documentation/appstoreserverapi/advancedcommerceseatpricetiers
     """

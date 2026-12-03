@@ -29,3 +29,8 @@ class OfferType(IntEnum, metaclass=AppStoreServerLibraryEnumMeta):
     """
     A win-back offer.
     """
+
+    RETENTION_OFFER = 5
+    """
+    A retention offer.
+    """

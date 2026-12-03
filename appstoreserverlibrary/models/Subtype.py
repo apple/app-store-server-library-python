@@ -30,6 +30,16 @@ class Subtype(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     Applies to the DID_CHANGE_RENEWAL_PREF and OFFER_REDEEMED notificationType.
     """
 
+    INCREASE_QUANTITY = "INCREASE_QUANTITY"
+    """
+    Applies to the DID_CHANGE_RENEWAL_PREF notificationType.
+    """
+
+    DECREASE_QUANTITY = "DECREASE_QUANTITY"
+    """
+    Applies to the DID_CHANGE_RENEWAL_PREF notificationType.
+    """
+
     AUTO_RENEW_ENABLED = "AUTO_RENEW_ENABLED"
     """
     Applies to the DID_CHANGE_RENEWAL_STATUS notificationType.
@@ -103,4 +113,9 @@ class Subtype(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     ACTIVE_TOKEN_REMINDER = "ACTIVE_TOKEN_REMINDER"
     """
     Applies to the EXTERNAL_PURCHASE_TOKEN notificationType.
+    """
+
+    SEATS = "SEATS"
+    """
+    Applies to the REFUND notificationType.
     """

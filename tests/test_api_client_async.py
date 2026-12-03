@@ -9,7 +9,26 @@ from httpx import Response
 
 from appstoreserverlibrary.api_client import APIError, APIException, AsyncAppStoreServerAPIClient, GetTransactionHistoryVersion
 from appstoreserverlibrary.models.AccountTenure import AccountTenure
+from appstoreserverlibrary.models.AssociateSeatRequest import AssociateSeatRequest
+from appstoreserverlibrary.models.ClaimSeatRequest import ClaimSeatRequest
 from appstoreserverlibrary.models.AdvancedCommerceEffective import AdvancedCommerceEffective
+from appstoreserverlibrary.models.AdvancedCommerceBundleItemsDetailsBundleItem import AdvancedCommerceBundleItemsDetailsBundleItem
+from appstoreserverlibrary.models.AdvancedCommerceBundleItemsDetailsItem import AdvancedCommerceBundleItemsDetailsItem
+from appstoreserverlibrary.models.AdvancedCommerceBundleItemsDetailsResponse import AdvancedCommerceBundleItemsDetailsResponse
+from appstoreserverlibrary.models.AdvancedCommerceChangeMetadataBundleItem import AdvancedCommerceChangeMetadataBundleItem
+from appstoreserverlibrary.models.AdvancedCommerceMigrateBundleItem import AdvancedCommerceMigrateBundleItem
+from appstoreserverlibrary.models.AdvancedCommercePartner import AdvancedCommercePartner
+from appstoreserverlibrary.models.AdvancedCommerceRefundItem import AdvancedCommerceRefundItem
+from appstoreserverlibrary.models.AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
+from appstoreserverlibrary.models.AdvancedCommerceTransaction import AdvancedCommerceTransaction
+from appstoreserverlibrary.models.AdvancedCommerceTransactionsResponse import AdvancedCommerceTransactionsResponse
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeRequestV1 import AdvancedCommerceSubscriptionPriceChangeRequestV1
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeItemV1 import AdvancedCommerceSubscriptionPriceChangeItemV1
+from appstoreserverlibrary.models.AdvancedCommerceRequestRefundRequestV1 import AdvancedCommerceRequestRefundRequestV1
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataRequestV1 import AdvancedCommerceSubscriptionChangeMetadataRequestV1
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataItemV1 import AdvancedCommerceSubscriptionChangeMetadataItemV1
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateRequestV1 import AdvancedCommerceSubscriptionMigrateRequestV1
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateItemV1 import AdvancedCommerceSubscriptionMigrateItemV1
 from appstoreserverlibrary.models.AdvancedCommerceRefundReason import AdvancedCommerceRefundReason
 from appstoreserverlibrary.models.AdvancedCommerceRefundType import AdvancedCommerceRefundType
 from appstoreserverlibrary.models.AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
@@ -1112,25 +1131,46 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
                                            None)
         await client.finish_transaction('1234')
 
-    async def test_change_subscription_price(self):
+    async def test_change_subscription_price_v1(self):
         client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceSubscriptionPriceChangeResponse.json',
                                            'POST',
                                            'https://local-testing-base-url/advancedCommerce/v1/subscription/changePrice/4124214',
                                            {},
                                            {'requestInfo': {'requestReferenceId': '7c80bb86-f892-4b21-a919-1357811d6c4f'}, 'items': [{'SKU': 'AD_FREE_1M', 'price': 12990, 'dependentSKUs': ['ADVANCED_FEATURES_1M']}], 'currency': 'USD', 'storefront': 'USA'})
 
+        subscription_price_change_request = AdvancedCommerceSubscriptionPriceChangeRequestV1(
+            requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('7c80bb86-f892-4b21-a919-1357811d6c4f')),
+            items=[AdvancedCommerceSubscriptionPriceChangeItemV1(SKU='AD_FREE_1M', price=12990, dependentSKUs=['ADVANCED_FEATURES_1M'])],
+            currency='USD',
+            storefront='USA'
+        )
+
+        response = await client.change_subscription_price_v1('4124214', subscription_price_change_request)
+
+        self.assertIsNotNone(response)
+        self.assertEqual('signed_renewal_info', response.signedRenewalInfo)
+        self.assertEqual('signed_transaction_info', response.signedTransactionInfo)
+
+    async def test_change_subscription_price(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceTransactionsResponse.json',
+                                           'POST',
+                                           'https://local-testing-base-url/advancedCommerce/v2/subscription/changePrice/4124214',
+                                           {},
+                                           {'requestInfo': {'requestReferenceId': '7c80bb86-f892-4b21-a919-1357811d6c4f'}, 'items': [{'SKU': 'AD_FREE_1M', 'seatPriceTiers': [{'price': 12990, 'maximumSeatQuantity': 5}, {'price': 9990}]}], 'currency': 'USD', 'storefront': 'USA'})
+
         subscription_price_change_request = AdvancedCommerceSubscriptionPriceChangeRequest(
             requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('7c80bb86-f892-4b21-a919-1357811d6c4f')),
-            items=[AdvancedCommerceSubscriptionPriceChangeItem(SKU='AD_FREE_1M', price=12990, dependentSKUs=['ADVANCED_FEATURES_1M'])],
+            items=[AdvancedCommerceSubscriptionPriceChangeItem(SKU='AD_FREE_1M', seatPriceTiers=[
+                AdvancedCommerceSeatPriceTier(price=12990, maximumSeatQuantity=5),
+                AdvancedCommerceSeatPriceTier(price=9990)
+            ])],
             currency='USD',
             storefront='USA'
         )
 
         response = await client.change_subscription_price('4124214', subscription_price_change_request)
 
-        self.assertIsNotNone(response)
-        self.assertEqual('signed_renewal_info', response.signedRenewalInfo)
-        self.assertEqual('signed_transaction_info', response.signedTransactionInfo)
+        self.assert_transactions_response(response)
 
     async def test_cancel_subscription(self):
         client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceSubscriptionCancelResponse.json',
@@ -1171,14 +1211,14 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual('signed_renewal_info', response.signedRenewalInfo)
         self.assertEqual('signed_transaction_info', response.signedTransactionInfo)
 
-    async def test_request_transaction_refund(self):
+    async def test_request_transaction_refund_v1(self):
         client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceRequestRefundResponse.json',
                                            'POST',
                                            'https://local-testing-base-url/advancedCommerce/v1/transaction/requestRefund/4124214',
                                            {},
                                            {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'items': [{'SKU': 'AD_FREE_1M', 'revoke': True, 'refundReason': 'UNSATISFIED_WITH_PURCHASE', 'refundType': 'FULL'}], 'refundRiskingPreference': True, 'currency': 'USD', 'storefront': 'USA'})
 
-        request_refund_request = AdvancedCommerceRequestRefundRequest(
+        request_refund_request = AdvancedCommerceRequestRefundRequestV1(
             requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
             items=[AdvancedCommerceRequestRefundItem(
                 SKU='AD_FREE_1M',
@@ -1191,19 +1231,44 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
             storefront='USA'
         )
 
-        response = await client.request_transaction_refund('4124214', request_refund_request)
+        response = await client.request_transaction_refund_v1('4124214', request_refund_request)
 
         self.assertIsNotNone(response)
         self.assertEqual('signed_transaction_info_value', response.signedTransactionInfo)
 
-    async def test_request_transaction_refund_with_signed_renewal_info(self):
+    async def test_request_transaction_refund(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceTransactionsResponse.json',
+                                           'POST',
+                                           'https://local-testing-base-url/advancedCommerce/v2/transaction/requestRefund/4124214',
+                                           {},
+                                           {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'refundItem': {'SKU': 'AD_FREE_1M', 'refundReason': 'UNSATISFIED_WITH_PURCHASE', 'refundType': 'CUSTOM', 'revoke': False, 'refundAmount': 500}, 'currency': 'USD', 'refundRiskingPreference': True, 'storefront': 'USA'})
+
+        request_refund_request = AdvancedCommerceRequestRefundRequest(
+            requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
+            refundItem=AdvancedCommerceRefundItem(
+                SKU='AD_FREE_1M',
+                refundReason=AdvancedCommerceRefundReason.UNSATISFIED_WITH_PURCHASE,
+                refundType=AdvancedCommerceRefundType.CUSTOM,
+                revoke=False,
+                refundAmount=500
+            ),
+            currency='USD',
+            refundRiskingPreference=True,
+            storefront='USA'
+        )
+
+        response = await client.request_transaction_refund('4124214', request_refund_request)
+
+        self.assert_transactions_response(response)
+
+    async def test_request_transaction_refund_v1_with_signed_renewal_info(self):
         client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceRequestRefundResponseWithSignedRenewalInfo.json',
                                            'POST',
                                            'https://local-testing-base-url/advancedCommerce/v1/transaction/requestRefund/4124214',
                                            {},
                                            {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'items': [{'SKU': 'AD_FREE_1M', 'revoke': True, 'refundReason': 'UNSATISFIED_WITH_PURCHASE', 'refundType': 'FULL'}], 'refundRiskingPreference': True, 'currency': 'USD', 'storefront': 'USA'})
 
-        request_refund_request = AdvancedCommerceRequestRefundRequest(
+        request_refund_request = AdvancedCommerceRequestRefundRequestV1(
             requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
             items=[AdvancedCommerceRequestRefundItem(
                 SKU='AD_FREE_1M',
@@ -1216,27 +1281,27 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
             storefront='USA'
         )
 
-        response = await client.request_transaction_refund('4124214', request_refund_request)
+        response = await client.request_transaction_refund_v1('4124214', request_refund_request)
 
         self.assertIsNotNone(response)
         self.assertEqual('signed_transaction_info_value', response.signedTransactionInfo)
         self.assertEqual('signed_renewal_info_value', response.signedRenewalInfo)
 
-    async def test_change_subscription_metadata(self):
+    async def test_change_subscription_metadata_v1(self):
         client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataResponse.json',
                                            'POST',
                                            'https://local-testing-base-url/advancedCommerce/v1/subscription/changeMetadata/4124214',
                                            {},
                                            {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'descriptors': {'effective': 'NEXT_BILL_CYCLE', 'description': 'Remove ads and unlock advanced features.', 'displayName': 'Ad-free package'}, 'items': [{'currentSKU': 'AD_FREE_1M', 'effective': 'NEXT_BILL_CYCLE', 'SKU': 'AD_FREE_1M_V2'}], 'storefront': 'USA', 'taxCode': 'C003-00-1'})
 
-        subscription_change_metadata_request = AdvancedCommerceSubscriptionChangeMetadataRequest(
+        subscription_change_metadata_request = AdvancedCommerceSubscriptionChangeMetadataRequestV1(
             requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
             descriptors=AdvancedCommerceSubscriptionChangeMetadataDescriptors(
                 effective=AdvancedCommerceEffective.NEXT_BILL_CYCLE,
                 description='Remove ads and unlock advanced features.',
                 displayName='Ad-free package'
             ),
-            items=[AdvancedCommerceSubscriptionChangeMetadataItem(
+            items=[AdvancedCommerceSubscriptionChangeMetadataItemV1(
                 currentSKU='AD_FREE_1M',
                 effective=AdvancedCommerceEffective.NEXT_BILL_CYCLE,
                 SKU='AD_FREE_1M_V2'
@@ -1245,26 +1310,50 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
             taxCode='C003-00-1'
         )
 
-        response = await client.change_subscription_metadata('4124214', subscription_change_metadata_request)
+        response = await client.change_subscription_metadata_v1('4124214', subscription_change_metadata_request)
 
         self.assertIsNotNone(response)
         self.assertEqual('signed_renewal_info', response.signedRenewalInfo)
         self.assertEqual('signed_transaction_info', response.signedTransactionInfo)
 
-    async def test_migrate_subscription_to_advanced_commerce_api(self):
+    async def test_change_subscription_metadata(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceTransactionsResponse.json',
+                                           'POST',
+                                           'https://local-testing-base-url/advancedCommerce/v2/subscription/changeMetadata/4124214',
+                                           {},
+                                           {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'effective': 'NEXT_BILL_CYCLE', 'displayName': 'Ad-free package', 'items': [{'currentSKU': 'AD_FREE_1M', 'SKU': 'AD_FREE_1M_V2', 'bundleItems': [{'currentSKU': 'AD_FREE_ITEM', 'SKU': 'AD_FREE_ITEM_V2', 'displayName': 'Ad-free item'}], 'partners': [{'id': 'partner_1', 'name': 'Partner One'}]}], 'storefront': 'USA'})
+
+        subscription_change_metadata_request = AdvancedCommerceSubscriptionChangeMetadataRequest(
+            requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
+            effective=AdvancedCommerceEffective.NEXT_BILL_CYCLE,
+            displayName='Ad-free package',
+            items=[AdvancedCommerceSubscriptionChangeMetadataItem(
+                currentSKU='AD_FREE_1M',
+                SKU='AD_FREE_1M_V2',
+                bundleItems=[AdvancedCommerceChangeMetadataBundleItem(currentSKU='AD_FREE_ITEM', SKU='AD_FREE_ITEM_V2', displayName='Ad-free item')],
+                partners=[AdvancedCommercePartner(id='partner_1', name='Partner One')]
+            )],
+            storefront='USA'
+        )
+
+        response = await client.change_subscription_metadata('4124214', subscription_change_metadata_request)
+
+        self.assert_transactions_response(response)
+
+    async def test_migrate_subscription_to_advanced_commerce_api_v1(self):
         client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceSubscriptionMigrateResponse.json',
                                            'POST',
                                            'https://local-testing-base-url/advancedCommerce/v1/subscription/migrate/4124214',
                                            {},
                                            {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'descriptors': {'description': 'Remove ads and unlock advanced features.', 'displayName': 'Ad-free package'}, 'items': [{'SKU': 'AD_FREE_1M', 'description': 'Remove ads for the service.', 'displayName': 'Ad-free monthly plan'}], 'targetProductId': 'com.example.base', 'taxCode': 'C003-00-1', 'storefront': 'USA'})
 
-        subscription_migrate_request = AdvancedCommerceSubscriptionMigrateRequest(
+        subscription_migrate_request = AdvancedCommerceSubscriptionMigrateRequestV1(
             requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
             descriptors=AdvancedCommerceSubscriptionMigrateDescriptors(
                 description='Remove ads and unlock advanced features.',
                 displayName='Ad-free package'
             ),
-            items=[AdvancedCommerceSubscriptionMigrateItem(
+            items=[AdvancedCommerceSubscriptionMigrateItemV1(
                 SKU='AD_FREE_1M',
                 description='Remove ads for the service.',
                 displayName='Ad-free monthly plan'
@@ -1274,11 +1363,56 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
             storefront='USA'
         )
 
-        response = await client.migrate_subscription_to_advanced_commerce_api('4124214', subscription_migrate_request)
+        response = await client.migrate_subscription_to_advanced_commerce_api_v1('4124214', subscription_migrate_request)
 
         self.assertIsNotNone(response)
         self.assertEqual('signed_renewal_info_value', response.signedRenewalInfo)
         self.assertEqual('signed_transaction_info_value', response.signedTransactionInfo)
+
+    async def test_migrate_subscription_to_advanced_commerce_api(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceTransactionsResponse.json',
+                                           'POST',
+                                           'https://local-testing-base-url/advancedCommerce/v2/subscription/migrate/4124214',
+                                           {},
+                                           {'requestInfo': {'requestReferenceId': '932c6903-0ab8-4469-9f21-015f6fab013c'}, 'items': [{'SKU': 'BUNDLE_1M', 'description': 'Remove ads and unlock advanced features.', 'displayName': 'Ad-free bundle', 'bundleItems': [{'SKU': 'AD_FREE_1M', 'description': 'Remove ads for the service.', 'displayName': 'Ad-free plan', 'price': 4990}, {'SKU': 'ADVANCED_1M', 'description': 'Unlock advanced features.', 'displayName': 'Advanced plan', 'price': 2990, 'taxCode': 'C003-00-1'}]}], 'targetProductId': 'com.example.base', 'taxCode': 'C003-00-1', 'description': 'Remove ads and unlock advanced features.', 'displayName': 'Ad-free package', 'storefront': 'USA'})
+
+        subscription_migrate_request = AdvancedCommerceSubscriptionMigrateRequest(
+            requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID('932c6903-0ab8-4469-9f21-015f6fab013c')),
+            items=[AdvancedCommerceSubscriptionMigrateItem(
+                SKU='BUNDLE_1M',
+                description='Remove ads and unlock advanced features.',
+                displayName='Ad-free bundle',
+                bundleItems=[
+                    AdvancedCommerceMigrateBundleItem(SKU='AD_FREE_1M', description='Remove ads for the service.', displayName='Ad-free plan', price=4990),
+                    AdvancedCommerceMigrateBundleItem(SKU='ADVANCED_1M', description='Unlock advanced features.', displayName='Advanced plan', price=2990, taxCode='C003-00-1')
+                ]
+            )],
+            targetProductId='com.example.base',
+            taxCode='C003-00-1',
+            description='Remove ads and unlock advanced features.',
+            displayName='Ad-free package',
+            storefront='USA'
+        )
+
+        response = await client.migrate_subscription_to_advanced_commerce_api('4124214', subscription_migrate_request)
+
+        self.assert_transactions_response(response)
+
+    async def test_get_bundle_items_details(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/advancedCommerceBundleItemsDetailsResponse.json',
+                                           'GET',
+                                           'https://local-testing-base-url/advancedCommerce/v2/bundleItems/details/4124214',
+                                           {},
+                                           None)
+
+        response = await client.get_bundle_items_details('4124214')
+
+        self.assertEqual(AdvancedCommerceBundleItemsDetailsResponse(items=[
+            AdvancedCommerceBundleItemsDetailsItem(SKU='BUNDLE_1M', isUnbundleable=True, bundleItems=[
+                AdvancedCommerceBundleItemsDetailsBundleItem(SKU='AD_FREE_1M', description='Remove ads for the service.', displayName='Ad-free plan', price=4990, taxCode='C003-00-1', appAppleId=1234567890, appleProductId='com.example.adfree'),
+                AdvancedCommerceBundleItemsDetailsBundleItem(SKU='ADVANCED_1M', description='Unlock advanced features.', displayName='Advanced plan', price=2990, taxCode='C003-00-1')
+            ])
+        ]), response)
 
     async def test_get_customer_groups(self):
         client = self.get_client_with_body_from_file('tests/resources/models/getCustomerGroupsResponse.json',
@@ -1431,6 +1565,58 @@ class AsyncAPIClientTest(unittest.IsolatedAsyncioTestCase):
             return
 
         self.assertFalse(True)
+
+    async def test_get_seat_info(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/getSeatInfoResponse.json',
+                                           'GET',
+                                           'https://local-testing-base-url/groups/v1/transactions/1234/seats',
+                                           {},
+                                           None)
+
+        response = await client.get_seat_info('1234')
+
+        self.assertIsNotNone(response)
+        self.assertEqual(6, response.totalSeatCount)
+        self.assertEqual(2, response.availableSeatCount)
+        self.assertEqual([UUID('8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e'), UUID('1f0e2d3c-4b5a-4968-8776-655443322110')], response.assignedSeatClaimIds)
+
+    async def test_claim_seat(self):
+        client = self.get_client_with_body_from_file('tests/resources/models/claimSeatResponse.json',
+                                           'POST',
+                                           'https://local-testing-base-url/groups/v1/transactions/1234/seats',
+                                           {},
+                                           {'requestIdentifier': 'request-identifier', 'appTransactionId': '71134'})
+
+        response = await client.claim_seat('1234', ClaimSeatRequest(requestIdentifier='request-identifier', appTransactionId='71134'))
+
+        self.assertIsNotNone(response)
+        self.assertEqual(UUID('8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e'), response.seatClaimId)
+
+    async def test_unclaim_seat(self):
+        client = self.get_client_with_body(b'',
+                                           'DELETE',
+                                           'https://local-testing-base-url/groups/v1/transactions/1234/seats/8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e',
+                                           {},
+                                           None)
+        await client.unclaim_seat('1234', UUID('8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e'))
+
+    async def test_associate_seat(self):
+        client = self.get_client_with_body(b'',
+                                           'POST',
+                                           'https://local-testing-base-url/groups/v1/transactions/1234/seats/8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e/associate',
+                                           {},
+                                           {'appTransactionId': '71134'})
+        await client.associate_seat('1234', UUID('8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e'), AssociateSeatRequest(appTransactionId='71134'))
+
+    def assert_transactions_response(self, response):
+        self.assertEqual(AdvancedCommerceTransactionsResponse(
+            signedTransactionInfo='signed_transaction_info',
+            signedRenewalInfo='signed_renewal_info',
+            transactions=[
+                AdvancedCommerceTransaction(signedTransactionInfo='signed_bundle_item_transaction_info', signedRenewalInfo='signed_bundle_item_renewal_info'),
+                AdvancedCommerceTransaction(signedTransactionInfo='signed_one_time_charge_transaction_info')
+            ]
+        ), response)
 
     def get_signing_key(self):
         return read_data_from_binary_file('tests/resources/certs/testSigningKey.p8')

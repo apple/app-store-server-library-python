@@ -110,6 +110,10 @@ class SignedDataVerifier:
             bundle_id = decoded_signed_notification.appData.bundleId
             app_apple_id = decoded_signed_notification.appData.appAppleId
             environment = decoded_signed_notification.appData.environment
+        elif decoded_signed_notification.unclaimInfo:
+            bundle_id = decoded_signed_notification.unclaimInfo.bundleId
+            app_apple_id = decoded_signed_notification.unclaimInfo.appAppleId
+            environment = decoded_signed_notification.unclaimInfo.environment
         self._verify_notification(bundle_id, app_apple_id, environment)
         return decoded_signed_notification
 

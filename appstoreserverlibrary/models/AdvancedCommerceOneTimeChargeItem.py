@@ -1,9 +1,12 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
+from typing import Optional, List
+
 from attr import define
 import attr
 
 from .AbstractAdvancedCommerceItem import AbstractAdvancedCommerceItem
+from .AdvancedCommercePartner import AdvancedCommercePartner
 from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
@@ -41,4 +44,18 @@ class AdvancedCommerceOneTimeChargeItem(AbstractAdvancedCommerceItem):
     The price, in milliunits of the currency, of the one-time charge product.
 
     https://developer.apple.com/documentation/advancedcommerceapi/price
+    """
+
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    """
+    The identifier and name of a mini app partner associated with a purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/partner
+    """
+
+    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    A tax code that applies to a SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

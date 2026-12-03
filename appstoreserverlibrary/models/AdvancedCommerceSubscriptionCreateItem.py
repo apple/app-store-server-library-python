@@ -1,14 +1,17 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional
+from typing import Optional, List
 
 from attr import define
 import attr
 
 from .AbstractAdvancedCommerceItem import AbstractAdvancedCommerceItem
+from .AdvancedCommerceBundleItem import AdvancedCommerceBundleItem
 from .AdvancedCommerceOffer import AdvancedCommerceOffer
+from .AdvancedCommercePartner import AdvancedCommercePartner
+from .AdvancedCommercePeriod import AdvancedCommercePeriod
+from .AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 from .HelperValidationUtils import HelperValidationUtils
-from .LibraryUtility import validate_not_none
 
 @define
 class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
@@ -39,11 +42,21 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
-    price: int = attr.ib(kw_only=True, validator=validate_not_none)
+    bundleItems: Optional[List[AdvancedCommerceBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
     """
-    A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+    https://developer.apple.com/documentation/advancedcommerceapi/bundleitem
+    """
 
-    https://developer.apple.com/documentation/advancedcommerceapi/price
+    finalQuantity: Optional[int] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.ge(1)))
+    """
+    The number of seats for an item that a customer buys as a multiseat purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/finalquantity
+    """
+
+    isUnbundleable: Optional[bool] = attr.ib(default=None, kw_only=True)
+    """
+    https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitem
     """
 
     offer: Optional[AdvancedCommerceOffer] = attr.ib(default=None, kw_only=True)
@@ -51,4 +64,51 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
     A discount offer for an auto-renewable subscription.
 
     https://developer.apple.com/documentation/advancedcommerceapi/offer
+    """
+
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    """
+    The identifier and name of a mini app partner associated with a purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/partner
+    """
+
+    period: Optional[AdvancedCommercePeriod] = AdvancedCommercePeriod.create_main_attr('rawPeriod', kw_only=True)
+    """
+    The duration of a single cycle of an auto-renewable subscription.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/period
+    """
+
+    rawPeriod: Optional[str] = AdvancedCommercePeriod.create_raw_attr('period')
+    """
+    See period
+    """
+
+    previousTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    A unique identifier that the App Store generates for a transaction.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/transactionid
+    """
+
+    price: Optional[int] = attr.ib(default=None, kw_only=True)
+    """
+    The price of the item.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/price
+    """
+
+    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(HelperValidationUtils.items_validator, attr.validators.max_len(5))))
+    """
+    The volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier
+    """
+
+    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    A tax code that applies to a SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

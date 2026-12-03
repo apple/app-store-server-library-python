@@ -42,7 +42,25 @@
           ],
           "price": 12990,
           "status": "PENDING"
-        }
+        },
+        "bundleItem": {
+          "SKU": "com.example.sku.bundle.item",
+          "description": "Bundle item",
+          "displayName": "Bundle Item",
+          "price": 4990
+        },
+        "partners": [
+          {
+            "id": "partner-1",
+            "name": "Partner One"
+          }
+        ],
+        "seatRenewalPriceTiers": [
+          {
+            "maximumSeatQuantity": 10,
+            "price": 8990
+          }
+        ]
       }
     ],
     "period": "P1M",
@@ -56,5 +74,14 @@
     "commitmentRenewalDate": 1698149500000,
     "commitmentRenewalPrice": 9990
   },
-  "renewalBillingPlanType": "MONTHLY"
+  "renewalBillingPlanType": "MONTHLY",
+  "renewalQuantity": 6,
+  "multiSeatInfo": {
+    "renewalPriceTiers": [
+      {
+        "price": 4490,
+        "quantity": 6
+      }
+    ]
+  }
 }

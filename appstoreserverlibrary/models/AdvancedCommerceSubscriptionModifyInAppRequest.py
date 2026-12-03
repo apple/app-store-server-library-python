@@ -6,12 +6,9 @@ from attr import define
 import attr
 
 from .AbstractAdvancedCommerceInAppRequest import AbstractAdvancedCommerceInAppRequest
+from .AdvancedCommerceEffective import AdvancedCommerceEffective
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
-from .AdvancedCommerceSubscriptionModifyAddItem import AdvancedCommerceSubscriptionModifyAddItem
 from .AdvancedCommerceSubscriptionModifyChangeItem import AdvancedCommerceSubscriptionModifyChangeItem
-from .AdvancedCommerceSubscriptionModifyDescriptors import AdvancedCommerceSubscriptionModifyDescriptors
-from .AdvancedCommerceSubscriptionModifyPeriodChange import AdvancedCommerceSubscriptionModifyPeriodChange
-from .AdvancedCommerceSubscriptionModifyRemoveItem import AdvancedCommerceSubscriptionModifyRemoveItem
 from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
@@ -35,18 +32,37 @@ class AdvancedCommerceSubscriptionModifyInAppRequest(AbstractAdvancedCommerceInA
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyinapprequest
     """
 
-    version: str = attr.ib(init=False, default="1", on_setattr=attr.setters.frozen)
+    version: str = attr.ib(init=False, default="2", on_setattr=attr.setters.frozen)
     """
     A number that represents the version of the data structure or Advanced Commerce API.
 
     https://developer.apple.com/documentation/advancedcommerceapi/version
     """
 
-    retainBillingCycle: bool = attr.ib(kw_only=True, validator=validate_not_none)
+    changeItems: List[AdvancedCommerceSubscriptionModifyChangeItem] = attr.ib(kw_only=True, validator=HelperValidationUtils.items_validator)
     """
-    A Boolean value that determines whether to keep the existing billing cycle with the change you request.
+    The data your app provides to change an item of an auto-renewable subscription.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/retainbillingcycle
+    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem
+    """
+
+    currency: str = attr.ib(kw_only=True, validator=validate_not_none)
+    """
+    The three-letter ISO 4217 currency code for the price of a product.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/currency
+    """
+
+    effective: AdvancedCommerceEffective = AdvancedCommerceEffective.create_main_attr('rawEffective', raw_required=True, kw_only=True)
+    """
+    A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/effective
+    """
+
+    rawEffective: str = AdvancedCommerceEffective.create_raw_attr('effective', required=True)
+    """
+    See effective
     """
 
     transactionId: str = attr.ib(kw_only=True, validator=validate_not_none)
@@ -56,46 +72,11 @@ class AdvancedCommerceSubscriptionModifyInAppRequest(AbstractAdvancedCommerceInA
     https://developer.apple.com/documentation/advancedcommerceapi/transactionid
     """
 
-    addItems: Optional[List[AdvancedCommerceSubscriptionModifyAddItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    displayName: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.display_name_validator))
     """
-    The data your app provides to add items when it makes changes to an auto-renewable subscription.
+    A string with a product name that you can localize and is suitable for display to customers.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyadditem
-    """
-
-    changeItems: Optional[List[AdvancedCommerceSubscriptionModifyChangeItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
-    """
-    The data your app provides to change an item of an auto-renewable subscription.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem
-    """
-
-    currency: Optional[str] = attr.ib(default=None, kw_only=True)
-    """
-    The three-letter ISO 4217 currency code for the price of a product.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/currency
-    """
-
-    descriptors: Optional[AdvancedCommerceSubscriptionModifyDescriptors] = attr.ib(default=None, kw_only=True)
-    """
-    The data your app provides to change the description and display name of an auto-renewable subscription.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifydescriptors
-    """
-
-    periodChange: Optional[AdvancedCommerceSubscriptionModifyPeriodChange] = attr.ib(default=None, kw_only=True)
-    """
-    The data your app provides to change the period of an auto-renewable subscription.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyperiodchange
-    """
-
-    removeItems: Optional[List[AdvancedCommerceSubscriptionModifyRemoveItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
-    """
-    The data your app provides to remove an item from an auto-renewable subscription.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyremoveitem
+    https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)
@@ -103,11 +84,4 @@ class AdvancedCommerceSubscriptionModifyInAppRequest(AbstractAdvancedCommerceInA
     A three-letter code that represents the country or region associated with the App Store storefront.
 
     https://developer.apple.com/documentation/advancedcommerceapi/storefront
-    """
-
-    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
-    """
-    A tax code that applies to a SKU.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

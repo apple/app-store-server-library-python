@@ -44,3 +44,10 @@ class AdvancedCommerceRefund(AttrsRawValueAware):
     """
     See refundType
     """
+
+    revokedSeatQuantity: Optional[int] = attr.ib(default=None, kw_only=True)
+    """
+    The number of seats that a refund revoked from an Advanced Commerce subscription.
+
+    https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerevokedseatquantity
+    """

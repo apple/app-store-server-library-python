@@ -1,14 +1,12 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional, List
+from typing import Optional
 
 from attr import define
 import attr
 
 from .AbstractAdvancedCommerceInAppRequest import AbstractAdvancedCommerceInAppRequest
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
-from .AdvancedCommerceSubscriptionReactivateItem import AdvancedCommerceSubscriptionReactivateItem
-from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
 @define
@@ -31,7 +29,7 @@ class AdvancedCommerceSubscriptionReactivateInAppRequest(AbstractAdvancedCommerc
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionreactivateinapprequest
     """
 
-    version: str = attr.ib(init=False, default="1", on_setattr=attr.setters.frozen)
+    version: str = attr.ib(init=False, default="2", on_setattr=attr.setters.frozen)
     """
     A number that represents the version of the data structure or Advanced Commerce API.
 
@@ -43,13 +41,6 @@ class AdvancedCommerceSubscriptionReactivateInAppRequest(AbstractAdvancedCommerc
     A unique identifier that the App Store generates for a transaction.
 
     https://developer.apple.com/documentation/advancedcommerceapi/transactionid
-    """
-
-    items: Optional[List[AdvancedCommerceSubscriptionReactivateItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
-    """
-    An item in a subscription to reactivate.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionreactivateitem
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)

@@ -2,13 +2,15 @@
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440009"
   },
+  "effective": "IMMEDIATELY",
+  "displayName": "display name",
   "items": [
     {
       "currentSKU": "currentSKU",
-      "effective": "IMMEDIATELY",
       "description": "description",
       "displayName": "display name",
       "SKU": "sku"
     }
-  ]
+  ],
+  "storefront": "USA"
 }

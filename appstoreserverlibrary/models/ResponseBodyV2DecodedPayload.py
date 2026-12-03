@@ -12,6 +12,7 @@ from .LibraryUtility import AttrsRawValueAware
 from .NotificationTypeV2 import NotificationTypeV2
 from .Subtype import Subtype
 from .Summary import Summary
+from .UnclaimInfo import UnclaimInfo
 
 @define
 class ResponseBodyV2DecodedPayload(AttrsRawValueAware):
@@ -71,6 +72,13 @@ class ResponseBodyV2DecodedPayload(AttrsRawValueAware):
     The object that contains the app metadata and signed app transaction information.
 
     https://developer.apple.com/documentation/appstoreservernotifications/appdata
+    """
+
+    unclaimInfo: Optional[UnclaimInfo] = attr.ib(default=None, kw_only=True)
+    """
+    The object that identifies the seats that the App Store unclaimed in a group subscription that uses developer-hosted invitations.
+
+    https://developer.apple.com/documentation/appstoreservernotifications/unclaiminfo
     """
 
     version: Optional[str] = attr.ib(default=None, kw_only=True)

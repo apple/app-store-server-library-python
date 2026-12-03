@@ -1,5 +1,7 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
+from typing import Optional
+
 from attr import define
 import attr
 
@@ -42,14 +44,12 @@ class AdvancedCommerceOffer(AttrsRawValueAware):
     https://developer.apple.com/documentation/advancedcommerceapi/price
     """
 
-    reason: AdvancedCommerceOfferReason = AdvancedCommerceOfferReason.create_main_attr('rawReason', raw_required=True, kw_only=True)
+    reason: Optional[AdvancedCommerceOfferReason] = AdvancedCommerceOfferReason.create_main_attr('rawReason', kw_only=True)
     """
-    The reason for the offer.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/offer
+    https://developer.apple.com/documentation/appstoreserverapi/advancedcommercereason
     """
 
-    rawReason: str = AdvancedCommerceOfferReason.create_raw_attr('reason', required=True)
+    rawReason: Optional[str] = AdvancedCommerceOfferReason.create_raw_attr('reason')
     """
     See reason
     """

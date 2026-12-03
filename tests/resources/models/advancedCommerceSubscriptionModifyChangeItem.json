@@ -1,9 +1,31 @@
 {
+  "transactionId": "transactionId",
   "currentSKU": "currentSku",
   "description": "description",
   "displayName": "displayName",
-  "effective": "IMMEDIATELY",
-  "price": 13000,
-  "reason": "UPGRADE",
-  "SKU": "sku"
+  "taxCode": "taxCode",
+  "period": "P1M",
+  "SKU": "sku",
+  "seatPriceTiers": [
+    {
+      "maximumSeatQuantity": 10,
+      "price": 13000
+    }
+  ],
+  "finalQuantity": 4,
+  "offer": {
+    "period": "P1W",
+    "periodCount": 1,
+    "price": 0
+  },
+  "bundleItems": [
+    {
+      "currentSKU": "currentBundleItemSku",
+      "SKU": "bundleItemSku",
+      "description": "bundle item description",
+      "displayName": "bundle item",
+      "price": 6000,
+      "previousTransactionId": "bundleItemTransactionId"
+    }
+  ]
 }

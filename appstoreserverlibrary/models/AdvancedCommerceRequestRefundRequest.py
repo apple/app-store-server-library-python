@@ -1,14 +1,13 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional, List
+from typing import Optional
 
 from attr import define
 import attr
 
+from .AdvancedCommerceRefundItem import AdvancedCommerceRefundItem
 from .AdvancedCommerceRequest import AdvancedCommerceRequest
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
-from .AdvancedCommerceRequestRefundItem import AdvancedCommerceRequestRefundItem
-from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
 @define
@@ -26,18 +25,11 @@ class AdvancedCommerceRequestRefundRequest(AdvancedCommerceRequest):
     https://developer.apple.com/documentation/advancedcommerceapi/requestinfo
     """
 
-    items: List[AdvancedCommerceRequestRefundItem] = attr.ib(kw_only=True, validator=HelperValidationUtils.items_validator)
+    refundItem: AdvancedCommerceRefundItem = attr.ib(kw_only=True, validator=validate_not_none)
     """
-    Information about the refund request for an item, such as its SKU, the refund amount, reason, and type.
+    Information about the item to refund, such as its SKU, the type of refund, and whether to revoke entitlement.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/requestrefunditem
-    """
-
-    refundRiskingPreference: bool = attr.ib(kw_only=True, validator=validate_not_none)
-    """
-    A Boolean value that indicates whether the App Store asks you for consumption data to help inform the refund decision.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/refundriskingpreference
+    https://developer.apple.com/documentation/advancedcommerceapi/refunditem
     """
 
     currency: Optional[str] = attr.ib(default=None, kw_only=True)
@@ -45,6 +37,13 @@ class AdvancedCommerceRequestRefundRequest(AdvancedCommerceRequest):
     The currency of the transaction.
 
     https://developer.apple.com/documentation/advancedcommerceapi/currency
+    """
+
+    refundRiskingPreference: Optional[bool] = attr.ib(default=None, kw_only=True)
+    """
+    A Boolean value that indicates whether the App Store asks you for consumption data to help inform the refund decision.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/refundriskingpreference
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)

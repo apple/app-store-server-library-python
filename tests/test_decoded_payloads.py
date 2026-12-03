@@ -10,12 +10,14 @@ import jwt
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
+from appstoreserverlibrary.models.AdditionalTransactionReason import AdditionalTransactionReason
 from appstoreserverlibrary.models.AutoRenewStatus import AutoRenewStatus
 from appstoreserverlibrary.models.BillingPlanType import BillingPlanType
 from appstoreserverlibrary.models.ConsumptionRequestReason import ConsumptionRequestReason
 from appstoreserverlibrary.models.Environment import Environment
 from appstoreserverlibrary.models.ExpirationIntent import ExpirationIntent
 from appstoreserverlibrary.models.InAppOwnershipType import InAppOwnershipType
+from appstoreserverlibrary.models.InvitationManagement import InvitationManagement
 from appstoreserverlibrary.models.JWSTransactionDecodedPayload import JWSTransactionDecodedPayload
 from appstoreserverlibrary.models.LibraryUtility import _get_cattrs_converter
 from appstoreserverlibrary.models.NotificationTypeV2 import NotificationTypeV2
@@ -33,10 +35,13 @@ from appstoreserverlibrary.models.Subtype import Subtype
 from appstoreserverlibrary.models.TokenType import TokenType
 from appstoreserverlibrary.models.TransactionReason import TransactionReason
 from appstoreserverlibrary.models.Type import Type
+from appstoreserverlibrary.models.AdvancedCommerceBundleItem import AdvancedCommerceBundleItem
+from appstoreserverlibrary.models.AdvancedCommercePartner import AdvancedCommercePartner
 from appstoreserverlibrary.models.AdvancedCommercePeriod import AdvancedCommercePeriod
 from appstoreserverlibrary.models.AdvancedCommercePriceIncreaseInfoStatus import AdvancedCommercePriceIncreaseInfoStatus
 from appstoreserverlibrary.models.AdvancedCommerceRefundReason import AdvancedCommerceRefundReason
 from appstoreserverlibrary.models.AdvancedCommerceRefundType import AdvancedCommerceRefundType
+from appstoreserverlibrary.models.AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 from appstoreserverlibrary.signed_data_verifier import VerificationException, VerificationStatus
 
 from tests.util import create_signed_data_from_json, get_default_signed_data_verifier, get_signed_data_verifier, read_data_from_file
@@ -137,6 +142,10 @@ class DecodedPayloads(unittest.TestCase):
         self.assertEqual("FULFILLMENT_ISSUE", refund.rawRefundReason)
         self.assertEqual(AdvancedCommerceRefundType.PRORATED, refund.refundType)
         self.assertEqual("PRORATED", refund.rawRefundType)
+        self.assertEqual(2, refund.revokedSeatQuantity)
+        self.assertEqual(AdvancedCommerceBundleItem(SKU="com.example.sku.bundle.item", description="Bundle item", displayName="Bundle Item", price=4990, taxCode="TAX_CODE_2", appAppleId=1234567890, appleProductId="com.example.bundle.item", previousTransactionId="11112"), acItem.bundleItem)
+        self.assertEqual([AdvancedCommercePartner(id="partner-1", name="Partner One")], acItem.partners)
+        self.assertEqual([AdvancedCommerceSeatPriceTier(maximumSeatQuantity=5, price=9990), AdvancedCommerceSeatPriceTier(price=7990)], acItem.seatPriceTiers)
         self.assertEqual(BillingPlanType.MONTHLY, transaction.billingPlanType)
         self.assertEqual("MONTHLY", transaction.rawBillingPlanType)
         self.assertIsNotNone(transaction.commitmentInfo)
@@ -146,6 +155,15 @@ class DecodedPayloads(unittest.TestCase):
         self.assertEqual(119880, commitment.commitmentPrice)
         self.assertEqual(12, commitment.totalBillingPeriods)
         self.assertEqual("11111", transaction.previousOriginalTransactionId)
+        self.assertEqual(AdditionalTransactionReason.SEAT_ADDITION, transaction.additionalTransactionReason)
+        self.assertEqual("SEAT_ADDITION", transaction.rawAdditionalTransactionReason)
+        self.assertIsNotNone(transaction.multiSeatInfo)
+        self.assertEqual(InvitationManagement.DEVELOPER, transaction.multiSeatInfo.invitationManagement)
+        self.assertEqual("DEVELOPER", transaction.multiSeatInfo.rawInvitationManagement)
+        self.assertEqual(1, len(transaction.multiSeatInfo.priceTiers))
+        self.assertEqual(4990, transaction.multiSeatInfo.priceTiers[0].price)
+        self.assertEqual(5, transaction.multiSeatInfo.priceTiers[0].quantity)
+        self.assertEqual(1, transaction.multiSeatInfo.revokedSeatQuantity)
 
     def test_non_ascii_data_decoding_is_independent_of_the_default_charset(self):
         """
@@ -281,6 +299,9 @@ class DecodedPayloads(unittest.TestCase):
         self.assertEqual(12990, item.priceIncreaseInfo.price)
         self.assertEqual(AdvancedCommercePriceIncreaseInfoStatus.PENDING, item.priceIncreaseInfo.status)
         self.assertEqual("PENDING", item.priceIncreaseInfo.rawStatus)
+        self.assertEqual(AdvancedCommerceBundleItem(SKU="com.example.sku.bundle.item", description="Bundle item", displayName="Bundle Item", price=4990), item.bundleItem)
+        self.assertEqual([AdvancedCommercePartner(id="partner-1", name="Partner One")], item.partners)
+        self.assertEqual([AdvancedCommerceSeatPriceTier(maximumSeatQuantity=10, price=8990)], item.seatRenewalPriceTiers)
         self.assertIsNotNone(renewal_info.commitmentInfo)
         commitment = renewal_info.commitmentInfo
         self.assertEqual("com.example.product.commitment", commitment.commitmentAutoRenewProductId)
@@ -291,6 +312,11 @@ class DecodedPayloads(unittest.TestCase):
         self.assertEqual(1698149500000, commitment.commitmentRenewalDate)
         self.assertEqual(9990, commitment.commitmentRenewalPrice)
         self.assertEqual(RenewalBillingPlanType.MONTHLY, renewal_info.renewalBillingPlanType)
+        self.assertEqual(6, renewal_info.renewalQuantity)
+        self.assertIsNotNone(renewal_info.multiSeatInfo)
+        self.assertEqual(1, len(renewal_info.multiSeatInfo.renewalPriceTiers))
+        self.assertEqual(4490, renewal_info.multiSeatInfo.renewalPriceTiers[0].price)
+        self.assertEqual(6, renewal_info.multiSeatInfo.renewalPriceTiers[0].quantity)
         self.assertEqual("MONTHLY", renewal_info.rawRenewalBillingPlanType)
 
     def test_notification_decoding(self):
@@ -620,3 +646,26 @@ class DecodedPayloads(unittest.TestCase):
         self.assertEqual(41234, notification.appData.appAppleId)
         self.assertEqual("com.example", notification.appData.bundleId)
         self.assertEqual("signed_app_transaction_info_value", notification.appData.signedAppTransactionInfo)
+
+    def test_unclaim_seats_notification_decoding(self):
+        signed_notification = create_signed_data_from_json('tests/resources/models/signedUnclaimSeatsNotification.json')
+
+        signed_data_verifier = get_default_signed_data_verifier()
+
+        notification = signed_data_verifier.verify_and_decode_notification(signed_notification)
+
+        self.assertEqual(NotificationTypeV2.UNCLAIM_SEATS, notification.notificationType)
+        self.assertEqual("UNCLAIM_SEATS", notification.rawNotificationType)
+        self.assertIsNone(notification.subtype)
+        self.assertEqual("002e14d5-51f5-4503-b5a8-c3a1af68eb20", notification.notificationUUID)
+        self.assertEqual("2.0", notification.version)
+        self.assertEqual(1698148900000, notification.signedDate)
+        self.assertIsNone(notification.data)
+        self.assertIsNone(notification.appData)
+        self.assertIsNotNone(notification.unclaimInfo)
+        self.assertEqual(41234, notification.unclaimInfo.appAppleId)
+        self.assertEqual("com.example", notification.unclaimInfo.bundleId)
+        self.assertEqual(Environment.LOCAL_TESTING, notification.unclaimInfo.environment)
+        self.assertEqual("LocalTesting", notification.unclaimInfo.rawEnvironment)
+        self.assertEqual("12345", notification.unclaimInfo.originalTransactionId)
+        self.assertEqual([UUID("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"), UUID("1f0e2d3c-4b5a-4968-8776-655443322110")], notification.unclaimInfo.unclaimSeatIds)

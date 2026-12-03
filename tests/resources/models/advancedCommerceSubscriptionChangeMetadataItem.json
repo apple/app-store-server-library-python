@@ -1,7 +1,21 @@
 {
   "currentSKU": "currentSku",
-  "effective": "NEXT_BILL_CYCLE",
   "description": "description",
   "displayName": "displayName",
-  "SKU": "sku"
+  "SKU": "sku",
+  "taxCode": "taxCode",
+  "bundleItems": [
+    {
+      "currentSKU": "currentBundleItemSku",
+      "SKU": "bundleItemSku",
+      "description": "bundle item description",
+      "displayName": "bundle item"
+    }
+  ],
+  "partners": [
+    {
+      "id": "partner-1",
+      "name": "Partner One"
+    }
+  ]
 }

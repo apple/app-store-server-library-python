@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional
+from typing import Optional, List
 
 from attr import define
 import attr
@@ -8,6 +8,7 @@ import attr
 from .AbstractAdvancedCommerceInAppRequest import AbstractAdvancedCommerceInAppRequest
 from .AdvancedCommerceOneTimeChargeItem import AdvancedCommerceOneTimeChargeItem
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
+from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
 @define
@@ -32,7 +33,7 @@ class AdvancedCommerceOneTimeChargeCreateRequest(AbstractAdvancedCommerceInAppRe
     https://developer.apple.com/documentation/advancedcommerceapi/onetimechargecreaterequest
     """
 
-    version: str = attr.ib(init=False, default="1", on_setattr=attr.setters.frozen)
+    version: str = attr.ib(init=False, default="2", on_setattr=attr.setters.frozen)
     """
     The version number of the API.
 
@@ -46,18 +47,11 @@ class AdvancedCommerceOneTimeChargeCreateRequest(AbstractAdvancedCommerceInAppRe
     https://developer.apple.com/documentation/advancedcommerceapi/currency
     """
 
-    item: AdvancedCommerceOneTimeChargeItem = attr.ib(kw_only=True, validator=validate_not_none)
+    items: List[AdvancedCommerceOneTimeChargeItem] = attr.ib(kw_only=True, validator=HelperValidationUtils.items_validator)
     """
-    The details of the product for purchase.
+    The details of a one-time charge product, including its display name, price, SKU, and metadata.
 
     https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem
-    """
-
-    taxCode: str = attr.ib(kw_only=True, validator=validate_not_none)
-    """
-    The tax code for this product.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)
@@ -65,4 +59,11 @@ class AdvancedCommerceOneTimeChargeCreateRequest(AbstractAdvancedCommerceInAppRe
     The storefront for the transaction.
 
     https://developer.apple.com/documentation/advancedcommerceapi/storefront
+    """
+
+    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The tax code for this product.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

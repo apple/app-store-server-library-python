@@ -5,9 +5,9 @@ from typing import Optional, List
 from attr import define
 import attr
 
+from .AdvancedCommerceEffective import AdvancedCommerceEffective
 from .AdvancedCommerceRequest import AdvancedCommerceRequest
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
-from .AdvancedCommerceSubscriptionChangeMetadataDescriptors import AdvancedCommerceSubscriptionChangeMetadataDescriptors
 from .AdvancedCommerceSubscriptionChangeMetadataItem import AdvancedCommerceSubscriptionChangeMetadataItem
 from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
@@ -27,11 +27,23 @@ class AdvancedCommerceSubscriptionChangeMetadataRequest(AdvancedCommerceRequest)
     https://developer.apple.com/documentation/advancedcommerceapi/requestinfo
     """
 
-    descriptors: Optional[AdvancedCommerceSubscriptionChangeMetadataDescriptors] = attr.ib(default=None, kw_only=True)
+    effective: AdvancedCommerceEffective = AdvancedCommerceEffective.create_main_attr('rawEffective', raw_required=True, kw_only=True)
     """
-    The subscription metadata to change, specifically the description and display name.
+    A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionchangemetadatadescriptors
+    https://developer.apple.com/documentation/advancedcommerceapi/effective
+    """
+
+    rawEffective: str = AdvancedCommerceEffective.create_raw_attr('effective', required=True)
+    """
+    See effective
+    """
+
+    displayName: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.display_name_validator))
+    """
+    A string with a product name that you can localize and is suitable for display to customers.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
     items: Optional[List[AdvancedCommerceSubscriptionChangeMetadataItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
@@ -46,11 +58,4 @@ class AdvancedCommerceSubscriptionChangeMetadataRequest(AdvancedCommerceRequest)
     A three-letter code that represents the country or region associated with the App Store storefront.
 
     https://developer.apple.com/documentation/advancedcommerceapi/storefront
-    """
-
-    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
-    """
-    A tax code that applies to a SKU.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

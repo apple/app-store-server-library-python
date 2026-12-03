@@ -2,17 +2,40 @@
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440006"
   },
-  "descriptors": {
-    "description": "description",
-    "displayName": "display name"
-  },
+  "description": "description",
+  "displayName": "display name",
   "items": [
     {
       "SKU": "sku",
+      "description": "description",
+      "displayName": "display name",
+      "bundleItems": [
+        {
+          "SKU": "bundleItemSku1",
+          "description": "bundle item description",
+          "displayName": "bundle item 1",
+          "price": 5000
+        },
+        {
+          "SKU": "bundleItemSku2",
+          "description": "bundle item description",
+          "displayName": "bundle item 2",
+          "price": 3000,
+          "taxCode": "bundleItemTaxCode",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.bundle.item"
+        }
+      ]
+    }
+  ],
+  "renewalItems": [
+    {
+      "SKU": "renewalSku",
       "description": "description",
       "displayName": "display name"
     }
   ],
   "targetProductId": "targetProductId",
-  "taxCode": "taxCode"
+  "taxCode": "taxCode",
+  "storefront": "USA"
 }

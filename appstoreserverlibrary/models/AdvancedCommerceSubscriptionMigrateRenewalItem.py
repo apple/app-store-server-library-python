@@ -1,9 +1,12 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
+from typing import Optional, List
+
 from attr import define
 import attr
 
 from .AbstractAdvancedCommerceItem import AbstractAdvancedCommerceItem
+from .AdvancedCommercePartner import AdvancedCommercePartner
 from .HelperValidationUtils import HelperValidationUtils
 
 @define
@@ -33,4 +36,11 @@ class AdvancedCommerceSubscriptionMigrateRenewalItem(AbstractAdvancedCommerceIte
     The display name of the renewing SKU.
 
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
+    """
+
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    """
+    The identifier and name of a mini app partner associated with a purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/partner
     """

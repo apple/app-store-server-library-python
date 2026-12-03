@@ -13,7 +13,7 @@ from .UploadMessageImage import UploadMessageImage
 @define
 class UploadMessageRequestBody(AttrsRawValueAware):
     """
-    The request body for uploading a message, which includes the message text and an optional image reference and bullet points.
+    The request body for uploading a retention message, which includes the message text and an optional image reference and bullet points.
 
     https://developer.apple.com/documentation/retentionmessaging/uploadmessagerequestbody
     """

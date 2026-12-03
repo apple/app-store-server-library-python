@@ -6,7 +6,6 @@ from attr import define
 import attr
 
 from .AbstractAdvancedCommerceInAppRequest import AbstractAdvancedCommerceInAppRequest
-from .AdvancedCommerceDescriptors import AdvancedCommerceDescriptors
 from .AdvancedCommercePeriod import AdvancedCommercePeriod
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
 from .AdvancedCommerceSubscriptionCreateItem import AdvancedCommerceSubscriptionCreateItem
@@ -33,7 +32,7 @@ class AdvancedCommerceSubscriptionCreateRequest(AbstractAdvancedCommerceInAppReq
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreaterequest
     """
 
-    version: str = attr.ib(init=False, default="1", on_setattr=attr.setters.frozen)
+    version: str = attr.ib(init=False, default="2", on_setattr=attr.setters.frozen)
     """
     A number that represents the version of the data structure or Advanced Commerce API.
 
@@ -47,13 +46,6 @@ class AdvancedCommerceSubscriptionCreateRequest(AbstractAdvancedCommerceInAppReq
     https://developer.apple.com/documentation/advancedcommerceapi/currency
     """
 
-    descriptors: AdvancedCommerceDescriptors = attr.ib(kw_only=True, validator=validate_not_none)
-    """
-    The display name and description of a subscription product.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/descriptors
-    """
-
     items: List[AdvancedCommerceSubscriptionCreateItem] = attr.ib(kw_only=True, validator=HelperValidationUtils.items_validator)
     """
     The data that describes a subscription item.
@@ -61,30 +53,28 @@ class AdvancedCommerceSubscriptionCreateRequest(AbstractAdvancedCommerceInAppReq
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitem
     """
 
-    period: AdvancedCommercePeriod = AdvancedCommercePeriod.create_main_attr('rawPeriod', raw_required=True, kw_only=True)
+    displayName: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.display_name_validator))
+    """
+    A string with a product name that you can localize and is suitable for display to customers.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/displayname
+    """
+
+    period: Optional[AdvancedCommercePeriod] = AdvancedCommercePeriod.create_main_attr('rawPeriod', kw_only=True)
     """
     The duration of a single cycle of an auto-renewable subscription.
 
     https://developer.apple.com/documentation/advancedcommerceapi/period
     """
 
-    rawPeriod: str = AdvancedCommercePeriod.create_raw_attr('period', required=True)
+    rawPeriod: Optional[str] = AdvancedCommercePeriod.create_raw_attr('period')
     """
     See period
     """
 
-    taxCode: str = attr.ib(kw_only=True, validator=validate_not_none)
+    principalAppAppleId: Optional[int] = attr.ib(default=None, kw_only=True)
     """
-    A tax code that applies to a SKU.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
-    """
-
-    previousTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
-    """
-    A unique identifier that the App Store generates for a transaction.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/transactionid
+    https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreaterequest
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)
@@ -92,4 +82,11 @@ class AdvancedCommerceSubscriptionCreateRequest(AbstractAdvancedCommerceInAppReq
     A three-letter code that represents the country or region associated with the App Store storefront.
 
     https://developer.apple.com/documentation/advancedcommerceapi/storefront
+    """
+
+    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    A tax code that applies to a SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

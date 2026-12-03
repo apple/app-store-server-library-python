@@ -43,6 +43,8 @@ class AdvancedCommerceRenewalInfo(AttrsRawValueAware):
 
     requestReferenceId: Optional[str] = attr.ib(default=None, kw_only=True)
     """
+    The request reference identifier from the most recent Advanced Commerce API request that applies to the transaction.
+
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerequestreferenceid
     """
 

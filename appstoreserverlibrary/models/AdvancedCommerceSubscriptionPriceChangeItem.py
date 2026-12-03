@@ -6,8 +6,8 @@ from attr import define
 import attr
 
 from .AbstractAdvancedCommerceBaseItem import AbstractAdvancedCommerceBaseItem
+from .AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 from .HelperValidationUtils import HelperValidationUtils
-from .LibraryUtility import validate_not_none
 
 @define
 class AdvancedCommerceSubscriptionPriceChangeItem(AbstractAdvancedCommerceBaseItem):
@@ -24,16 +24,16 @@ class AdvancedCommerceSubscriptionPriceChangeItem(AbstractAdvancedCommerceBaseIt
     https://developer.apple.com/documentation/advancedcommerceapi/sku
     """
 
-    price: int = attr.ib(kw_only=True, validator=validate_not_none)
+    price: Optional[int] = attr.ib(default=None, kw_only=True)
     """
-    A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+    The new price of the item.
 
     https://developer.apple.com/documentation/advancedcommerceapi/price
     """
 
-    dependentSKUs: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.dependent_skus_validator))
+    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(HelperValidationUtils.items_validator, attr.validators.max_len(5))))
     """
-    The product identifier of a dependent SKU in a subscription price change.
+    The new volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/dependentsku
+    https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier
     """

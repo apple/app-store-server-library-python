@@ -1,12 +1,13 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional
+from typing import Optional, List
 
 from attr import define
 import attr
 
 from .AbstractAdvancedCommerceItem import AbstractAdvancedCommerceItem
-from .AdvancedCommerceOffer import AdvancedCommerceOffer
+from .AdvancedCommerceOfferV1 import AdvancedCommerceOfferV1
+from .AdvancedCommercePartner import AdvancedCommercePartner
 from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
@@ -46,11 +47,16 @@ class AdvancedCommerceSubscriptionModifyAddItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/price
     """
 
-    offer: Optional[AdvancedCommerceOffer] = attr.ib(default=None, kw_only=True)
+    offer: Optional[AdvancedCommerceOfferV1] = attr.ib(default=None, kw_only=True)
     """
-    A discount offer for an auto-renewable subscription.
+    https://developer.apple.com/documentation/advancedcommerceapi/offerv1
+    """
 
-    https://developer.apple.com/documentation/advancedcommerceapi/offer
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    """
+    The identifier and name of a mini app partner associated with a purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/partner
     """
 
     proratedPrice: Optional[int] = attr.ib(default=None, kw_only=True)

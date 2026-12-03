@@ -3,12 +3,18 @@
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440007"
   },
   "transactionId": "transactionId",
-  "retainBillingCycle": true,
-  "descriptors": {
-    "effective": "IMMEDIATELY",
-    "description": "description",
-    "displayName": "display name"
-  },
-  "taxCode": "taxCode",
-  "currency": "USD"
+  "effective": "IMMEDIATELY",
+  "displayName": "display name",
+  "changeItems": [
+    {
+      "currentSKU": "currentSku",
+      "description": "description",
+      "displayName": "display name",
+      "taxCode": "taxCode",
+      "period": "P1M",
+      "price": 13000
+    }
+  ],
+  "currency": "USD",
+  "storefront": "USA"
 }

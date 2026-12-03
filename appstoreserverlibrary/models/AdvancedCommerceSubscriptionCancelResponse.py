@@ -1,9 +1,12 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
+from typing import Optional, List
+
 from attr import define
 import attr
 
 from .AbstractAdvancedCommerceResponse import AbstractAdvancedCommerceResponse
+from .AdvancedCommerceBundleTransaction import AdvancedCommerceBundleTransaction
 from .LibraryUtility import validate_not_none
 
 @define
@@ -28,5 +31,11 @@ class AdvancedCommerceSubscriptionCancelResponse(AbstractAdvancedCommerceRespons
     https://developer.apple.com/documentation/advancedcommerceapi/jwstransaction
     """
 
-    def __init__(self, *, signedRenewalInfo: str, signedTransactionInfo: str):
+    transactions: Optional[List[AdvancedCommerceBundleTransaction]] = attr.ib(default=None, kw_only=True)
+    """
+    https://developer.apple.com/documentation/advancedcommerceapi/bundletransaction
+    """
+
+    def __init__(self, *, signedRenewalInfo: str, signedTransactionInfo: str, transactions: Optional[List[AdvancedCommerceBundleTransaction]] = None):
         super().__init__(signedRenewalInfo=signedRenewalInfo, signedTransactionInfo=signedTransactionInfo)
+        self.transactions = transactions

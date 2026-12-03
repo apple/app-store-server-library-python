@@ -67,7 +67,7 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
 
     CONSUMPTION_REQUEST = "CONSUMPTION_REQUEST"
     """
-    A notification type that indicates that the customer initiated a refund request for a consumable In-App Purchase or auto-renewable subscription, and the App Store is requesting that you provide consumption data.
+    A notification type that indicates that the customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription), and the App Store is requesting that you provide consumption data.
     """
 
     RENEWAL_EXTENDED = "RENEWAL_EXTENDED"
@@ -77,7 +77,7 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
 
     REVOKE = "REVOKE"
     """
-    A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing is no longer available through sharing.
+    A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing, or through an organization or group, is no longer available.
     """
 
     TEST = "TEST"
@@ -123,4 +123,9 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     RESCIND_CONSENT = "RESCIND_CONSENT"
     """
     A notification type that indicates the parent or guardian has withdrawn consent for a child’s app usage.
+    """
+
+    UNCLAIM_SEATS = "UNCLAIM_SEATS"
+    """
+    A notification type that indicates the App Store unclaimed one or more seats of a group subscription that uses developer-hosted invitations, where the invitationManagement value is DEVELOPER.
     """

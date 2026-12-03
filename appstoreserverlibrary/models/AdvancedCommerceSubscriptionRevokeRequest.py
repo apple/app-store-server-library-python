@@ -14,7 +14,7 @@ from .LibraryUtility import validate_not_none
 @define
 class AdvancedCommerceSubscriptionRevokeRequest(AdvancedCommerceRequest):
     """
-    The request body you provide to terminate a subscription and all its items immediately.
+    The request body you provide to terminate a subscription and all its items immediately, or to revoke unclaimed seats from a multiseat purchase.
 
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionrevokerequest
     """
@@ -53,6 +53,13 @@ class AdvancedCommerceSubscriptionRevokeRequest(AdvancedCommerceRequest):
     rawRefundType: str = AdvancedCommerceRefundType.create_raw_attr('refundType', required=True)
     """
     See refundType
+    """
+
+    revokeSeatQuantity: Optional[int] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.ge(1)))
+    """
+    The number of unclaimed seats to revoke from a subscription that a customer buys as a multiseat purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/revokeseatquantity
     """
 
     storefront: Optional[str] = attr.ib(default=None, kw_only=True)

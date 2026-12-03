@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "SKU": "BUNDLE_1M",
+      "isUnbundleable": true,
+      "bundleItems": [
+        {
+          "SKU": "AD_FREE_1M",
+          "displayName": "Ad-free plan",
+          "description": "Remove ads for the service.",
+          "price": 4990,
+          "taxCode": "C003-00-1",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.adfree"
+        },
+        {
+          "SKU": "ADVANCED_1M",
+          "displayName": "Advanced plan",
+          "description": "Unlock advanced features.",
+          "price": 2990,
+          "taxCode": "C003-00-1"
+        }
+      ]
+    }
+  ]
+}

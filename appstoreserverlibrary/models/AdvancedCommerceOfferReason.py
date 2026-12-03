@@ -6,9 +6,8 @@ from .LibraryUtility import AppStoreServerLibraryEnumMeta
 
 class AdvancedCommerceOfferReason(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     """
-    The reason for the offer.
-
     https://developer.apple.com/documentation/advancedcommerceapi/offer
+    https://developer.apple.com/documentation/advancedcommerceapi/offerv1
     """
     ACQUISITION = "ACQUISITION"
     WIN_BACK = "WIN_BACK"

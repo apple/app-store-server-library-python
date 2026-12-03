@@ -1,11 +1,20 @@
 {
   "currency": "USD",
-  "item": {
-    "description": "description",
-    "displayName": "display name",
-    "SKU": "sku",
-    "price": 10000
-  },
+  "items": [
+    {
+      "description": "description",
+      "displayName": "display name",
+      "SKU": "sku",
+      "price": 10000,
+      "taxCode": "itemTaxCode",
+      "partners": [
+        {
+          "id": "partner-1",
+          "name": "Partner One"
+        }
+      ]
+    }
+  ],
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440000"
   },

@@ -1,16 +1,16 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional
+from typing import Optional, List
 
 from attr import define
 import attr
 
-from .AdvancedCommerceEffective import AdvancedCommerceEffective
+from .AdvancedCommerceChangeMetadataBundleItem import AdvancedCommerceChangeMetadataBundleItem
+from .AdvancedCommercePartner import AdvancedCommercePartner
 from .HelperValidationUtils import HelperValidationUtils
-from .LibraryUtility import AttrsRawValueAware
 
 @define
-class AdvancedCommerceSubscriptionChangeMetadataItem(AttrsRawValueAware):
+class AdvancedCommerceSubscriptionChangeMetadataItem:
     """
     The metadata to change for an item, specifically its SKU, description, and display name.
 
@@ -24,23 +24,16 @@ class AdvancedCommerceSubscriptionChangeMetadataItem(AttrsRawValueAware):
     https://developer.apple.com/documentation/advancedcommerceapi/sku
     """
 
-    effective: AdvancedCommerceEffective = AdvancedCommerceEffective.create_main_attr('rawEffective', raw_required=True, kw_only=True)
-    """
-    The string that determines when the metadata change goes into effect.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/effective
-    """
-
-    rawEffective: str = AdvancedCommerceEffective.create_raw_attr('effective', required=True)
-    """
-    See effective
-    """
-
     SKU: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.sku_validator))
     """
     The new SKU of the item.
 
     https://developer.apple.com/documentation/advancedcommerceapi/sku
+    """
+
+    bundleItems: Optional[List[AdvancedCommerceChangeMetadataBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    """
+    https://developer.apple.com/documentation/advancedcommerceapi/changemetadatabundleitem
     """
 
     description: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.description_validator))
@@ -55,4 +48,18 @@ class AdvancedCommerceSubscriptionChangeMetadataItem(AttrsRawValueAware):
     The new display name for the item.
 
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
+    """
+
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    """
+    The identifier and name of a mini app partner associated with a purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/partner
+    """
+
+    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    A tax code that applies to a SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

@@ -9,13 +9,28 @@ from uuid import UUID
 import attr
 from cattrs.errors import ClassValidationError
 
+from appstoreserverlibrary.models.AdvancedCommerceBundleItem import AdvancedCommerceBundleItem
+from appstoreserverlibrary.models.AdvancedCommerceBundleItemsDetailsBundleItem import AdvancedCommerceBundleItemsDetailsBundleItem
+from appstoreserverlibrary.models.AdvancedCommerceBundleItemsDetailsResponse import AdvancedCommerceBundleItemsDetailsResponse
+from appstoreserverlibrary.models.AdvancedCommerceBundleTransaction import AdvancedCommerceBundleTransaction
+from appstoreserverlibrary.models.AdvancedCommerceChangeMetadataBundleItem import AdvancedCommerceChangeMetadataBundleItem
+from appstoreserverlibrary.models.AdvancedCommerceMigrateBundleItem import AdvancedCommerceMigrateBundleItem
+from appstoreserverlibrary.models.AdvancedCommerceModifyBundleItem import AdvancedCommerceModifyBundleItem
+from appstoreserverlibrary.models.AdvancedCommercePartner import AdvancedCommercePartner
+from appstoreserverlibrary.models.AdvancedCommerceRefundItem import AdvancedCommerceRefundItem
+from appstoreserverlibrary.models.AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
+from appstoreserverlibrary.models.AdvancedCommerceTransaction import AdvancedCommerceTransaction
+from appstoreserverlibrary.models.AdvancedCommerceTransactionsResponse import AdvancedCommerceTransactionsResponse
 from appstoreserverlibrary.models.AdvancedCommerceDescriptors import AdvancedCommerceDescriptors
 from appstoreserverlibrary.models.AdvancedCommerceEffective import AdvancedCommerceEffective
 from appstoreserverlibrary.models.AdvancedCommerceOffer import AdvancedCommerceOffer
+from appstoreserverlibrary.models.AdvancedCommerceOfferV1 import AdvancedCommerceOfferV1
 from appstoreserverlibrary.models.AdvancedCommerceOfferPeriod import AdvancedCommerceOfferPeriod
 from appstoreserverlibrary.models.AdvancedCommerceOfferReason import AdvancedCommerceOfferReason
 from appstoreserverlibrary.models.AdvancedCommerceOneTimeChargeCreateRequest import AdvancedCommerceOneTimeChargeCreateRequest
+from appstoreserverlibrary.models.AdvancedCommerceOneTimeChargeCreateRequestV1 import AdvancedCommerceOneTimeChargeCreateRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceOneTimeChargeItem import AdvancedCommerceOneTimeChargeItem
+from appstoreserverlibrary.models.AdvancedCommerceOneTimeChargeItemV1 import AdvancedCommerceOneTimeChargeItemV1
 from appstoreserverlibrary.models.AdvancedCommercePeriod import AdvancedCommercePeriod
 from appstoreserverlibrary.models.AdvancedCommercePriceIncreaseInfo import AdvancedCommercePriceIncreaseInfo
 from appstoreserverlibrary.models.AdvancedCommercePriceIncreaseInfoStatus import AdvancedCommercePriceIncreaseInfoStatus
@@ -28,30 +43,42 @@ from appstoreserverlibrary.models.AdvancedCommerceRenewalItem import AdvancedCom
 from appstoreserverlibrary.models.AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
 from appstoreserverlibrary.models.AdvancedCommerceRequestRefundItem import AdvancedCommerceRequestRefundItem
 from appstoreserverlibrary.models.AdvancedCommerceRequestRefundRequest import AdvancedCommerceRequestRefundRequest
+from appstoreserverlibrary.models.AdvancedCommerceRequestRefundRequestV1 import AdvancedCommerceRequestRefundRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceRequestRefundResponse import AdvancedCommerceRequestRefundResponse
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionCancelRequest import AdvancedCommerceSubscriptionCancelRequest
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionCancelResponse import AdvancedCommerceSubscriptionCancelResponse
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataDescriptors import AdvancedCommerceSubscriptionChangeMetadataDescriptors
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataItem import AdvancedCommerceSubscriptionChangeMetadataItem
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataItemV1 import AdvancedCommerceSubscriptionChangeMetadataItemV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataRequest import AdvancedCommerceSubscriptionChangeMetadataRequest
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataRequestV1 import AdvancedCommerceSubscriptionChangeMetadataRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionChangeMetadataResponse import AdvancedCommerceSubscriptionChangeMetadataResponse
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionCreateItem import AdvancedCommerceSubscriptionCreateItem
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionCreateItemV1 import AdvancedCommerceSubscriptionCreateItemV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionCreateRequest import AdvancedCommerceSubscriptionCreateRequest
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionCreateRequestV1 import AdvancedCommerceSubscriptionCreateRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateDescriptors import AdvancedCommerceSubscriptionMigrateDescriptors
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateItem import AdvancedCommerceSubscriptionMigrateItem
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateItemV1 import AdvancedCommerceSubscriptionMigrateItemV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateRenewalItem import AdvancedCommerceSubscriptionMigrateRenewalItem
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateRequest import AdvancedCommerceSubscriptionMigrateRequest
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateRequestV1 import AdvancedCommerceSubscriptionMigrateRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionMigrateResponse import AdvancedCommerceSubscriptionMigrateResponse
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyAddItem import AdvancedCommerceSubscriptionModifyAddItem
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyChangeItem import AdvancedCommerceSubscriptionModifyChangeItem
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyChangeItemV1 import AdvancedCommerceSubscriptionModifyChangeItemV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyDescriptors import AdvancedCommerceSubscriptionModifyDescriptors
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyInAppRequest import AdvancedCommerceSubscriptionModifyInAppRequest
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyInAppRequestV1 import AdvancedCommerceSubscriptionModifyInAppRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyPeriodChange import AdvancedCommerceSubscriptionModifyPeriodChange
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionModifyRemoveItem import AdvancedCommerceSubscriptionModifyRemoveItem
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeItem import AdvancedCommerceSubscriptionPriceChangeItem
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeItemV1 import AdvancedCommerceSubscriptionPriceChangeItemV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeRequest import AdvancedCommerceSubscriptionPriceChangeRequest
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeRequestV1 import AdvancedCommerceSubscriptionPriceChangeRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionPriceChangeResponse import AdvancedCommerceSubscriptionPriceChangeResponse
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionReactivateInAppRequest import AdvancedCommerceSubscriptionReactivateInAppRequest
+from appstoreserverlibrary.models.AdvancedCommerceSubscriptionReactivateInAppRequestV1 import AdvancedCommerceSubscriptionReactivateInAppRequestV1
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionReactivateItem import AdvancedCommerceSubscriptionReactivateItem
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionRevokeRequest import AdvancedCommerceSubscriptionRevokeRequest
 from appstoreserverlibrary.models.AdvancedCommerceSubscriptionRevokeResponse import AdvancedCommerceSubscriptionRevokeResponse
@@ -253,21 +280,21 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
     def test_request_item_lists_are_validated(self):
         request_info = AdvancedCommerceRequestInfo(requestReferenceId=UUID("550e8400-e29b-41d4-a716-446655440000"))
         descriptors = AdvancedCommerceDescriptors(description="description", displayName="display name")
-        create_item = AdvancedCommerceSubscriptionCreateItem(SKU="sku", description="description", displayName="display name", price=1000)
+        create_item = AdvancedCommerceSubscriptionCreateItemV1(SKU="sku", description="description", displayName="display name", price=1000)
         for invalid_items in [[], [None], None]:
             with self.assertRaises(ValueError):
-                AdvancedCommerceSubscriptionCreateRequest(requestInfo=request_info, currency="USD", descriptors=descriptors, items=invalid_items, taxCode="taxCode", period=AdvancedCommercePeriod.P1M)
+                AdvancedCommerceSubscriptionCreateRequestV1(requestInfo=request_info, currency="USD", descriptors=descriptors, items=invalid_items, taxCode="taxCode", period=AdvancedCommercePeriod.P1M)
             with self.assertRaises(ValueError):
-                AdvancedCommerceSubscriptionPriceChangeRequest(requestInfo=request_info, items=invalid_items)
+                AdvancedCommerceSubscriptionPriceChangeRequestV1(requestInfo=request_info, items=invalid_items)
         for invalid_items in [[], [None]]:
             with self.assertRaises(ValueError):
-                AdvancedCommerceSubscriptionModifyInAppRequest(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True, removeItems=invalid_items)
+                AdvancedCommerceSubscriptionModifyInAppRequestV1(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True, removeItems=invalid_items)
 
-        AdvancedCommerceSubscriptionCreateRequest(requestInfo=request_info, currency="USD", descriptors=descriptors, items=[create_item], taxCode="taxCode", period=AdvancedCommercePeriod.P1M)
-        AdvancedCommerceSubscriptionPriceChangeRequest(requestInfo=request_info, items=[AdvancedCommerceSubscriptionPriceChangeItem(SKU="sku", price=1000)])
-        modify_request = AdvancedCommerceSubscriptionModifyInAppRequest(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True)
+        AdvancedCommerceSubscriptionCreateRequestV1(requestInfo=request_info, currency="USD", descriptors=descriptors, items=[create_item], taxCode="taxCode", period=AdvancedCommercePeriod.P1M)
+        AdvancedCommerceSubscriptionPriceChangeRequestV1(requestInfo=request_info, items=[AdvancedCommerceSubscriptionPriceChangeItemV1(SKU="sku", price=1000)])
+        modify_request = AdvancedCommerceSubscriptionModifyInAppRequestV1(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True)
         self.assertIsNone(modify_request.removeItems)
-        modify_request = AdvancedCommerceSubscriptionModifyInAppRequest(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True, removeItems=[AdvancedCommerceSubscriptionModifyRemoveItem(SKU="sku")])
+        modify_request = AdvancedCommerceSubscriptionModifyInAppRequestV1(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True, removeItems=[AdvancedCommerceSubscriptionModifyRemoveItem(SKU="sku")])
         self.assertEqual(1, len(modify_request.removeItems))
 
     def test_reactivate_request_items_are_validated(self):
@@ -275,14 +302,14 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         item = AdvancedCommerceSubscriptionReactivateItem(SKU="sku")
         for invalid_items in [[], [None], [item, None]]:
             with self.assertRaises(ValueError):
-                AdvancedCommerceSubscriptionReactivateInAppRequest(requestInfo=request_info, transactionId="transactionId", items=invalid_items)
+                AdvancedCommerceSubscriptionReactivateInAppRequestV1(requestInfo=request_info, transactionId="transactionId", items=invalid_items)
 
-        reactivate_request = AdvancedCommerceSubscriptionReactivateInAppRequest(requestInfo=request_info, transactionId="transactionId")
+        reactivate_request = AdvancedCommerceSubscriptionReactivateInAppRequestV1(requestInfo=request_info, transactionId="transactionId")
         self.assertIsNone(reactivate_request.items)
         with self.assertRaises(ValueError):
             reactivate_request.items = []
 
-        reactivate_request = AdvancedCommerceSubscriptionReactivateInAppRequest(requestInfo=request_info, transactionId="transactionId", items=[item])
+        reactivate_request = AdvancedCommerceSubscriptionReactivateInAppRequestV1(requestInfo=request_info, transactionId="transactionId", items=[item])
         self.assertEqual([item], reactivate_request.items)
 
     def test_advanced_commerce_descriptors_deserialization(self):
@@ -344,10 +371,10 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("WIN_BACK", offer.rawReason)
 
     def test_advanced_commerce_one_time_charge_create_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequest).structure(request_dict, AdvancedCommerceOneTimeChargeCreateRequest)
+        request = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequestV1).structure(request_dict, AdvancedCommerceOneTimeChargeCreateRequestV1)
 
         self.assertEqual("USD", request.currency)
         self.assertIsNotNone(request.item)
@@ -362,11 +389,23 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("CREATE_ONE_TIME_CHARGE", request.operation)
         self.assertEqual("1", request.version)
     
+    def test_advanced_commerce_one_time_charge_create_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json')), AdvancedCommerceOneTimeChargeCreateRequest)
+
+        self.assertEqual("USD", request.currency)
+        self.assertEqual([AdvancedCommerceOneTimeChargeItem(SKU="sku", description="description", displayName="display name", price=10000, taxCode="itemTaxCode",
+                                                            partners=[AdvancedCommercePartner(id="partner-1", name="Partner One")])], request.items)
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440000", str(request.requestInfo.requestReferenceId))
+        self.assertEqual("taxCode", request.taxCode)
+        self.assertEqual("USA", request.storefront)
+        self.assertEqual("CREATE_ONE_TIME_CHARGE", request.operation)
+        self.assertEqual("2", request.version)
+
     def test_advanced_commerce_subscription_create_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequest).structure(request_dict, AdvancedCommerceSubscriptionCreateRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequestV1).structure(request_dict, AdvancedCommerceSubscriptionCreateRequestV1)
 
         self.assertEqual("USD", request.currency)
         self.assertIsNotNone(request.descriptors)
@@ -384,11 +423,66 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("USA", request.storefront)
         self.assertEqual("transactionId", request.previousTransactionId)
 
+    def test_advanced_commerce_subscription_create_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')), AdvancedCommerceSubscriptionCreateRequest)
+
+        self.assertEqual("USD", request.currency)
+        self.assertEqual("display name", request.displayName)
+        self.assertEqual(AdvancedCommercePeriod.P1M, request.period)
+        self.assertEqual(9876543210, request.principalAppAppleId)
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440001", str(request.requestInfo.requestReferenceId))
+        self.assertEqual("taxCode", request.taxCode)
+        self.assertEqual("USA", request.storefront)
+        self.assertEqual("CREATE_SUBSCRIPTION", request.operation)
+        self.assertEqual("2", request.version)
+        self.assertEqual(2, len(request.items))
+        seat_item = request.items[0]
+        self.assertIsNone(seat_item.price)
+        self.assertEqual([AdvancedCommerceSeatPriceTier(maximumSeatQuantity=5, price=20000), AdvancedCommerceSeatPriceTier(price=15000)], seat_item.seatPriceTiers)
+        self.assertEqual(3, seat_item.finalQuantity)
+        self.assertEqual(AdvancedCommerceOffer(period=AdvancedCommerceOfferPeriod.P1M, periodCount=2, price=10000), seat_item.offer)
+        self.assertIsNone(seat_item.offer.reason)
+        self.assertEqual([AdvancedCommercePartner(id="partner-1", name="Partner One")], seat_item.partners)
+        bundle_item = request.items[1]
+        self.assertEqual(30000, bundle_item.price)
+        self.assertEqual("itemTaxCode", bundle_item.taxCode)
+        self.assertEqual(AdvancedCommercePeriod.P1Y, bundle_item.period)
+        self.assertEqual("transactionId", bundle_item.previousTransactionId)
+        self.assertFalse(bundle_item.isUnbundleable)
+        self.assertEqual([AdvancedCommerceBundleItem(SKU="bundleItemSku", description="bundle item description", displayName="bundle item", price=15000, taxCode="bundleItemTaxCode",
+                                                     appAppleId=1234567890, appleProductId="com.example.bundle.item", previousTransactionId="bundleItemTransactionId")], bundle_item.bundleItems)
+        self.assertEqual(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')),
+                         {k: v for k, v in _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequest).unstructure(request).items() if k not in ('operation', 'version')})
+
+    def test_advanced_commerce_seat_and_quantity_limits_are_validated(self):
+        tiers = [AdvancedCommerceSeatPriceTier(price=1000)]
+        AdvancedCommerceSubscriptionCreateItem(SKU="sku", description="description", displayName="display name", finalQuantity=1, seatPriceTiers=tiers * 5)
+        for invalid in [dict(finalQuantity=0), dict(seatPriceTiers=tiers * 6), dict(seatPriceTiers=[]), dict(seatPriceTiers=[None])]:
+            with self.subTest(**{k: repr(v) for k, v in invalid.items()}), self.assertRaises(ValueError):
+                AdvancedCommerceSubscriptionCreateItem(SKU="sku", description="description", displayName="display name", **invalid)
+            with self.subTest(**{k: repr(v) for k, v in invalid.items()}), self.assertRaises(ValueError):
+                AdvancedCommerceSubscriptionModifyChangeItem(currentSKU="sku", description="description", displayName="display name", taxCode="taxCode", period=AdvancedCommercePeriod.P1M, **invalid)
+        with self.assertRaises(ValueError):
+            AdvancedCommerceSubscriptionPriceChangeItem(SKU="sku", seatPriceTiers=tiers * 6)
+        with self.assertRaises(ValueError):
+            AdvancedCommerceSeatPriceTier(price=1000, maximumSeatQuantity=0)
+        with self.assertRaises(ValueError):
+            AdvancedCommerceSubscriptionRevokeRequest(requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID("550e8400-e29b-41d4-a716-446655440004")),
+                                                      refundRiskingPreference=True, refundReason=AdvancedCommerceRefundReason.LEGAL, refundType=AdvancedCommerceRefundType.FULL, revokeSeatQuantity=0)
+
+    def test_advanced_commerce_migrate_bundle_items_limits_are_validated(self):
+        bundle_item = AdvancedCommerceMigrateBundleItem(SKU="sku", description="description", displayName="display name", price=1000)
+        for count in (2, 15):
+            self.assertEqual(count, len(AdvancedCommerceSubscriptionMigrateItem(SKU="sku", description="description", displayName="display name", bundleItems=[bundle_item] * count).bundleItems))
+        for invalid in ([], [bundle_item], [bundle_item] * 16, [bundle_item, None]):
+            with self.subTest(count=len(invalid)), self.assertRaises(ValueError):
+                AdvancedCommerceSubscriptionMigrateItem(SKU="sku", description="description", displayName="display name", bundleItems=invalid)
+
     def test_advanced_commerce_request_refund_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceRequestRefundRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceRequestRefundRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceRequestRefundRequest).structure(request_dict, AdvancedCommerceRequestRefundRequest)
+        request = _get_cattrs_converter(AdvancedCommerceRequestRefundRequestV1).structure(request_dict, AdvancedCommerceRequestRefundRequestV1)
 
         self.assertEqual(2, len(request.items))
         self.assertEqual("sku", request.items[0].SKU)
@@ -404,6 +498,17 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("USD", request.currency)
         self.assertEqual("USA", request.storefront)
     
+    def test_advanced_commerce_request_refund_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceRequestRefundRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceRequestRefundRequest.json')), AdvancedCommerceRequestRefundRequest)
+
+        self.assertEqual(AdvancedCommerceRefundItem(SKU="sku", refundReason=AdvancedCommerceRefundReason.LEGAL, refundType=AdvancedCommerceRefundType.CUSTOM, revoke=False, refundAmount=5000), request.refundItem)
+        self.assertEqual("CUSTOM", request.refundItem.rawRefundType)
+        self.assertEqual("LEGAL", request.refundItem.rawRefundReason)
+        self.assertTrue(request.refundRiskingPreference)
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440002", str(request.requestInfo.requestReferenceId))
+        self.assertEqual("USD", request.currency)
+        self.assertEqual("USA", request.storefront)
+
     def test_advanced_commerce_subscription_cancel_request_deserialization(self):
         json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCancelRequest.json')
 
@@ -423,6 +528,7 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertIsNotNone(request.requestInfo)
         self.assertEqual("550e8400-e29b-41d4-a716-446655440004", str(request.requestInfo.requestReferenceId))
         self.assertTrue(request.refundRiskingPreference)
+        self.assertEqual(2, request.revokeSeatQuantity)
         self.assertEqual("USA", request.storefront)
     
     def test_advanced_commerce_subscription_price_change_request_deserialization(self):
@@ -478,6 +584,7 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
 
         self.assertEqual("signed_renewal_info", response.signedRenewalInfo)
         self.assertEqual("signed_transaction_info", response.signedTransactionInfo)
+        self.assertEqual([AdvancedCommerceBundleTransaction(signedRenewalInfo="signed_bundle_item_renewal_info", signedTransactionInfo="signed_bundle_item_transaction_info")], response.transactions)
     
     def test_advanced_commerce_subscription_cancel_response_requires_documented_fields(self):
         with self.assertRaises(TypeError):
@@ -500,6 +607,7 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
 
         self.assertEqual("signed_renewal_info", response.signedRenewalInfo)
         self.assertEqual("signed_transaction_info", response.signedTransactionInfo)
+        self.assertEqual([AdvancedCommerceBundleTransaction(signedRenewalInfo="signed_bundle_item_renewal_info", signedTransactionInfo="signed_bundle_item_transaction_info")], response.transactions)
 
     def test_advanced_commerce_subscription_price_change_response_deserialization(self):
         json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionPriceChangeResponse.json')
@@ -520,11 +628,44 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("signed_transaction_info", response.signedTransactionInfo)
 
 
+    def test_advanced_commerce_transactions_response_deserialization(self):
+        response = _get_cattrs_converter(AdvancedCommerceTransactionsResponse).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceTransactionsResponse.json')), AdvancedCommerceTransactionsResponse)
+
+        self.assertEqual("signed_renewal_info", response.signedRenewalInfo)
+        self.assertEqual("signed_transaction_info", response.signedTransactionInfo)
+        self.assertEqual([AdvancedCommerceTransaction(signedTransactionInfo="signed_bundle_item_transaction_info", signedRenewalInfo="signed_bundle_item_renewal_info"),
+                          AdvancedCommerceTransaction(signedTransactionInfo="signed_one_time_charge_transaction_info")], response.transactions)
+        self.assertIsNone(response.transactions[1].signedRenewalInfo)
+
+        response_dict = json.loads(read_data_from_file('tests/resources/models/advancedCommerceTransactionsResponse.json'))
+        del response_dict['signedRenewalInfo']
+        del response_dict['signedTransactionInfo']
+        response = _get_cattrs_converter(AdvancedCommerceTransactionsResponse).structure(response_dict, AdvancedCommerceTransactionsResponse)
+        self.assertIsNone(response.signedRenewalInfo)
+        self.assertIsNone(response.signedTransactionInfo)
+        with self.assertRaises(ClassValidationError):
+            _get_cattrs_converter(AdvancedCommerceTransactionsResponse).structure({}, AdvancedCommerceTransactionsResponse)
+        with self.assertRaises(ClassValidationError):
+            _get_cattrs_converter(AdvancedCommerceTransaction).structure({"signedRenewalInfo": "signed_renewal_info"}, AdvancedCommerceTransaction)
+
+    def test_advanced_commerce_bundle_items_details_response_deserialization(self):
+        response = _get_cattrs_converter(AdvancedCommerceBundleItemsDetailsResponse).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceBundleItemsDetailsResponse.json')), AdvancedCommerceBundleItemsDetailsResponse)
+
+        self.assertEqual(1, len(response.items))
+        item = response.items[0]
+        self.assertEqual("BUNDLE_1M", item.SKU)
+        self.assertTrue(item.isUnbundleable)
+        self.assertEqual(2, len(item.bundleItems))
+        self.assertEqual(AdvancedCommerceBundleItemsDetailsBundleItem(SKU="AD_FREE_1M", description="Remove ads for the service.", displayName="Ad-free plan", price=4990,
+                                                                      taxCode="C003-00-1", appAppleId=1234567890, appleProductId="com.example.adfree"), item.bundleItems[0])
+        self.assertIsNone(item.bundleItems[1].appAppleId)
+        self.assertIsNone(item.bundleItems[1].appleProductId)
+
     def test_advanced_commerce_subscription_migrate_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionMigrateRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionMigrateRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionMigrateRequest).structure(request_dict, AdvancedCommerceSubscriptionMigrateRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionMigrateRequestV1).structure(request_dict, AdvancedCommerceSubscriptionMigrateRequestV1)
 
         self.assertIsNotNone(request.requestInfo)
         self.assertEqual("550e8400-e29b-41d4-a716-446655440006", str(request.requestInfo.requestReferenceId))
@@ -536,11 +677,29 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("targetProductId", request.targetProductId)
         self.assertEqual("taxCode", request.taxCode)
     
+    def test_advanced_commerce_subscription_migrate_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionMigrateRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionMigrateRequest.json')), AdvancedCommerceSubscriptionMigrateRequest)
+
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440006", str(request.requestInfo.requestReferenceId))
+        self.assertEqual("description", request.description)
+        self.assertEqual("display name", request.displayName)
+        self.assertEqual(1, len(request.items))
+        self.assertEqual("sku", request.items[0].SKU)
+        self.assertEqual([
+            AdvancedCommerceMigrateBundleItem(SKU="bundleItemSku1", description="bundle item description", displayName="bundle item 1", price=5000),
+            AdvancedCommerceMigrateBundleItem(SKU="bundleItemSku2", description="bundle item description", displayName="bundle item 2", price=3000, taxCode="bundleItemTaxCode",
+                                              appAppleId=1234567890, appleProductId="com.example.bundle.item")
+        ], request.items[0].bundleItems)
+        self.assertEqual([AdvancedCommerceSubscriptionMigrateItem(SKU="renewalSku", description="description", displayName="display name")], request.renewalItems)
+        self.assertEqual("targetProductId", request.targetProductId)
+        self.assertEqual("taxCode", request.taxCode)
+        self.assertEqual("USA", request.storefront)
+
     def test_advanced_commerce_subscription_modify_in_app_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequest).structure(request_dict, AdvancedCommerceSubscriptionModifyInAppRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequestV1).structure(request_dict, AdvancedCommerceSubscriptionModifyInAppRequestV1)
 
         self.assertIsNotNone(request.requestInfo)
         self.assertEqual("550e8400-e29b-41d4-a716-446655440007", str(request.requestInfo.requestReferenceId))
@@ -552,11 +711,25 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("taxCode", request.taxCode)
         self.assertEqual("USD", request.currency)
         
+    def test_advanced_commerce_subscription_modify_in_app_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json')), AdvancedCommerceSubscriptionModifyInAppRequest)
+
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440007", str(request.requestInfo.requestReferenceId))
+        self.assertEqual("transactionId", request.transactionId)
+        self.assertEqual(AdvancedCommerceEffective.IMMEDIATELY, request.effective)
+        self.assertEqual("display name", request.displayName)
+        self.assertEqual("USD", request.currency)
+        self.assertEqual("USA", request.storefront)
+        self.assertEqual([AdvancedCommerceSubscriptionModifyChangeItem(currentSKU="currentSku", description="description", displayName="display name", taxCode="taxCode",
+                                                                       period=AdvancedCommercePeriod.P1M, price=13000)], request.changeItems)
+        self.assertEqual("MODIFY_SUBSCRIPTION", request.operation)
+        self.assertEqual("2", request.version)
+
     def test_advanced_commerce_subscription_reactivate_in_app_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequest).structure(request_dict, AdvancedCommerceSubscriptionReactivateInAppRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequestV1).structure(request_dict, AdvancedCommerceSubscriptionReactivateInAppRequestV1)
 
         self.assertIsNotNone(request.requestInfo)
         self.assertEqual("550e8400-e29b-41d4-a716-446655440008", str(request.requestInfo.requestReferenceId))
@@ -564,11 +737,20 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual(1, len(request.items))
         self.assertEqual("sku", request.items[0].SKU)
     
+    def test_advanced_commerce_subscription_reactivate_in_app_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json')), AdvancedCommerceSubscriptionReactivateInAppRequest)
+
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440008", str(request.requestInfo.requestReferenceId))
+        self.assertEqual("transactionId", request.transactionId)
+        self.assertEqual("USA", request.storefront)
+        self.assertEqual("REACTIVATE_SUBSCRIPTION", request.operation)
+        self.assertEqual("2", request.version)
+
     def test_advanced_commerce_subscription_change_metadata_request_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionChangeMetadataRequest).structure(request_dict, AdvancedCommerceSubscriptionChangeMetadataRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionChangeMetadataRequestV1).structure(request_dict, AdvancedCommerceSubscriptionChangeMetadataRequestV1)
 
         self.assertIsNotNone(request.requestInfo)
         self.assertEqual("550e8400-e29b-41d4-a716-446655440009", str(request.requestInfo.requestReferenceId))
@@ -576,6 +758,16 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("currentSKU", request.items[0].currentSKU)
         self.assertEqual("sku", request.items[0].SKU)
     
+    def test_advanced_commerce_subscription_change_metadata_request_v2_deserialization(self):
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionChangeMetadataRequest).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequest.json')), AdvancedCommerceSubscriptionChangeMetadataRequest)
+
+        self.assertEqual("550e8400-e29b-41d4-a716-446655440009", str(request.requestInfo.requestReferenceId))
+        self.assertEqual(AdvancedCommerceEffective.IMMEDIATELY, request.effective)
+        self.assertEqual("IMMEDIATELY", request.rawEffective)
+        self.assertEqual("display name", request.displayName)
+        self.assertEqual("USA", request.storefront)
+        self.assertEqual([AdvancedCommerceSubscriptionChangeMetadataItem(currentSKU="currentSKU", SKU="sku", description="description", displayName="display name")], request.items)
+
     def test_advanced_commerce_subscription_migrate_descriptors_deserialization(self):
         json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionMigrateDescriptors.json')
 
@@ -608,10 +800,10 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("displayName", descriptors.displayName)
 
     def test_advanced_commerce_subscription_change_metadata_item_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItem.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItemV1.json')
 
         item_dict = json.loads(json_data)
-        item = _get_cattrs_converter(AdvancedCommerceSubscriptionChangeMetadataItem).structure(item_dict, AdvancedCommerceSubscriptionChangeMetadataItem)
+        item = _get_cattrs_converter(AdvancedCommerceSubscriptionChangeMetadataItemV1).structure(item_dict, AdvancedCommerceSubscriptionChangeMetadataItemV1)
 
         self.assertEqual("currentSku", item.currentSKU)
         self.assertEqual(AdvancedCommerceEffective.NEXT_BILL_CYCLE, item.effective)
@@ -620,14 +812,25 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("description", item.description)
         self.assertEqual("displayName", item.displayName)
     
+    def test_advanced_commerce_subscription_change_metadata_item_v2_deserialization(self):
+        item = _get_cattrs_converter(AdvancedCommerceSubscriptionChangeMetadataItem).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItem.json')), AdvancedCommerceSubscriptionChangeMetadataItem)
+
+        self.assertEqual("currentSku", item.currentSKU)
+        self.assertEqual("sku", item.SKU)
+        self.assertEqual("description", item.description)
+        self.assertEqual("displayName", item.displayName)
+        self.assertEqual("taxCode", item.taxCode)
+        self.assertEqual([AdvancedCommerceChangeMetadataBundleItem(currentSKU="currentBundleItemSku", SKU="bundleItemSku", description="bundle item description", displayName="bundle item")], item.bundleItems)
+        self.assertEqual([AdvancedCommercePartner(id="partner-1", name="Partner One")], item.partners)
+
     def test_effective_is_set_from_raw_effective(self):
         change_metadata_descriptors = AdvancedCommerceSubscriptionChangeMetadataDescriptors(rawEffective="IMMEDIATELY")
         self.assertEqual(AdvancedCommerceEffective.IMMEDIATELY, change_metadata_descriptors.effective)
         self.assertEqual(AdvancedCommerceSubscriptionChangeMetadataDescriptors(effective=AdvancedCommerceEffective.IMMEDIATELY), change_metadata_descriptors)
 
-        change_metadata_item = AdvancedCommerceSubscriptionChangeMetadataItem(currentSKU="sku", rawEffective="NEXT_BILL_CYCLE")
+        change_metadata_item = AdvancedCommerceSubscriptionChangeMetadataItemV1(currentSKU="sku", rawEffective="NEXT_BILL_CYCLE")
         self.assertEqual(AdvancedCommerceEffective.NEXT_BILL_CYCLE, change_metadata_item.effective)
-        self.assertEqual(AdvancedCommerceSubscriptionChangeMetadataItem(currentSKU="sku", effective=AdvancedCommerceEffective.NEXT_BILL_CYCLE), change_metadata_item)
+        self.assertEqual(AdvancedCommerceSubscriptionChangeMetadataItemV1(currentSKU="sku", effective=AdvancedCommerceEffective.NEXT_BILL_CYCLE), change_metadata_item)
 
         modify_descriptors = AdvancedCommerceSubscriptionModifyDescriptors(rawEffective="IMMEDIATELY")
         self.assertEqual(AdvancedCommerceEffective.IMMEDIATELY, modify_descriptors.effective)
@@ -659,10 +862,10 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual(12000, item.price)
     
     def test_advanced_commerce_subscription_modify_change_item_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyChangeItem.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyChangeItemV1.json')
 
         item_dict = json.loads(json_data)
-        item = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyChangeItem).structure(item_dict, AdvancedCommerceSubscriptionModifyChangeItem)
+        item = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyChangeItemV1).structure(item_dict, AdvancedCommerceSubscriptionModifyChangeItemV1)
 
         self.assertEqual("currentSku", item.currentSKU)
         self.assertEqual("sku", item.SKU)
@@ -670,6 +873,23 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("displayName", item.displayName)
         self.assertEqual(13000, item.price)
     
+    def test_advanced_commerce_subscription_modify_change_item_v2_deserialization(self):
+        item = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyChangeItem).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyChangeItem.json')), AdvancedCommerceSubscriptionModifyChangeItem)
+
+        self.assertEqual("transactionId", item.transactionId)
+        self.assertEqual("currentSku", item.currentSKU)
+        self.assertEqual("sku", item.SKU)
+        self.assertEqual("description", item.description)
+        self.assertEqual("displayName", item.displayName)
+        self.assertEqual("taxCode", item.taxCode)
+        self.assertEqual(AdvancedCommercePeriod.P1M, item.period)
+        self.assertIsNone(item.price)
+        self.assertEqual([AdvancedCommerceSeatPriceTier(maximumSeatQuantity=10, price=13000)], item.seatPriceTiers)
+        self.assertEqual(4, item.finalQuantity)
+        self.assertEqual(AdvancedCommerceOffer(period=AdvancedCommerceOfferPeriod.P1W, periodCount=1, price=0), item.offer)
+        self.assertEqual([AdvancedCommerceModifyBundleItem(currentSKU="currentBundleItemSku", SKU="bundleItemSku", description="bundle item description", displayName="bundle item",
+                                                           price=6000, previousTransactionId="bundleItemTransactionId")], item.bundleItems)
+
     def test_advanced_commerce_subscription_modify_remove_item_deserialization(self):
         json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyRemoveItem.json')
 
@@ -687,32 +907,39 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("P3M", change.period)
     
     def test_advanced_commerce_subscription_price_change_item_deserialization(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionPriceChangeItem.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionPriceChangeItemV1.json')
 
         item_dict = json.loads(json_data)
-        item = _get_cattrs_converter(AdvancedCommerceSubscriptionPriceChangeItem).structure(item_dict, AdvancedCommerceSubscriptionPriceChangeItem)
+        item = _get_cattrs_converter(AdvancedCommerceSubscriptionPriceChangeItemV1).structure(item_dict, AdvancedCommerceSubscriptionPriceChangeItemV1)
 
         self.assertEqual("sku", item.SKU)
         self.assertEqual(16000, item.price)
         self.assertEqual("dependentSKU", item.dependentSKUs[0])
+
+    def test_advanced_commerce_subscription_price_change_item_v2_deserialization(self):
+        item = _get_cattrs_converter(AdvancedCommerceSubscriptionPriceChangeItem).structure(json.loads(read_data_from_file('tests/resources/models/advancedCommerceSubscriptionPriceChangeItem.json')), AdvancedCommerceSubscriptionPriceChangeItem)
+
+        self.assertEqual("sku", item.SKU)
+        self.assertEqual(16000, item.price)
+        self.assertEqual([AdvancedCommerceSeatPriceTier(maximumSeatQuantity=5, price=16000), AdvancedCommerceSeatPriceTier(price=12000)], item.seatPriceTiers)
 
     def test_advanced_commerce_subscription_price_change_item_dependent_sku_validation(self):
         valid_sku = "A" * 128
         too_long_sku = "A" * 129
 
         # Valid SKU in dependentSKUs is accepted
-        item = AdvancedCommerceSubscriptionPriceChangeItem(SKU="sku", price=1000, dependentSKUs=[valid_sku])
+        item = AdvancedCommerceSubscriptionPriceChangeItemV1(SKU="sku", price=1000, dependentSKUs=[valid_sku])
         self.assertEqual(valid_sku, item.dependentSKUs[0])
 
         # Too-long SKU in dependentSKUs raises ValueError
         with self.assertRaises(ValueError):
-            AdvancedCommerceSubscriptionPriceChangeItem(SKU="sku", price=1000, dependentSKUs=[too_long_sku])
+            AdvancedCommerceSubscriptionPriceChangeItemV1(SKU="sku", price=1000, dependentSKUs=[too_long_sku])
 
         with self.assertRaises(ValueError):
-            AdvancedCommerceSubscriptionPriceChangeItem(SKU="sku", price=1000, dependentSKUs=[None])
+            AdvancedCommerceSubscriptionPriceChangeItemV1(SKU="sku", price=1000, dependentSKUs=[None])
 
         # None list is allowed (field is optional)
-        item_none = AdvancedCommerceSubscriptionPriceChangeItem(SKU="sku", price=1000, dependentSKUs=None)
+        item_none = AdvancedCommerceSubscriptionPriceChangeItemV1(SKU="sku", price=1000, dependentSKUs=None)
         self.assertIsNone(item_none.dependentSKUs)
 
     def test_advanced_commerce_subscription_reactivate_item_deserialization(self):
@@ -753,44 +980,55 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual("signed_transaction_info_value", response.signedTransactionInfo)
 
     def test_one_time_charge_create_request_deserialization_sets_operation_and_version(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequest).structure(request_dict, AdvancedCommerceOneTimeChargeCreateRequest)
+        request = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequestV1).structure(request_dict, AdvancedCommerceOneTimeChargeCreateRequestV1)
 
-        result = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequest).unstructure(request)
+        result = _get_cattrs_converter(AdvancedCommerceOneTimeChargeCreateRequestV1).unstructure(request)
         self.assertEqual("CREATE_ONE_TIME_CHARGE", result["operation"])
         self.assertEqual("1", result["version"])
 
     def test_subscription_create_request_deserialization_sets_operation_and_version(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequest).structure(request_dict, AdvancedCommerceSubscriptionCreateRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequestV1).structure(request_dict, AdvancedCommerceSubscriptionCreateRequestV1)
 
-        result = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequest).unstructure(request)
+        result = _get_cattrs_converter(AdvancedCommerceSubscriptionCreateRequestV1).unstructure(request)
         self.assertEqual("CREATE_SUBSCRIPTION", result["operation"])
         self.assertEqual("1", result["version"])
 
     def test_subscription_modify_in_app_request_deserialization_sets_operation_and_version(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequest).structure(request_dict, AdvancedCommerceSubscriptionModifyInAppRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequestV1).structure(request_dict, AdvancedCommerceSubscriptionModifyInAppRequestV1)
 
-        result = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequest).unstructure(request)
+        result = _get_cattrs_converter(AdvancedCommerceSubscriptionModifyInAppRequestV1).unstructure(request)
         self.assertEqual("MODIFY_SUBSCRIPTION", result["operation"])
         self.assertEqual("1", result["version"])
 
     def test_subscription_reactivate_in_app_request_deserialization_sets_operation_and_version(self):
-        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json')
+        json_data = read_data_from_file('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json')
 
         request_dict = json.loads(json_data)
-        request = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequest).structure(request_dict, AdvancedCommerceSubscriptionReactivateInAppRequest)
+        request = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequestV1).structure(request_dict, AdvancedCommerceSubscriptionReactivateInAppRequestV1)
 
-        result = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequest).unstructure(request)
+        result = _get_cattrs_converter(AdvancedCommerceSubscriptionReactivateInAppRequestV1).unstructure(request)
         self.assertEqual("REACTIVATE_SUBSCRIPTION", result["operation"])
         self.assertEqual("1", result["version"])
+
+    def test_v2_in_app_requests_serialize_operation_and_version_2(self):
+        for cls, file, operation in [(AdvancedCommerceOneTimeChargeCreateRequest, 'advancedCommerceOneTimeChargeCreateRequest', 'CREATE_ONE_TIME_CHARGE'),
+                                     (AdvancedCommerceSubscriptionCreateRequest, 'advancedCommerceSubscriptionCreateRequest', 'CREATE_SUBSCRIPTION'),
+                                     (AdvancedCommerceSubscriptionModifyInAppRequest, 'advancedCommerceSubscriptionModifyInAppRequest', 'MODIFY_SUBSCRIPTION'),
+                                     (AdvancedCommerceSubscriptionReactivateInAppRequest, 'advancedCommerceSubscriptionReactivateInAppRequest', 'REACTIVATE_SUBSCRIPTION')]:
+            with self.subTest(cls=cls.__name__):
+                converter = _get_cattrs_converter(cls)
+                result = converter.unstructure(converter.structure(json.loads(read_data_from_file(f'tests/resources/models/{file}.json')), cls))
+                self.assertEqual(operation, result["operation"])
+                self.assertEqual("2", result["version"])
 
     def test_renewal_info_advanced_commerce_offer_decoding(self):
         signed_renewal_info = create_signed_data_from_json('tests/resources/models/signedRenewalInfoAdvancedCommerceOffer.json')
@@ -845,7 +1083,7 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         for path, decode in [('tests/resources/models/signedTransactionAdvancedCommerceOffer.json', verifier.verify_and_decode_transaction),
                              ('tests/resources/models/signedRenewalInfoAdvancedCommerceOffer.json', verifier.verify_and_decode_renewal_info)]:
             for obj, key in [('descriptors', 'displayName'), ('descriptors', 'description'),
-                             ('offer', 'price'), ('offer', 'period'), ('offer', 'periodCount'), ('offer', 'reason')]:
+                             ('offer', 'price'), ('offer', 'period'), ('offer', 'periodCount')]:
                 for missing in (True, False):
                     with self.subTest(path=path, field=f'{obj}.{key}', missing=missing):
                         payload = json.loads(read_data_from_file(path))
@@ -972,27 +1210,40 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
 
     def test_concrete_types_keep_the_inherited_attribute_order(self):
         expected = {
-            AdvancedCommerceOneTimeChargeItem: ['SKU', 'description', 'displayName', 'price'],
-            AdvancedCommerceSubscriptionCreateItem: ['SKU', 'description', 'displayName', 'price', 'offer'],
-            AdvancedCommerceSubscriptionMigrateItem: ['SKU', 'description', 'displayName'],
-            AdvancedCommerceSubscriptionMigrateRenewalItem: ['SKU', 'description', 'displayName'],
-            AdvancedCommerceSubscriptionModifyAddItem: ['SKU', 'description', 'displayName', 'price', 'offer', 'proratedPrice'],
-            AdvancedCommerceSubscriptionModifyChangeItem: ['SKU', 'description', 'displayName', 'currentSKU', 'effective', 'price', 'reason', 'offer', 'proratedPrice'],
+            AdvancedCommerceOneTimeChargeItem: ['SKU', 'description', 'displayName', 'price', 'partners', 'taxCode'],
+            AdvancedCommerceOneTimeChargeItemV1: ['SKU', 'description', 'displayName', 'price', 'partners'],
+            AdvancedCommerceSubscriptionCreateItem: ['SKU', 'description', 'displayName', 'bundleItems', 'finalQuantity', 'isUnbundleable', 'offer', 'partners', 'period', 'previousTransactionId', 'price', 'seatPriceTiers', 'taxCode'],
+            AdvancedCommerceSubscriptionCreateItemV1: ['SKU', 'description', 'displayName', 'offer', 'partners', 'price'],
+            AdvancedCommerceSubscriptionMigrateItem: ['SKU', 'description', 'displayName', 'bundleItems', 'partners'],
+            AdvancedCommerceSubscriptionMigrateItemV1: ['SKU', 'description', 'displayName', 'partners'],
+            AdvancedCommerceSubscriptionMigrateRenewalItem: ['SKU', 'description', 'displayName', 'partners'],
+            AdvancedCommerceSubscriptionModifyAddItem: ['SKU', 'description', 'displayName', 'price', 'offer', 'partners', 'proratedPrice'],
+            AdvancedCommerceSubscriptionModifyChangeItem: ['currentSKU', 'description', 'displayName', 'period', 'taxCode', 'SKU', 'bundleItems', 'finalQuantity', 'offer', 'partners', 'price', 'seatPriceTiers', 'transactionId'],
+            AdvancedCommerceSubscriptionModifyChangeItemV1: ['SKU', 'description', 'displayName', 'currentSKU', 'effective', 'reason', 'offer', 'partners', 'price', 'proratedPrice'],
             AdvancedCommerceRequestRefundItem: ['SKU', 'refundReason', 'refundType', 'revoke', 'refundAmount'],
             AdvancedCommerceSubscriptionModifyRemoveItem: ['SKU'],
-            AdvancedCommerceSubscriptionPriceChangeItem: ['SKU', 'price', 'dependentSKUs'],
+            AdvancedCommerceSubscriptionPriceChangeItem: ['SKU', 'price', 'seatPriceTiers'],
+            AdvancedCommerceSubscriptionPriceChangeItemV1: ['SKU', 'dependentSKUs', 'price'],
             AdvancedCommerceSubscriptionReactivateItem: ['SKU'],
             AdvancedCommerceSubscriptionMigrateDescriptors: ['description', 'displayName'],
-            AdvancedCommerceOneTimeChargeCreateRequest: ['requestInfo', 'currency', 'item', 'taxCode', 'storefront'],
-            AdvancedCommerceSubscriptionCreateRequest: ['requestInfo', 'currency', 'descriptors', 'items', 'period', 'taxCode', 'previousTransactionId', 'storefront'],
-            AdvancedCommerceSubscriptionModifyInAppRequest: ['requestInfo', 'retainBillingCycle', 'transactionId', 'addItems', 'changeItems', 'currency', 'descriptors', 'periodChange', 'removeItems', 'storefront', 'taxCode'],
-            AdvancedCommerceSubscriptionReactivateInAppRequest: ['requestInfo', 'transactionId', 'items', 'storefront'],
-            AdvancedCommerceRequestRefundRequest: ['requestInfo', 'items', 'refundRiskingPreference', 'currency', 'storefront'],
+            AdvancedCommerceOneTimeChargeCreateRequest: ['requestInfo', 'currency', 'items', 'storefront', 'taxCode'],
+            AdvancedCommerceOneTimeChargeCreateRequestV1: ['requestInfo', 'currency', 'item', 'taxCode', 'storefront'],
+            AdvancedCommerceSubscriptionCreateRequest: ['requestInfo', 'currency', 'items', 'displayName', 'period', 'principalAppAppleId', 'storefront', 'taxCode'],
+            AdvancedCommerceSubscriptionCreateRequestV1: ['requestInfo', 'currency', 'descriptors', 'items', 'period', 'taxCode', 'previousTransactionId', 'storefront'],
+            AdvancedCommerceSubscriptionModifyInAppRequest: ['requestInfo', 'changeItems', 'currency', 'effective', 'transactionId', 'displayName', 'storefront'],
+            AdvancedCommerceSubscriptionModifyInAppRequestV1: ['requestInfo', 'retainBillingCycle', 'transactionId', 'addItems', 'changeItems', 'currency', 'descriptors', 'periodChange', 'removeItems', 'storefront', 'taxCode'],
+            AdvancedCommerceSubscriptionReactivateInAppRequest: ['requestInfo', 'transactionId', 'storefront'],
+            AdvancedCommerceSubscriptionReactivateInAppRequestV1: ['requestInfo', 'transactionId', 'items', 'storefront'],
+            AdvancedCommerceRequestRefundRequest: ['requestInfo', 'refundItem', 'currency', 'refundRiskingPreference', 'storefront'],
+            AdvancedCommerceRequestRefundRequestV1: ['requestInfo', 'items', 'refundRiskingPreference', 'currency', 'storefront'],
             AdvancedCommerceSubscriptionCancelRequest: ['requestInfo', 'storefront'],
-            AdvancedCommerceSubscriptionChangeMetadataRequest: ['requestInfo', 'descriptors', 'items', 'storefront', 'taxCode'],
-            AdvancedCommerceSubscriptionMigrateRequest: ['requestInfo', 'descriptors', 'items', 'targetProductId', 'taxCode', 'renewalItems', 'storefront'],
+            AdvancedCommerceSubscriptionChangeMetadataRequest: ['requestInfo', 'effective', 'displayName', 'items', 'storefront'],
+            AdvancedCommerceSubscriptionChangeMetadataRequestV1: ['requestInfo', 'descriptors', 'items', 'storefront', 'taxCode'],
+            AdvancedCommerceSubscriptionMigrateRequest: ['requestInfo', 'items', 'targetProductId', 'taxCode', 'description', 'displayName', 'renewalItems', 'storefront'],
+            AdvancedCommerceSubscriptionMigrateRequestV1: ['requestInfo', 'descriptors', 'items', 'targetProductId', 'taxCode', 'renewalItems', 'storefront'],
             AdvancedCommerceSubscriptionPriceChangeRequest: ['requestInfo', 'items', 'currency', 'storefront'],
-            AdvancedCommerceSubscriptionRevokeRequest: ['requestInfo', 'refundReason', 'refundRiskingPreference', 'refundType', 'storefront'],
+            AdvancedCommerceSubscriptionPriceChangeRequestV1: ['requestInfo', 'items', 'currency', 'storefront'],
+            AdvancedCommerceSubscriptionRevokeRequest: ['requestInfo', 'refundReason', 'refundRiskingPreference', 'refundType', 'revokeSeatQuantity', 'storefront'],
         }
         validators = {
             'SKU': HelperValidationUtils.sku_validator,
@@ -1006,9 +1257,11 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
                 self.assertEqual([], [name for name, p in parameters.items() if p.kind != inspect.Parameter.KEYWORD_ONLY])
                 cls_fields = attr.fields_dict(cls)
                 for name, validator in validators.items():
-                    if name in cls_fields:
+                    if name in cls_fields and cls_fields[name].default is attr.NOTHING:
                         self.assertIs(validator, cls_fields[name].validator)
-                        self.assertIs(attr.NOTHING, cls_fields[name].default)
+                    elif name in cls_fields:
+                        self.assertIsNone(cls_fields[name].default)
+                        self.assertIs(validator, cls_fields[name].validator.validator)
                 if 'requestInfo' in cls_fields:
                     self.assertIs(attr.NOTHING, cls_fields['requestInfo'].default)
 
@@ -1025,13 +1278,13 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
             AdvancedCommerceSubscriptionCancelRequest()
 
     def test_advanced_commerce_response_attribute_types(self):
-        for cls in [AdvancedCommerceSubscriptionCancelResponse, AdvancedCommerceSubscriptionChangeMetadataResponse,
-                    AdvancedCommerceSubscriptionMigrateResponse, AdvancedCommerceSubscriptionPriceChangeResponse,
-                    AdvancedCommerceSubscriptionRevokeResponse]:
+        for cls, extra in [(AdvancedCommerceSubscriptionCancelResponse, ['transactions']), (AdvancedCommerceSubscriptionChangeMetadataResponse, []),
+                           (AdvancedCommerceSubscriptionMigrateResponse, []), (AdvancedCommerceSubscriptionPriceChangeResponse, []),
+                           (AdvancedCommerceSubscriptionRevokeResponse, ['transactions'])]:
             with self.subTest(cls=cls.__name__):
                 self.assertIs(str, attr.fields(cls).signedRenewalInfo.type)
                 self.assertIs(str, attr.fields(cls).signedTransactionInfo.type)
-                self.assertEqual(['signedRenewalInfo', 'signedTransactionInfo'], list(inspect.signature(cls).parameters))
+                self.assertEqual(['signedRenewalInfo', 'signedTransactionInfo'] + extra, list(inspect.signature(cls).parameters))
         self.assertIs(str, attr.fields(AdvancedCommerceRequestRefundResponse).signedTransactionInfo.type)
         self.assertEqual(Optional[str], attr.fields(AdvancedCommerceRequestRefundResponse).signedRenewalInfo.type)
         parameters = inspect.signature(AdvancedCommerceRequestRefundResponse).parameters
@@ -1096,8 +1349,8 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
             values = dict(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True)
             with self.subTest(field=field):
                 with self.assertRaises(ValueError):
-                    AdvancedCommerceSubscriptionModifyInAppRequest(**dict(values, **{field: None}))
-                request = AdvancedCommerceSubscriptionModifyInAppRequest(**values)
+                    AdvancedCommerceSubscriptionModifyInAppRequestV1(**dict(values, **{field: None}))
+                request = AdvancedCommerceSubscriptionModifyInAppRequestV1(**values)
                 with self.assertRaises(ValueError):
                     setattr(request, field, None)
 
@@ -1107,11 +1360,16 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual(int, offer_fields.price.type)
         self.assertEqual(AdvancedCommerceOfferPeriod, offer_fields.period.type)
         self.assertEqual(str, offer_fields.rawPeriod.type)
-        self.assertEqual(AdvancedCommerceOfferReason, offer_fields.reason.type)
-        self.assertEqual(str, offer_fields.rawReason.type)
+        self.assertEqual(Optional[AdvancedCommerceOfferReason], offer_fields.reason.type)
+        self.assertEqual(Optional[str], offer_fields.rawReason.type)
+        offer_v1_fields = attr.fields(AdvancedCommerceOfferV1)
+        self.assertEqual(AdvancedCommerceOfferPeriod, offer_v1_fields.period.type)
+        self.assertEqual(str, offer_v1_fields.rawPeriod.type)
+        self.assertEqual(AdvancedCommerceOfferReason, offer_v1_fields.reason.type)
+        self.assertEqual(str, offer_v1_fields.rawReason.type)
         self.assertEqual(str, attr.fields(AdvancedCommerceDescriptors).description.type)
         self.assertEqual(str, attr.fields(AdvancedCommerceDescriptors).displayName.type)
-        for cls, names in [(AdvancedCommerceOffer, ['periodCount', 'price']), (AdvancedCommerceDescriptors, ['description', 'displayName'])]:
+        for cls, names in [(AdvancedCommerceOffer, ['periodCount', 'price']), (AdvancedCommerceOfferV1, ['periodCount', 'price']), (AdvancedCommerceDescriptors, ['description', 'displayName'])]:
             parameters = inspect.signature(cls).parameters
             for name in names:
                 self.assertIs(inspect.Parameter.empty, parameters[name].default)
@@ -1120,7 +1378,8 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
         self.assertEqual('price cannot be None', str(context.exception))
 
     def test_offer_and_descriptors_without_a_field_fail_to_decode(self):
-        for cls, value in [(AdvancedCommerceOffer, {"period": "P1M", "periodCount": 3, "price": 4990, "reason": "WIN_BACK"}),
+        for cls, value in [(AdvancedCommerceOffer, {"period": "P1M", "periodCount": 3, "price": 4990}),
+                           (AdvancedCommerceOfferV1, {"period": "P1M", "periodCount": 3, "price": 4990, "reason": "WIN_BACK"}),
                            (AdvancedCommerceDescriptors, {"description": "description", "displayName": "display name"})]:
             converter = _get_cattrs_converter(cls)
             self.assertIsInstance(converter.structure(value, cls), cls)
@@ -1142,8 +1401,9 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
             AdvancedCommerceOffer(periodCount=1, period=AdvancedCommerceOfferPeriod.P1M, reason=AdvancedCommerceOfferReason.ACQUISITION)
         with self.assertRaises(ValueError):
             AdvancedCommerceOffer(periodCount=1, price=1000, reason=AdvancedCommerceOfferReason.ACQUISITION)
+        self.assertIsNone(AdvancedCommerceOffer(periodCount=1, price=1000, period=AdvancedCommerceOfferPeriod.P1M).reason)
         with self.assertRaises(ValueError):
-            AdvancedCommerceOffer(periodCount=1, price=1000, period=AdvancedCommerceOfferPeriod.P1M)
+            AdvancedCommerceOfferV1(periodCount=1, price=1000, period=AdvancedCommerceOfferPeriod.P1M)
         with self.assertRaises(ValueError):
             AdvancedCommerceOffer(periodCount=13, price=1000, period=AdvancedCommerceOfferPeriod.P1M, reason=AdvancedCommerceOfferReason.ACQUISITION)
         with self.assertRaises(ValueError):

@@ -16,6 +16,7 @@ from .OfferType import OfferType
 from .PriceIncreaseStatus import PriceIncreaseStatus
 from .RenewalBillingPlanType import RenewalBillingPlanType
 from .RenewalCommitmentInfo import RenewalCommitmentInfo
+from .RenewalMultiSeatInfo import RenewalMultiSeatInfo
 
 @define
 class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
@@ -65,6 +66,13 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/currency
     """
 
+    commitmentInfo: Optional[RenewalCommitmentInfo] = attr.ib(default=None, kw_only=True)
+    """
+    Information about the renewal of the commitment, such as whether it renews and its renewal price, for a monthly subscription with a 12-month commitment.
+
+    https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo
+    """
+
     eligibleWinBackOfferIds: Optional[List[str]] = attr.ib(default=None, kw_only=True)
     """
     The list of win-back offer IDs that the customer is eligible for.
@@ -108,6 +116,13 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     A Boolean value that indicates whether the App Store is attempting to automatically renew the expired subscription.
 
     https://developer.apple.com/documentation/appstoreserverapi/isinbillingretryperiod
+    """
+
+    multiSeatInfo: Optional[RenewalMultiSeatInfo] = attr.ib(default=None, kw_only=True)
+    """
+    Information about the seats in the next renewal.
+
+    https://developer.apple.com/documentation/appstoreserverapi/renewalmultiseatinfo
     """
 
     offerDiscountType: Optional[OfferDiscountType] = OfferDiscountType.create_main_attr('rawOfferDiscountType', kw_only=True)
@@ -181,6 +196,18 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/recentsubscriptionstartdate
     """
 
+    renewalBillingPlanType: Optional[RenewalBillingPlanType] = RenewalBillingPlanType.create_main_attr('rawRenewalBillingPlanType', kw_only=True)
+    """
+    The billing plan of the subscription’s next renewal, either billed up front or billed monthly with a 12-month commitment.
+
+    https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype
+    """
+
+    rawRenewalBillingPlanType: Optional[str] = RenewalBillingPlanType.create_raw_attr('renewalBillingPlanType')
+    """
+    See renewalBillingPlanType
+    """
+
     renewalDate: Optional[int] = attr.ib(default=None, kw_only=True)
     """
     The UNIX time, in milliseconds, when the most recent auto-renewable subscription purchase expires.
@@ -195,6 +222,13 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/renewalprice
     """
 
+    renewalQuantity: Optional[int] = attr.ib(default=None, kw_only=True)
+    """
+    The number of seats that renew at the next renewal date.
+
+    https://developer.apple.com/documentation/appstoreserverapi/renewalquantity
+    """
+
     signedDate: Optional[int] = attr.ib(default=None, kw_only=True)
     """
     The UNIX time, in milliseconds, that the App Store signed the JSON Web Signature (JWS) data.
@@ -207,19 +241,4 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     Renewal information that is present only for Advanced Commerce SKUs.
 
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerenewalinfo
-    """
-
-    commitmentInfo: Optional[RenewalCommitmentInfo] = attr.ib(default=None, kw_only=True)
-    """
-    https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo
-    """
-
-    renewalBillingPlanType: Optional[RenewalBillingPlanType] = RenewalBillingPlanType.create_main_attr('rawRenewalBillingPlanType', kw_only=True)
-    """
-    https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype
-    """
-
-    rawRenewalBillingPlanType: Optional[str] = RenewalBillingPlanType.create_raw_attr('renewalBillingPlanType')
-    """
-    See renewalBillingPlanType
     """

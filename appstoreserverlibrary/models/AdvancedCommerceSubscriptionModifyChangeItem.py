@@ -1,28 +1,29 @@
 # Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-from typing import Optional
+from typing import Optional, List
 
 from attr import define
 import attr
 
-from .AbstractAdvancedCommerceItem import AbstractAdvancedCommerceItem
-from .AdvancedCommerceEffective import AdvancedCommerceEffective
+from .AdvancedCommerceModifyBundleItem import AdvancedCommerceModifyBundleItem
 from .AdvancedCommerceOffer import AdvancedCommerceOffer
-from .AdvancedCommerceReason import AdvancedCommerceReason
+from .AdvancedCommercePartner import AdvancedCommercePartner
+from .AdvancedCommercePeriod import AdvancedCommercePeriod
+from .AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 from .HelperValidationUtils import HelperValidationUtils
-from .LibraryUtility import validate_not_none
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 
 @define
-class AdvancedCommerceSubscriptionModifyChangeItem(AbstractAdvancedCommerceItem):
+class AdvancedCommerceSubscriptionModifyChangeItem(AttrsRawValueAware):
     """
     The data your app provides to change an item of an auto-renewable subscription.
 
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem
     """
 
-    SKU: str = attr.ib(kw_only=True, validator=HelperValidationUtils.sku_validator)
+    currentSKU: str = attr.ib(kw_only=True, validator=HelperValidationUtils.sku_validator)
     """
-    The product identifier of an Apple In-App Purchase product you manage in your own system.
+    The item’s current SKU.
 
     https://developer.apple.com/documentation/advancedcommerceapi/sku
     """
@@ -41,40 +42,42 @@ class AdvancedCommerceSubscriptionModifyChangeItem(AbstractAdvancedCommerceItem)
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
-    currentSKU: str = attr.ib(kw_only=True, validator=HelperValidationUtils.sku_validator)
+    period: AdvancedCommercePeriod = AdvancedCommercePeriod.create_main_attr('rawPeriod', raw_required=True, kw_only=True)
     """
-    The product identifier of an Apple In-App Purchase product you manage in your own system.
+    The duration of a single cycle of an auto-renewable subscription.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/period
+    """
+
+    rawPeriod: str = AdvancedCommercePeriod.create_raw_attr('period', required=True)
+    """
+    See period
+    """
+
+    taxCode: str = attr.ib(kw_only=True, validator=validate_not_none)
+    """
+    A tax code that applies to a SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
+    """
+
+    SKU: Optional[str] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.sku_validator))
+    """
+    A new SKU for the item.
 
     https://developer.apple.com/documentation/advancedcommerceapi/sku
     """
 
-    effective: AdvancedCommerceEffective = AdvancedCommerceEffective.create_main_attr('rawEffective', raw_required=True, kw_only=True)
+    bundleItems: Optional[List[AdvancedCommerceModifyBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
     """
-    A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/effective
+    https://developer.apple.com/documentation/advancedcommerceapi/modifybundleitem
     """
 
-    rawEffective: str = AdvancedCommerceEffective.create_raw_attr('effective', required=True)
+    finalQuantity: Optional[int] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.ge(1)))
     """
-    See effective
-    """
+    The total number of seats for an item that a customer buys as a multiseat purchase, after the change.
 
-    price: int = attr.ib(kw_only=True, validator=validate_not_none)
-    """
-    A price, in milliunits of a currency, for an Advanced Commerce API SKU.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/price
-    """
-
-    reason: AdvancedCommerceReason = AdvancedCommerceReason.create_main_attr('rawReason', raw_required=True, kw_only=True)
-    """
-    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem
-    """
-
-    rawReason: str = AdvancedCommerceReason.create_raw_attr('reason', required=True)
-    """
-    See reason
+    https://developer.apple.com/documentation/advancedcommerceapi/finalquantity
     """
 
     offer: Optional[AdvancedCommerceOffer] = attr.ib(default=None, kw_only=True)
@@ -84,9 +87,30 @@ class AdvancedCommerceSubscriptionModifyChangeItem(AbstractAdvancedCommerceItem)
     https://developer.apple.com/documentation/advancedcommerceapi/offer
     """
 
-    proratedPrice: Optional[int] = attr.ib(default=None, kw_only=True)
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
     """
-    A prorated price, in milliunits of a currency, for an Advanced Commerce API SKU.
+    The identifier and name of a mini app partner associated with a purchase.
 
-    https://developer.apple.com/documentation/advancedcommerceapi/proratedprice
+    https://developer.apple.com/documentation/advancedcommerceapi/partner
+    """
+
+    price: Optional[int] = attr.ib(default=None, kw_only=True)
+    """
+    The price of the item.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/price
+    """
+
+    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(HelperValidationUtils.items_validator, attr.validators.max_len(5))))
+    """
+    The volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier
+    """
+
+    transactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    A unique identifier that the App Store generates for a transaction.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/transactionid
     """

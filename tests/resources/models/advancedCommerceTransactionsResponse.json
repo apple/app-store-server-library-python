@@ -1,0 +1,13 @@
+{
+  "signedTransactionInfo": "signed_transaction_info",
+  "signedRenewalInfo": "signed_renewal_info",
+  "transactions": [
+    {
+      "signedTransactionInfo": "signed_bundle_item_transaction_info",
+      "signedRenewalInfo": "signed_bundle_item_renewal_info"
+    },
+    {
+      "signedTransactionInfo": "signed_one_time_charge_transaction_info"
+    }
+  ]
+}

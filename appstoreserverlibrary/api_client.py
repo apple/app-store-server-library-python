@@ -16,6 +16,13 @@ from cryptography.hazmat.primitives import serialization
 
 from appstoreserverlibrary.models.LibraryUtility import _get_cattrs_converter
 from .models.AdvancedCommerceRequestRefundRequest import AdvancedCommerceRequestRefundRequest
+from .models.AdvancedCommerceBundleItemsDetailsResponse import AdvancedCommerceBundleItemsDetailsResponse
+from .models.AdvancedCommerceRequestRefundRequestV1 import AdvancedCommerceRequestRefundRequestV1
+from .models.AdvancedCommerceSubscriptionChangeMetadataRequestV1 import AdvancedCommerceSubscriptionChangeMetadataRequestV1
+from .models.AdvancedCommerceSubscriptionMigrateRequestV1 import AdvancedCommerceSubscriptionMigrateRequestV1
+from .models.AdvancedCommerceSubscriptionPriceChangeRequestV1 import AdvancedCommerceSubscriptionPriceChangeRequestV1
+from .models.AdvancedCommerceTransactionsResponse import AdvancedCommerceTransactionsResponse
+from .models.AssociateSeatRequest import AssociateSeatRequest
 from .models.AdvancedCommerceRequestRefundResponse import AdvancedCommerceRequestRefundResponse
 from .models.AdvancedCommerceSubscriptionCancelRequest import AdvancedCommerceSubscriptionCancelRequest
 from .models.AdvancedCommerceSubscriptionCancelResponse import AdvancedCommerceSubscriptionCancelResponse
@@ -28,6 +35,8 @@ from .models.AdvancedCommerceSubscriptionPriceChangeResponse import AdvancedComm
 from .models.AdvancedCommerceSubscriptionRevokeRequest import AdvancedCommerceSubscriptionRevokeRequest
 from .models.AdvancedCommerceSubscriptionRevokeResponse import AdvancedCommerceSubscriptionRevokeResponse
 from .models.CheckTestNotificationResponse import CheckTestNotificationResponse
+from .models.ClaimSeatRequest import ClaimSeatRequest
+from .models.ClaimSeatResponse import ClaimSeatResponse
 from .models.ConsumptionRequest import ConsumptionRequest
 from .models.ConsumptionRequestV1 import ConsumptionRequestV1
 from .models.DefaultConfigurationRequest import DefaultConfigurationRequest
@@ -39,6 +48,7 @@ from .models.GetCustomerGroupsResponse import GetCustomerGroupsResponse
 from .models.GetGroupMembersResponse import GetGroupMembersResponse
 from .models.GetImageListResponse import GetImageListResponse
 from .models.GetMessageListResponse import GetMessageListResponse
+from .models.GetSeatInfoResponse import GetSeatInfoResponse
 from .models.HistoryResponse import HistoryResponse
 from .models.ImageSize import ImageSize
 from .models.MassExtendRenewalDateRequest import MassExtendRenewalDateRequest
@@ -1127,6 +1137,13 @@ class APIError(IntEnum):
     https://developer.apple.com/documentation/appstoreserverapi/transactionidisnotoriginaltransactioniderror
     """
 
+    INVALID_QUANTITY = 4000191
+    """
+    Invalid request. quantity can't be more than one.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/invalidquantityerror
+    """
+
     DEPENDENT_SKUS_CANNOT_BE_SHARED = 4000192
     """
     Invalid request. dependentSKUs can't be shared between multiple SKUs.
@@ -1288,11 +1305,305 @@ class APIError(IntEnum):
     https://developer.apple.com/documentation/appstoreserverapi/invalidassignedtransactionnotsupportederror
     """
 
+    DUPLICATE_SKU_IN_REQUEST = 4000228
+    """
+    Invalid request. Duplicate SKUs aren't allowed in a single request.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/duplicateskuinrequesterror
+    """
+
+    BUNDLE_ITEM_PREVIOUS_TRANSACTION_ID_IS_BUNDLE = 4000230
+    """
+    Invalid request. A bundleItem's previousTransactionId must not reference a bundle subscription.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundleitemprevioustransactionidisbundleerror
+    """
+
+    INVALID_PARTNER_INFO = 4000231
+    """
+    Invalid request. The partner information is invalid. Both id and name are required.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/invalidpartnerinfoerror
+    """
+
+    BUNDLE_ITEMS_ON_NON_BUNDLE_PARENT = 4000232
+    """
+    Invalid request. leaves[] may only be specified for items that reference a bundle subscription.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsonnonbundleparenterror
+    """
+
+    INVALID_TARGET_TRANSACTION_ID = 4000235
+    """
+    Invalid request. The transactionId on a change item must match an existing item's transactionId.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/invalidtargettransactioniderror
+    """
+
+    STRUCTURAL_MISMATCH = 4000236
+    """
+    Invalid request. Cannot transition between standalone and bundle subscriptions.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/structuralmismatcherror
+    """
+
+    ROOT_BUNDLE_ITEM_SKU_COLLISION = 4000237
+    """
+    Invalid request. A bundleItem SKU cannot equal the root subscription's SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/rootbundleitemskucollisionerror
+    """
+
+    PREVIOUS_TRANSACTION_ID_ON_EXISTING_BUNDLE_ITEM = 4000238
+    """
+    Invalid request. The previousTransactionId field is only valid on bundle leaves that are new additions, not on leaves that match an existing leaf SKU.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/previoustransactionidonexistingbundleitemerror
+    """
+
+    SELF_REFERENTIAL_PREVIOUS_TRANSACTION_ID = 4000239
+    """
+    Invalid request. A bundleItem's previousTransactionId cannot reference the subscription being modified.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/selfreferentialprevioustransactioniderror
+    """
+
+    DUPLICATE_POST_STATE_SKU = 4000240
+    """
+    Invalid request. Two or more items or leaves would have the same SKU after the modify (including renames via sku).
+
+    https://developer.apple.com/documentation/advancedcommerceapi/duplicatepoststateskuerror
+    """
+
+    BUNDLE_TRANSACTION_ID_NOT_SUPPORTED = 4000241
+    """
+    An error that indicates the group subscription endpoint doesn’t support the transaction identifier of a bundle.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundletransactionidnotsupportederror
+    """
+
+    BUNDLE_ITEM_REMOVAL_REQUIRES_NEXT_BILL_CYCLE = 4000242
+    """
+    Invalid request. Removing a bundleItem is a downgrade and must be effective at NEXT_BILL_CYCLE; an IMMEDIATELY modify cannot drop existing bundleItems.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundleitemremovalrequiresnextbillcycleerror
+    """
+
+    BUNDLE_ITEM_ADDITION_REQUIRES_IMMEDIATELY = 4000243
+    """
+    Invalid request. Adding a bundleItem is an upgrade and must be effective IMMEDIATELY; a NEXT_BILL_CYCLE modify cannot introduce new bundleItems.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundleitemadditionrequiresimmediatelyerror
+    """
+
+    BAD_REQUEST_INVALID_TEXT_FIELD = 4000250
+    """
+    An error that indicates a text field in the request is invalid.
+
+    https://developer.apple.com/documentation/retentionmessaging/badrequestinvalidtextfielderror
+    """
+
+    NO_AVAILABLE_SEATS = 4000251
+    """
+    An error that indicates the subscription has no seats available to claim.
+
+    https://developer.apple.com/documentation/appstoreserverapi/noavailableseatserror
+    """
+
+    TOO_MANY_SEAT_PRICE_TIERS = 4000266
+    """
+    An error that indicates the request includes too many volume price tiers.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/toomanyseatpricetierserror
+    """
+
+    INVALID_MAXIMUM_SEAT_QUANTITY = 4000267
+    """
+    An error that indicates a volume price tier has an invalid maximum seat quantity.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/invalidmaximumseatquantityerror
+    """
+
+    SEAT_PRICE_TIERS_NOT_DECREASING = 4000268
+    """
+    An error that indicates the volume price tiers aren’t in order of decreasing price.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersnotdecreasingerror
+    """
+
+    SEAT_PRICE_TIERS_NOT_ALLOWED_FOR_BUNDLE = 4000269
+    """
+    An error that indicates the request includes volume price tiers for a bundle.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersnotallowedforbundleerror
+    """
+
+    PRICE_NOT_ALLOWED_WITH_SEAT_PRICE_TIERS = 4000270
+    """
+    An error that indicates the request includes both a price and volume price tiers for an item.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/pricenotallowedwithseatpricetierserror
+    """
+
+    TRANSACTION_NOT_DEV_MANAGED_GROUP = 4000273
+    """
+    An error that indicates the transaction isn’t for a subscription that uses developer-hosted invitations.
+
+    https://developer.apple.com/documentation/appstoreserverapi/transactionnotdevmanagedgrouperror
+    """
+
+    PRINCIPAL_APP_NOT_IN_BUNDLE = 4000274
+    """
+    Invalid request. The principalAppAppleId must match the appAppleId of at least one bundleItem.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/principalappnotinbundleerror
+    """
+
+    APP_APPLE_ID_REQUIRES_APPLE_PRODUCT_ID = 4000275
+    """
+    Invalid request. A bundleItem that sets appAppleId must also set appleProductId.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/appappleidrequiresappleproductiderror
+    """
+
+    NULL_PRINCIPAL_APP_APPLE_ID = 4000276
+    """
+    The required field, principalAppAppleId, is missing for a bundle.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/nullprincipalappappleiderror
+    """
+
+    FINAL_QUANTITY_AND_SEAT_PRICE_TIERS_NOT_PAIRED = 4000279
+    """
+    An error that indicates the request includes a final quantity or volume price tiers without the other.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/finalquantityandseatpricetiersnotpairederror
+    """
+
+    INVALID_FINAL_QUANTITY = 4000280
+    """
+    An error that indicates the final number of seats is invalid.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/invalidfinalquantityerror
+    """
+
+    SEAT_DECREASE_NOT_ALLOWED = 4000281
+    """
+    An error that indicates the request would reduce the number of seats.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/seatdecreasenotallowederror
+    """
+
+    ADD_SEATS_MUST_BE_SOLE_CHANGE = 4000282
+    """
+    An error that indicates a request to add seats includes other changes.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/addseatsmustbesolechangeerror
+    """
+
+    ADD_SEATS_REQUIRES_IMMEDIATE_EFFECTIVE = 4000285
+    """
+    An error that indicates a request to add seats doesn’t take effect immediately.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/addseatsrequiresimmediateeffectiveerror
+    """
+
+    SEAT_PRICE_TIERS_REQUIRED = 4000287
+    """
+    An error that indicates the request doesn’t include volume price tiers for an item that requires them.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersrequirederror
+    """
+
+    CUSTOM_REFUND_WITH_REVOKE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION = 4000288
+    """
+    An error that indicates the request combines a custom refund with a revocation for a multiseat purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/customrefundwithrevokenotallowedformultiseatsubscriptionerror
+    """
+
+    INVALID_REVOKE_SEAT_QUANTITY = 4000289
+    """
+    An error that indicates the number of seats to revoke is invalid.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/invalidrevokeseatquantityerror
+    """
+
+    REVOKE_SEAT_QUANTITY_REQUIRES_MULTI_SEAT_SUBSCRIPTION = 4000290
+    """
+    An error that indicates the request includes a number of seats to revoke for a subscription that isn’t a multiseat purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/revokeseatquantityrequiresmultiseatsubscriptionerror
+    """
+
+    TRANSACTION_ID_MUST_BE_BUNDLE = 4000292
+    """
+    Invalid request. This endpoint requires a bundle transaction id.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/transactionidmustbebundleerror
+    """
+
+    METADATA_CHANGE_REQUIRES_NEXT_BILL_CYCLE = 4000293
+    """
+    Invalid request. A displayName or description change that keeps the same SKU must take effect at the next billing cycle. Submit it as a separate request, or use the Change Metadata endpoint.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/metadatachangerequiresnextbillcycleerror
+    """
+
+    TOO_FEW_BUNDLE_ITEMS = 4000295
+    """
+    Invalid request. A bundle must contain at least two bundleItems.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/toofewbundleitemserror
+    """
+
+    TOO_MANY_BUNDLE_ITEMS = 4000296
+    """
+    Invalid request. A bundle can contain at most 15 bundleItems.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/toomanybundleitemserror
+    """
+
+    BUNDLE_TYPE_CHANGE_NOT_ALLOWED = 4000297
+    """
+    Invalid request. A resubscribe can't change a subscription between a suite and a bundle.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundletypechangenotallowederror
+    """
+
+    SUBS_FOR_GROUPS_REQUIRES_LATEST_VERSION = 4000298
+    """
+    An error that indicates the request uses a version of the API that doesn’t support multiseat purchases.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/subsforgroupsrequireslatestversionerror
+    """
+
+    BUNDLE_MIGRATE_SKU_MISMATCH = 4000299
+    """
+    Invalid request. A bundle migration must keep every existing SKU and add none.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundlemigrateskumismatcherror
+    """
+
+    BUNDLE_MIGRATE_NOT_SUPPORTED = 4000300
+    """
+    Migrating to a bundle is not supported at this time.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/bundlemigratenotsupportederror
+    """
+
     UNAUTHORIZED = 4010000
     """
     Unauthorized.
 
     https://developer.apple.com/documentation/advancedcommerceapi/unauthorizederror
+    """
+
+    FORBIDDEN = 4030000
+    """
+    Forbidden.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/forbiddenerror
     """
 
     SUBSCRIPTION_EXTENSION_INELIGIBLE = 4030004
@@ -1430,7 +1741,7 @@ class APIError(IntEnum):
 
     TRANSACTION_CANNOT_BE_REFUNDED_CONTACT_SUPPORT = 4030025
     """
-    The transaction can't be refunded; customer can contact Apple Support for assistance.
+    An error that indicates the App Store can’t refund the transaction.
 
     https://developer.apple.com/documentation/advancedcommerceapi/transactioncannotberefundedcontactsupporterror
     """
@@ -1454,6 +1765,76 @@ class APIError(IntEnum):
     An error that indicates a subscription isn’t eligible for a renewal date extension because the customer has access through an organization or group.
 
     https://developer.apple.com/documentation/appstoreserverapi/assignedsubscriptionextensionineligibleerror
+    """
+
+    REACTIVATION_OF_MIGRATED_SUBSCRIPTION_NOT_ALLOWED = 4030029
+    """
+    The subscription was previously migrated and can't be reactivated.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/reactivationofmigratedsubscriptionnotallowederror
+    """
+
+    REACTIVATION_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030030
+    """
+    The subscription is part of a bundle and can't be reactivated individually; reactivate the bundle subscription instead.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/reactivationofbundleitemnotallowederror
+    """
+
+    REVOKE_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030031
+    """
+    The subscription is part of a bundle and can't be revoked individually; revoke using the bundle transaction ID instead.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/revokeofbundleitemnotallowederror
+    """
+
+    REFUND_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030032
+    """
+    The transaction or SKU is part of a bundle and can't be refunded individually; refund using the bundle transaction ID instead.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/refundofbundleitemnotallowederror
+    """
+
+    CANCEL_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030033
+    """
+    The subscription is part of a bundle and can't be canceled individually; cancel the bundle subscription instead.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/cancelofbundleitemnotallowederror
+    """
+
+    CHANGE_PRICE_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030035
+    """
+    The transaction or SKU is part of a bundle and can't have its price changed individually; change the price using the bundle transaction ID instead.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/changepriceofbundleitemnotallowederror
+    """
+
+    SUBSCRIPTION_ALREADY_CANCELLED = 4030037
+    """
+    The subscription has already been cancelled.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/subscriptionalreadycancellederror
+    """
+
+    SUBSCRIPTION_NOT_ACTIVE = 4030039
+    """
+    An error that indicates the subscription isn’t active.
+
+    https://developer.apple.com/documentation/appstoreserverapi/subscriptionnotactiveerror
+    """
+
+    CHANGE_METADATA_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030040
+    """
+    The subscription is part of a bundle and can't have its metadata changed individually; change the metadata using the bundle transaction ID instead.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/changemetadataofbundleitemnotallowederror
+    """
+
+    NOT_FOUND = 4040000
+    """
+    Not found.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/notfounderror
     """
 
     ACCOUNT_NOT_FOUND = 4040001
@@ -1580,6 +1961,20 @@ class APIError(IntEnum):
     An error that indicates the group wasn’t found.
 
     https://developer.apple.com/documentation/appstoreserverapi/groupnotfounderror
+    """
+
+    APP_TRANSACTION_ID_NOT_FOUND = 4040023
+    """
+    An error that indicates the app transaction identifier wasn’t found.
+
+    https://developer.apple.com/documentation/appstoreserverapi/apptransactionidnotfounderror
+    """
+
+    SEAT_CLAIM_ID_NOT_FOUND = 4040025
+    """
+    An error that indicates the seat claim identifier wasn’t found.
+
+    https://developer.apple.com/documentation/appstoreserverapi/seatclaimidnotfounderror
     """
 
     IMAGE_ALREADY_EXISTS = 4090000
@@ -2159,15 +2554,25 @@ class AppStoreServerAPIClient(BaseAppStoreServerAPIClient):
         """
         self._make_request(_path("/inApps/v1/transactions/{}/finish", transaction_id), "POST", {}, None, None, None)
 
-    def change_subscription_price(self, transaction_id: str, subscription_price_change_request: AdvancedCommerceSubscriptionPriceChangeRequest) -> AdvancedCommerceSubscriptionPriceChangeResponse:
+    def change_subscription_price(self, transaction_id: str, subscription_price_change_request: AdvancedCommerceSubscriptionPriceChangeRequest) -> AdvancedCommerceTransactionsResponse:
         """
-        Increase or decrease the price of an auto-renewable subscription, a bundle, or individual items within a subscription at the next renewal.
+        Increase or decrease the price of an auto-renewable subscription at the next renewal.
 
+        :param transaction_id: A transaction identifier of the auto-renewable subscription that is subject to the price change.
+        :param subscription_price_change_request: The request body that contains the details of the price change.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price
+        """
+        return self._make_request(_path("/advancedCommerce/v2/subscription/changePrice/{}", transaction_id), "POST", {}, subscription_price_change_request, AdvancedCommerceTransactionsResponse, None)
+
+    def change_subscription_price_v1(self, transaction_id: str, subscription_price_change_request: AdvancedCommerceSubscriptionPriceChangeRequestV1) -> AdvancedCommerceSubscriptionPriceChangeResponse:
+        """
         :param transaction_id: A transaction identifier of the auto-renewable subscription that is subject to the price change.
         :param subscription_price_change_request: The request body that contains the details of the price change.
         :return: A response that contains signed JWS renewal and JWS transaction information after a subscription price change request.
         :raises APIException: If a response was returned indicating the request could not be processed
-        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price-v1
         """
         return self._make_request(_path("/advancedCommerce/v1/subscription/changePrice/{}", transaction_id), "POST", {}, subscription_price_change_request, AdvancedCommerceSubscriptionPriceChangeResponse, None)
 
@@ -2195,41 +2600,80 @@ class AppStoreServerAPIClient(BaseAppStoreServerAPIClient):
         """
         return self._make_request(_path("/advancedCommerce/v1/subscription/revoke/{}", transaction_id), "POST", {}, subscription_revoke_request, AdvancedCommerceSubscriptionRevokeResponse, None)
 
-    def request_transaction_refund(self, transaction_id: str, request_refund_request: AdvancedCommerceRequestRefundRequest) -> AdvancedCommerceRequestRefundResponse:
+    def request_transaction_refund(self, transaction_id: str, request_refund_request: AdvancedCommerceRequestRefundRequest) -> AdvancedCommerceTransactionsResponse:
         """
         Request a refund for a one-time charge or subscription transaction.
 
         :param transaction_id: The transaction identifier for which you request a refund.
         :param request_refund_request: The request body for requesting a refund for a transaction.
-        :return: The response body for a transaction refund request.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
         :raises APIException: If a response was returned indicating the request could not be processed
         :see: https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund
         """
+        return self._make_request(_path("/advancedCommerce/v2/transaction/requestRefund/{}", transaction_id), "POST", {}, request_refund_request, AdvancedCommerceTransactionsResponse, None)
+
+    def request_transaction_refund_v1(self, transaction_id: str, request_refund_request: AdvancedCommerceRequestRefundRequestV1) -> AdvancedCommerceRequestRefundResponse:
+        """
+        :param transaction_id: The transaction identifier for which you request a refund.
+        :param request_refund_request: The request body for requesting a refund for a transaction.
+        :return: The response body for a transaction refund request.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund-v1
+        """
         return self._make_request(_path("/advancedCommerce/v1/transaction/requestRefund/{}", transaction_id), "POST", {}, request_refund_request, AdvancedCommerceRequestRefundResponse, None)
 
-    def change_subscription_metadata(self, transaction_id: str, subscription_change_metadata_request: AdvancedCommerceSubscriptionChangeMetadataRequest) -> AdvancedCommerceSubscriptionChangeMetadataResponse:
+    def change_subscription_metadata(self, transaction_id: str, subscription_change_metadata_request: AdvancedCommerceSubscriptionChangeMetadataRequest) -> AdvancedCommerceTransactionsResponse:
         """
-        Update the SKU, display name, and description associated with a subscription, without affecting the subscription's billing or its service.
+        Update the SKU, display name, and description associated with a subscription, without affecting the subscription’s billing or its service.
 
+        :param transaction_id: The transaction identifier of the auto-renewable subscription to get changes to its metadata.
+        :param subscription_change_metadata_request: The request body that contains the metadata changes.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata
+        """
+        return self._make_request(_path("/advancedCommerce/v2/subscription/changeMetadata/{}", transaction_id), "POST", {}, subscription_change_metadata_request, AdvancedCommerceTransactionsResponse, None)
+
+    def change_subscription_metadata_v1(self, transaction_id: str, subscription_change_metadata_request: AdvancedCommerceSubscriptionChangeMetadataRequestV1) -> AdvancedCommerceSubscriptionChangeMetadataResponse:
+        """
         :param transaction_id: The transaction identifier of the auto-renewable subscription to get changes to its metadata.
         :param subscription_change_metadata_request: The request body that contains the metadata changes.
         :return: The response body for a successful subscription metadata change.
         :raises APIException: If a response was returned indicating the request could not be processed
-        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata-v1
         """
         return self._make_request(_path("/advancedCommerce/v1/subscription/changeMetadata/{}", transaction_id), "POST", {}, subscription_change_metadata_request, AdvancedCommerceSubscriptionChangeMetadataResponse, None)
 
-    def migrate_subscription_to_advanced_commerce_api(self, transaction_id: str, subscription_migrate_request: AdvancedCommerceSubscriptionMigrateRequest) -> AdvancedCommerceSubscriptionMigrateResponse:
+    def migrate_subscription_to_advanced_commerce_api(self, transaction_id: str, subscription_migrate_request: AdvancedCommerceSubscriptionMigrateRequest) -> AdvancedCommerceTransactionsResponse:
         """
         Migrate a subscription that a customer purchased through Apple In-App Purchase to a subscription you manage using the Advanced Commerce API.
 
         :param transaction_id: The transaction identifier of the auto-renewable subscription to migrate.
         :param subscription_migrate_request: The request body that contains the details for the migration.
-        :return: A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
         :raises APIException: If a response was returned indicating the request could not be processed
         :see: https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api
         """
+        return self._make_request(_path("/advancedCommerce/v2/subscription/migrate/{}", transaction_id), "POST", {}, subscription_migrate_request, AdvancedCommerceTransactionsResponse, None)
+
+    def migrate_subscription_to_advanced_commerce_api_v1(self, transaction_id: str, subscription_migrate_request: AdvancedCommerceSubscriptionMigrateRequestV1) -> AdvancedCommerceSubscriptionMigrateResponse:
+        """
+        :param transaction_id: The transaction identifier of the auto-renewable subscription to migrate.
+        :param subscription_migrate_request: The request body that contains the details for the migration.
+        :return: A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api-v1
+        """
         return self._make_request(_path("/advancedCommerce/v1/subscription/migrate/{}", transaction_id), "POST", {}, subscription_migrate_request, AdvancedCommerceSubscriptionMigrateResponse, None)
+
+    def get_bundle_items_details(self, transaction_id: str) -> AdvancedCommerceBundleItemsDetailsResponse:
+        """
+        :param transaction_id: The transaction identifier of the bundle subscription.
+        :return: A response that contains the details of each item in the bundle.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/bundle-items-details
+        """
+        return self._make_request(_path("/advancedCommerce/v2/bundleItems/details/{}", transaction_id), "GET", {}, None, AdvancedCommerceBundleItemsDetailsResponse, None)
 
     def get_customer_groups(self, any_transaction_id: str) -> GetCustomerGroupsResponse:
         """
@@ -2260,6 +2704,52 @@ class AppStoreServerAPIClient(BaseAppStoreServerAPIClient):
             queryParameters["limit"] = [str(limit)]
 
         return self._make_request(_path("/groups/v1/group/{}", group_id), "GET", queryParameters, None, GetGroupMembersResponse, None)
+
+    def get_seat_info(self, original_transaction_id: str) -> GetSeatInfoResponse:
+        """
+        Get the seat counts and the seat claims of a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :return: A response that contains the seat counts and the identifiers of the active seat claims of the subscription.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/get-seat-info
+        """
+        return self._make_request(_path("/groups/v1/transactions/{}/seats", original_transaction_id), "GET", {}, None, GetSeatInfoResponse, None)
+
+    def claim_seat(self, original_transaction_id: str, claim_seat_request: ClaimSeatRequest) -> ClaimSeatResponse:
+        """
+        Claim a seat for a customer in a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :param claim_seat_request: The request body that contains a request identifier, and optionally, the app transaction identifier of the customer who occupies the seat.
+        :return: A response that contains the identifier of the seat claim.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/claim-seat
+        """
+        return self._make_request(_path("/groups/v1/transactions/{}/seats", original_transaction_id), "POST", {}, claim_seat_request, ClaimSeatResponse, None)
+
+    def unclaim_seat(self, original_transaction_id: str, seat_claim_id: UUID):
+        """
+        Release a claimed seat in a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :param seat_claim_id: The identifier of the seat claim, which the Claim Seat endpoint returns.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/unclaim-seat
+        """
+        self._make_request(_path("/groups/v1/transactions/{}/seats/{}", original_transaction_id, seat_claim_id), "DELETE", {}, None, None, None)
+
+    def associate_seat(self, original_transaction_id: str, seat_claim_id: UUID, associate_seat_request: AssociateSeatRequest):
+        """
+        Associate a customer with a claimed seat in a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :param seat_claim_id: The identifier of the seat claim, which the Claim Seat endpoint returns.
+        :param associate_seat_request: The request body that contains the app transaction identifier of the customer who occupies the seat.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/associate-seat
+        """
+        self._make_request(_path("/groups/v1/transactions/{}/seats/{}/associate", original_transaction_id, seat_claim_id), "POST", {}, associate_seat_request, None, None)
 
 class AsyncAppStoreServerAPIClient(BaseAppStoreServerAPIClient):
     def __init__(self, signing_key: bytes, key_id: str, issuer_id: str, bundle_id: str, environment: Environment):
@@ -2680,15 +3170,25 @@ class AsyncAppStoreServerAPIClient(BaseAppStoreServerAPIClient):
         """
         await self._make_request(_path("/inApps/v1/transactions/{}/finish", transaction_id), "POST", {}, None, None, None)
 
-    async def change_subscription_price(self, transaction_id: str, subscription_price_change_request: AdvancedCommerceSubscriptionPriceChangeRequest) -> AdvancedCommerceSubscriptionPriceChangeResponse:
+    async def change_subscription_price(self, transaction_id: str, subscription_price_change_request: AdvancedCommerceSubscriptionPriceChangeRequest) -> AdvancedCommerceTransactionsResponse:
         """
-        Increase or decrease the price of an auto-renewable subscription, a bundle, or individual items within a subscription at the next renewal.
+        Increase or decrease the price of an auto-renewable subscription at the next renewal.
 
+        :param transaction_id: A transaction identifier of the auto-renewable subscription that is subject to the price change.
+        :param subscription_price_change_request: The request body that contains the details of the price change.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price
+        """
+        return await self._make_request(_path("/advancedCommerce/v2/subscription/changePrice/{}", transaction_id), "POST", {}, subscription_price_change_request, AdvancedCommerceTransactionsResponse, None)
+
+    async def change_subscription_price_v1(self, transaction_id: str, subscription_price_change_request: AdvancedCommerceSubscriptionPriceChangeRequestV1) -> AdvancedCommerceSubscriptionPriceChangeResponse:
+        """
         :param transaction_id: A transaction identifier of the auto-renewable subscription that is subject to the price change.
         :param subscription_price_change_request: The request body that contains the details of the price change.
         :return: A response that contains signed JWS renewal and JWS transaction information after a subscription price change request.
         :raises APIException: If a response was returned indicating the request could not be processed
-        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price-v1
         """
         return await self._make_request(_path("/advancedCommerce/v1/subscription/changePrice/{}", transaction_id), "POST", {}, subscription_price_change_request, AdvancedCommerceSubscriptionPriceChangeResponse, None)
 
@@ -2716,41 +3216,80 @@ class AsyncAppStoreServerAPIClient(BaseAppStoreServerAPIClient):
         """
         return await self._make_request(_path("/advancedCommerce/v1/subscription/revoke/{}", transaction_id), "POST", {}, subscription_revoke_request, AdvancedCommerceSubscriptionRevokeResponse, None)
 
-    async def request_transaction_refund(self, transaction_id: str, request_refund_request: AdvancedCommerceRequestRefundRequest) -> AdvancedCommerceRequestRefundResponse:
+    async def request_transaction_refund(self, transaction_id: str, request_refund_request: AdvancedCommerceRequestRefundRequest) -> AdvancedCommerceTransactionsResponse:
         """
         Request a refund for a one-time charge or subscription transaction.
 
         :param transaction_id: The transaction identifier for which you request a refund.
         :param request_refund_request: The request body for requesting a refund for a transaction.
-        :return: The response body for a transaction refund request.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
         :raises APIException: If a response was returned indicating the request could not be processed
         :see: https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund
         """
+        return await self._make_request(_path("/advancedCommerce/v2/transaction/requestRefund/{}", transaction_id), "POST", {}, request_refund_request, AdvancedCommerceTransactionsResponse, None)
+
+    async def request_transaction_refund_v1(self, transaction_id: str, request_refund_request: AdvancedCommerceRequestRefundRequestV1) -> AdvancedCommerceRequestRefundResponse:
+        """
+        :param transaction_id: The transaction identifier for which you request a refund.
+        :param request_refund_request: The request body for requesting a refund for a transaction.
+        :return: The response body for a transaction refund request.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund-v1
+        """
         return await self._make_request(_path("/advancedCommerce/v1/transaction/requestRefund/{}", transaction_id), "POST", {}, request_refund_request, AdvancedCommerceRequestRefundResponse, None)
 
-    async def change_subscription_metadata(self, transaction_id: str, subscription_change_metadata_request: AdvancedCommerceSubscriptionChangeMetadataRequest) -> AdvancedCommerceSubscriptionChangeMetadataResponse:
+    async def change_subscription_metadata(self, transaction_id: str, subscription_change_metadata_request: AdvancedCommerceSubscriptionChangeMetadataRequest) -> AdvancedCommerceTransactionsResponse:
         """
-        Update the SKU, display name, and description associated with a subscription, without affecting the subscription's billing or its service.
+        Update the SKU, display name, and description associated with a subscription, without affecting the subscription’s billing or its service.
 
+        :param transaction_id: The transaction identifier of the auto-renewable subscription to get changes to its metadata.
+        :param subscription_change_metadata_request: The request body that contains the metadata changes.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata
+        """
+        return await self._make_request(_path("/advancedCommerce/v2/subscription/changeMetadata/{}", transaction_id), "POST", {}, subscription_change_metadata_request, AdvancedCommerceTransactionsResponse, None)
+
+    async def change_subscription_metadata_v1(self, transaction_id: str, subscription_change_metadata_request: AdvancedCommerceSubscriptionChangeMetadataRequestV1) -> AdvancedCommerceSubscriptionChangeMetadataResponse:
+        """
         :param transaction_id: The transaction identifier of the auto-renewable subscription to get changes to its metadata.
         :param subscription_change_metadata_request: The request body that contains the metadata changes.
         :return: The response body for a successful subscription metadata change.
         :raises APIException: If a response was returned indicating the request could not be processed
-        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata-v1
         """
         return await self._make_request(_path("/advancedCommerce/v1/subscription/changeMetadata/{}", transaction_id), "POST", {}, subscription_change_metadata_request, AdvancedCommerceSubscriptionChangeMetadataResponse, None)
 
-    async def migrate_subscription_to_advanced_commerce_api(self, transaction_id: str, subscription_migrate_request: AdvancedCommerceSubscriptionMigrateRequest) -> AdvancedCommerceSubscriptionMigrateResponse:
+    async def migrate_subscription_to_advanced_commerce_api(self, transaction_id: str, subscription_migrate_request: AdvancedCommerceSubscriptionMigrateRequest) -> AdvancedCommerceTransactionsResponse:
         """
         Migrate a subscription that a customer purchased through Apple In-App Purchase to a subscription you manage using the Advanced Commerce API.
 
         :param transaction_id: The transaction identifier of the auto-renewable subscription to migrate.
         :param subscription_migrate_request: The request body that contains the details for the migration.
-        :return: A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
+        :return: A response that contains the signed transaction and renewal information of each affected transaction.
         :raises APIException: If a response was returned indicating the request could not be processed
         :see: https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api
         """
+        return await self._make_request(_path("/advancedCommerce/v2/subscription/migrate/{}", transaction_id), "POST", {}, subscription_migrate_request, AdvancedCommerceTransactionsResponse, None)
+
+    async def migrate_subscription_to_advanced_commerce_api_v1(self, transaction_id: str, subscription_migrate_request: AdvancedCommerceSubscriptionMigrateRequestV1) -> AdvancedCommerceSubscriptionMigrateResponse:
+        """
+        :param transaction_id: The transaction identifier of the auto-renewable subscription to migrate.
+        :param subscription_migrate_request: The request body that contains the details for the migration.
+        :return: A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api-v1
+        """
         return await self._make_request(_path("/advancedCommerce/v1/subscription/migrate/{}", transaction_id), "POST", {}, subscription_migrate_request, AdvancedCommerceSubscriptionMigrateResponse, None)
+
+    async def get_bundle_items_details(self, transaction_id: str) -> AdvancedCommerceBundleItemsDetailsResponse:
+        """
+        :param transaction_id: The transaction identifier of the bundle subscription.
+        :return: A response that contains the details of each item in the bundle.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/advancedcommerceapi/bundle-items-details
+        """
+        return await self._make_request(_path("/advancedCommerce/v2/bundleItems/details/{}", transaction_id), "GET", {}, None, AdvancedCommerceBundleItemsDetailsResponse, None)
 
     async def get_customer_groups(self, any_transaction_id: str) -> GetCustomerGroupsResponse:
         """
@@ -2781,3 +3320,49 @@ class AsyncAppStoreServerAPIClient(BaseAppStoreServerAPIClient):
             queryParameters["limit"] = [str(limit)]
 
         return await self._make_request(_path("/groups/v1/group/{}", group_id), "GET", queryParameters, None, GetGroupMembersResponse, None)
+
+    async def get_seat_info(self, original_transaction_id: str) -> GetSeatInfoResponse:
+        """
+        Get the seat counts and the seat claims of a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :return: A response that contains the seat counts and the identifiers of the active seat claims of the subscription.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/get-seat-info
+        """
+        return await self._make_request(_path("/groups/v1/transactions/{}/seats", original_transaction_id), "GET", {}, None, GetSeatInfoResponse, None)
+
+    async def claim_seat(self, original_transaction_id: str, claim_seat_request: ClaimSeatRequest) -> ClaimSeatResponse:
+        """
+        Claim a seat for a customer in a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :param claim_seat_request: The request body that contains a request identifier, and optionally, the app transaction identifier of the customer who occupies the seat.
+        :return: A response that contains the identifier of the seat claim.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/claim-seat
+        """
+        return await self._make_request(_path("/groups/v1/transactions/{}/seats", original_transaction_id), "POST", {}, claim_seat_request, ClaimSeatResponse, None)
+
+    async def unclaim_seat(self, original_transaction_id: str, seat_claim_id: UUID):
+        """
+        Release a claimed seat in a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :param seat_claim_id: The identifier of the seat claim, which the Claim Seat endpoint returns.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/unclaim-seat
+        """
+        await self._make_request(_path("/groups/v1/transactions/{}/seats/{}", original_transaction_id, seat_claim_id), "DELETE", {}, None, None, None)
+
+    async def associate_seat(self, original_transaction_id: str, seat_claim_id: UUID, associate_seat_request: AssociateSeatRequest):
+        """
+        Associate a customer with a claimed seat in a group subscription that uses developer-hosted invitations.
+
+        :param original_transaction_id: The original transaction identifier of the group purchaser's subscription.
+        :param seat_claim_id: The identifier of the seat claim, which the Claim Seat endpoint returns.
+        :param associate_seat_request: The request body that contains the app transaction identifier of the customer who occupies the seat.
+        :raises APIException: If a response was returned indicating the request could not be processed
+        :see: https://developer.apple.com/documentation/appstoreserverapi/associate-seat
+        """
+        await self._make_request(_path("/groups/v1/transactions/{}/seats/{}/associate", original_transaction_id, seat_claim_id), "POST", {}, associate_seat_request, None, None)

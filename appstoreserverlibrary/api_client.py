@@ -2054,7 +2054,11 @@ def _parse_retry_after(retry_after_values: Optional[List[str]]) -> Optional[int]
     stripped_retry_after = retry_after_values[0].strip()
     if _RETRY_AFTER_PATTERN.fullmatch(stripped_retry_after) is None:
         return None
-    return int(stripped_retry_after)
+    try:
+        return int(stripped_retry_after)
+    except ValueError:
+        # An all-digit header can exceed Python's integer conversion limit.
+        return None
 
 def _encode_path_segment(path_segment: str) -> str:
     encoded = quote(str(path_segment), safe='')

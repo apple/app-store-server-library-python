@@ -1,6 +1,7 @@
 # Copyright (c) 2023 Apple Inc. Licensed under MIT License.
 
 from typing import Any, Dict, List, Union
+import sys
 import unittest
 import warnings
 
@@ -626,6 +627,15 @@ class APIClientTest(unittest.TestCase):
             return
 
         self.assertFalse(True)
+
+    def test_retry_after_exceeding_integer_conversion_limit(self):
+        limit = getattr(sys, 'get_int_max_str_digits', lambda: 0)()
+        if not limit:
+            self.skipTest('Integer string conversion limit is disabled')
+        value = '9' * (limit + 1)
+        error = APIException(429, headers={'retry-after': [value]})
+        self.assertIsNone(error.retry_after)
+        self.assertEqual([value], error.headers['retry-after'])
 
     def test_api_too_many_requests_with_malformed_retry_after(self):
         for raw_retry_after in ['', ' ', 'not-a-number', '1698148900000.0', '+1698148900000', '-1698148900000', '1_698_148_900_000', '1698148900000abc', 'Wed, 21 Oct 2015 07:28:00 GMT']:

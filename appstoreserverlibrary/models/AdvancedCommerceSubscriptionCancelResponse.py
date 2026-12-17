@@ -31,7 +31,7 @@ class AdvancedCommerceSubscriptionCancelResponse(AbstractAdvancedCommerceRespons
     https://developer.apple.com/documentation/advancedcommerceapi/jwstransaction
     """
 
-    transactions: Optional[List[AdvancedCommerceBundleTransaction]] = attr.ib(default=None, kw_only=True)
+    transactions: Optional[List[AdvancedCommerceBundleTransaction]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     https://developer.apple.com/documentation/advancedcommerceapi/bundletransaction
     """

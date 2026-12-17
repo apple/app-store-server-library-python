@@ -6,7 +6,7 @@ from attr import define
 import attr
 
 from .InvitationManagement import InvitationManagement
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 from .MultiSeatPriceTier import MultiSeatPriceTier
 
 @define
@@ -29,7 +29,7 @@ class TransactionMultiSeatInfo(AttrsRawValueAware):
     See invitationManagement
     """
 
-    priceTiers: Optional[List[MultiSeatPriceTier]] = attr.ib(default=None, kw_only=True)
+    priceTiers: Optional[List[MultiSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of price tiers, each containing a price per seat and the number of seats in this transaction at that price.
 

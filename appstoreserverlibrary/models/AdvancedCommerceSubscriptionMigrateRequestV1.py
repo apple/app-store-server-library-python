@@ -52,7 +52,7 @@ class AdvancedCommerceSubscriptionMigrateRequestV1(AdvancedCommerceRequest):
     https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """
 
-    renewalItems: Optional[List[AdvancedCommerceSubscriptionMigrateRenewalItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    renewalItems: Optional[List[AdvancedCommerceSubscriptionMigrateRenewalItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The item information that replaces a migrated subscription item when the subscription renews.
 

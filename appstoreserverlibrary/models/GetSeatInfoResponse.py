@@ -6,6 +6,8 @@ from uuid import UUID
 from attr import define
 import attr
 
+from .LibraryUtility import validate_not_none
+
 @define
 class GetSeatInfoResponse:
     """
@@ -28,7 +30,7 @@ class GetSeatInfoResponse:
     https://developer.apple.com/documentation/appstoreserverapi/totalseatcount
     """
 
-    assignedSeatClaimIds: Optional[List[UUID]] = attr.ib(default=None, kw_only=True)
+    assignedSeatClaimIds: Optional[List[UUID]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of the identifiers of the active seat claims.
 

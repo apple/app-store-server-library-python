@@ -8,7 +8,7 @@ import attr
 from .AdvancedCommerceDescriptors import AdvancedCommerceDescriptors
 from .AdvancedCommercePeriod import AdvancedCommercePeriod
 from .AdvancedCommerceRenewalItem import AdvancedCommerceRenewalItem
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 
 @define
 class AdvancedCommerceRenewalInfo(AttrsRawValueAware):
@@ -26,7 +26,7 @@ class AdvancedCommerceRenewalInfo(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommercedescriptors
     """
 
-    items: Optional[List[AdvancedCommerceRenewalItem]] = attr.ib(default=None, kw_only=True)
+    items: Optional[List[AdvancedCommerceRenewalItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerenewalitems
     """

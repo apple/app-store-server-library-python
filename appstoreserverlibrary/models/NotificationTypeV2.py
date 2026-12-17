@@ -10,9 +10,9 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
 
     https://developer.apple.com/documentation/appstoreservernotifications/notificationtype
     """
-    SUBSCRIBED = "SUBSCRIBED"
+    CONSUMPTION_REQUEST = "CONSUMPTION_REQUEST"
     """
-    A notification type that, along with its subtype, indicates that the customer subscribed to an auto-renewable subscription.
+    A notification type that indicates that the customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription), and the App Store is requesting that you provide consumption data.
     """
 
     DID_CHANGE_RENEWAL_PREF = "DID_CHANGE_RENEWAL_PREF"
@@ -25,9 +25,9 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     A notification type that, along with its subtype, indicates that the customer made a change to the subscription renewal status.
     """
 
-    OFFER_REDEEMED = "OFFER_REDEEMED"
+    DID_FAIL_TO_RENEW = "DID_FAIL_TO_RENEW"
     """
-    A notification type that, along with its subtype, indicates that a customer with an active subscription redeemed a subscription offer.
+    A notification type that, along with its subtype, indicates that the subscription failed to renew due to a billing issue.
     """
 
     DID_RENEW = "DID_RENEW"
@@ -40,14 +40,39 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     A notification type that, along with its subtype, indicates that a subscription expired.
     """
 
-    DID_FAIL_TO_RENEW = "DID_FAIL_TO_RENEW"
+    EXTERNAL_PURCHASE_TOKEN = "EXTERNAL_PURCHASE_TOKEN"
     """
-    A notification type that, along with its subtype, indicates that the subscription failed to renew due to a billing issue.
+    A notification type that applies only to apps that get tokens from the External Purchase or TransactionReporting APIs.
     """
 
     GRACE_PERIOD_EXPIRED = "GRACE_PERIOD_EXPIRED"
     """
     A notification type that indicates that the billing grace period has ended without renewing the subscription, so you can turn off access to the service or content.
+    """
+
+    METADATA_UPDATE = "METADATA_UPDATE"
+    """
+    A notification type that indicates you used the Change Subscription Metadata endpoint to change the metadata for a subscription.
+    """
+
+    MIGRATION = "MIGRATION"
+    """
+    A notification type that indicates you used the Migrate a Subscription to Advanced Commerce API endpoint.
+    """
+
+    OFFER_REDEEMED = "OFFER_REDEEMED"
+    """
+    A notification type that, along with its subtype, indicates that a customer with an active subscription redeemed a subscription offer.
+    """
+
+    ONE_TIME_CHARGE = "ONE_TIME_CHARGE"
+    """
+    A notification type that indicates the customer purchased a consumable, non-consumable, or non-renewing subscription.
+    """
+
+    PRICE_CHANGE = "PRICE_CHANGE"
+    """
+    A notification type that indicates that you called the Change Subscription Price endpoint.
     """
 
     PRICE_INCREASE = "PRICE_INCREASE"
@@ -65,9 +90,9 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     A notification type that indicates the App Store declined a refund request.
     """
 
-    CONSUMPTION_REQUEST = "CONSUMPTION_REQUEST"
+    REFUND_REVERSED = "REFUND_REVERSED"
     """
-    A notification type that indicates that the customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription), and the App Store is requesting that you provide consumption data.
+    A notification type that indicates the App Store reversed a previously granted refund due to a dispute that the customer raised.
     """
 
     RENEWAL_EXTENDED = "RENEWAL_EXTENDED"
@@ -75,54 +100,29 @@ class NotificationTypeV2(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     A notification type that indicates the App Store extended the subscription renewal date for a specific subscription.
     """
 
-    REVOKE = "REVOKE"
-    """
-    A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing, or through an organization or group, is no longer available.
-    """
-
-    TEST = "TEST"
-    """
-    A notification type that the App Store server sends when you request it by calling the Request a Test Notification endpoint.
-    """
-
     RENEWAL_EXTENSION = "RENEWAL_EXTENSION"
     """
     A notification type that, along with its subtype, indicates that the App Store is attempting to extend the subscription renewal date that you request by calling Extend Subscription Renewal Dates for All Active Subscribers.
     """
 
-    REFUND_REVERSED = "REFUND_REVERSED"
-    """
-    A notification type that indicates the App Store reversed a previously granted refund due to a dispute that the customer raised.
-    """
-
-    EXTERNAL_PURCHASE_TOKEN = "EXTERNAL_PURCHASE_TOKEN"
-    """
-    A notification type that applies only to apps that get tokens from the External Purchase or TransactionReporting APIs.
-    """
-
-    ONE_TIME_CHARGE = "ONE_TIME_CHARGE"
-    """
-    A notification type that indicates the customer purchased a consumable, non-consumable, or non-renewing subscription.
-    """
-
-    PRICE_CHANGE = "PRICE_CHANGE"
-    """
-    A notification type that indicates that you called the Change Subscription Price endpoint.
-    """
-
-    METADATA_UPDATE = "METADATA_UPDATE"
-    """
-    A notification type that indicates you used the Change Subscription Metadata endpoint to change the metadata for a subscription.
-    """
-
-    MIGRATION = "MIGRATION"
-    """
-    A notification type that indicates you used the Migrate Subscription to Advanced Commerce API endpoint.
-    """
-
     RESCIND_CONSENT = "RESCIND_CONSENT"
     """
     A notification type that indicates the parent or guardian has withdrawn consent for a child’s app usage.
+    """
+
+    REVOKE = "REVOKE"
+    """
+    A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing, or through an organization or group, is no longer available.
+    """
+
+    SUBSCRIBED = "SUBSCRIBED"
+    """
+    A notification type that, along with its subtype, indicates that the customer subscribed to an auto-renewable subscription.
+    """
+
+    TEST = "TEST"
+    """
+    A notification type that the App Store server sends when you request it by calling the Request a Test Notification endpoint.
     """
 
     UNCLAIM_SEATS = "UNCLAIM_SEATS"

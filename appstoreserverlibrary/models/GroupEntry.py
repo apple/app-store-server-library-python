@@ -6,7 +6,7 @@ from attr import define
 import attr
 
 from .GroupType import GroupType
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 from .RoleEntry import RoleEntry
 
 @define
@@ -36,7 +36,7 @@ class GroupEntry(AttrsRawValueAware):
     See groupType
     """
 
-    roles: Optional[List[RoleEntry]] = attr.ib(default=None, kw_only=True)
+    roles: Optional[List[RoleEntry]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An optional array of the customer’s roles in this group, one for each of your products that the group provides access to.
 

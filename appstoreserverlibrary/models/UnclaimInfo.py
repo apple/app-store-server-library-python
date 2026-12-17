@@ -7,7 +7,7 @@ from attr import define
 import attr
 
 from .Environment import Environment
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 
 @define
 class UnclaimInfo(AttrsRawValueAware):
@@ -50,7 +50,7 @@ class UnclaimInfo(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreservernotifications/originaltransactionid
     """
 
-    unclaimSeatIds: Optional[List[UUID]] = attr.ib(default=None, kw_only=True)
+    unclaimSeatIds: Optional[List[UUID]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of the identifiers of the seat claims that the App Store unclaimed.
 

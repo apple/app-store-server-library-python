@@ -8,6 +8,7 @@ import attr
 from .AbstractAdvancedCommerceBaseItem import AbstractAdvancedCommerceBaseItem
 from .AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 from .HelperValidationUtils import HelperValidationUtils
+from .LibraryUtility import validate_not_none
 
 @define
 class AdvancedCommerceSubscriptionPriceChangeItem(AbstractAdvancedCommerceBaseItem):
@@ -31,7 +32,7 @@ class AdvancedCommerceSubscriptionPriceChangeItem(AbstractAdvancedCommerceBaseIt
     https://developer.apple.com/documentation/advancedcommerceapi/price
     """
 
-    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(HelperValidationUtils.items_validator, attr.validators.max_len(5))))
+    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(attr.validators.deep_iterable(validate_not_none), attr.validators.and_(attr.validators.min_len(1), attr.validators.max_len(5)))))
     """
     The new volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
 

@@ -6,6 +6,7 @@ from attr import define
 import attr
 
 from .LastTransactionsItem import LastTransactionsItem
+from .LibraryUtility import validate_not_none
 
 @define
 class SubscriptionGroupIdentifierItem:
@@ -22,7 +23,7 @@ class SubscriptionGroupIdentifierItem:
     https://developer.apple.com/documentation/appstoreserverapi/subscriptiongroupidentifier
     """
 
-    lastTransactions: Optional[List[LastTransactionsItem]] = attr.ib(default=None, kw_only=True)
+    lastTransactions: Optional[List[LastTransactionsItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of the most recent App Store-signed transaction information and App Store-signed renewal information for all auto-renewable subscriptions in the subscription group.
 

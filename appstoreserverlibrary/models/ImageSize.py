@@ -15,12 +15,12 @@ class ImageSize(str, Enum, metaclass=AppStoreServerLibraryEnumMeta):
     3840 pixels in width, and from 160 to 2160 pixels in height, inclusive.
     """
 
-    BULLET_POINT = "BULLET_POINT"
-    """
-    1024 x 1024 pixels, to use for bullet points only.
-    """
-
     UNIVERSAL_ASSET = "UNIVERSAL_ASSET"
     """
     5244 x 2950 pixels.
+    """
+
+    BULLET_POINT = "BULLET_POINT"
+    """
+    1024 x 1024 pixels, to use for bullet points only.
     """

@@ -6,6 +6,7 @@ from attr import define
 import attr
 
 from .GroupMemberEntry import GroupMemberEntry
+from .LibraryUtility import validate_not_none
 
 @define
 class GetGroupMembersResponse:
@@ -15,7 +16,7 @@ class GetGroupMembersResponse:
     https://developer.apple.com/documentation/appstoreserverapi/getgroupmembersresponse
     """
 
-    members: Optional[List[GroupMemberEntry]] = attr.ib(default=None, kw_only=True)
+    members: Optional[List[GroupMemberEntry]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of the customers that belong to the group.
 

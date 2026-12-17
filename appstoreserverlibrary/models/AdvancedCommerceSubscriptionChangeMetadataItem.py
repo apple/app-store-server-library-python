@@ -8,6 +8,7 @@ import attr
 from .AdvancedCommerceChangeMetadataBundleItem import AdvancedCommerceChangeMetadataBundleItem
 from .AdvancedCommercePartner import AdvancedCommercePartner
 from .HelperValidationUtils import HelperValidationUtils
+from .LibraryUtility import validate_not_none
 
 @define
 class AdvancedCommerceSubscriptionChangeMetadataItem:
@@ -31,7 +32,7 @@ class AdvancedCommerceSubscriptionChangeMetadataItem:
     https://developer.apple.com/documentation/advancedcommerceapi/sku
     """
 
-    bundleItems: Optional[List[AdvancedCommerceChangeMetadataBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    bundleItems: Optional[List[AdvancedCommerceChangeMetadataBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     https://developer.apple.com/documentation/advancedcommerceapi/changemetadatabundleitem
     """
@@ -50,7 +51,7 @@ class AdvancedCommerceSubscriptionChangeMetadataItem:
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
-    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The identifier and name of a mini app partner associated with a purchase.
 

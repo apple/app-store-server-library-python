@@ -5,6 +5,7 @@ from typing import Optional, List
 from attr import define
 import attr
 
+from .LibraryUtility import validate_not_none
 from .SendAttemptItem import SendAttemptItem
 
 @define
@@ -15,7 +16,7 @@ class NotificationHistoryResponseItem:
     https://developer.apple.com/documentation/appstoreserverapi/notificationhistoryresponseitem
     """
 
-    sendAttempts: Optional[List[SendAttemptItem]] = attr.ib(default=None, kw_only=True)
+    sendAttempts: Optional[List[SendAttemptItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of information the App Store server records for its attempts to send a notification to your server.
 

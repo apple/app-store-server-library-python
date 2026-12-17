@@ -6,7 +6,7 @@ from attr import define
 import attr
 
 from .Environment import Environment
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 from .SubscriptionGroupIdentifierItem import SubscriptionGroupIdentifierItem
 
 @define
@@ -17,7 +17,7 @@ class StatusResponse(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/statusresponse
     """
 
-    data: Optional[List[SubscriptionGroupIdentifierItem]] = attr.ib(default=None, kw_only=True)
+    data: Optional[List[SubscriptionGroupIdentifierItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of information for auto-renewable subscriptions, including App Store-signed transaction information and App Store-signed renewal information.
 

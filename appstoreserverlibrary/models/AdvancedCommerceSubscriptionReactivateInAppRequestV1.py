@@ -8,7 +8,6 @@ import attr
 from .AbstractAdvancedCommerceInAppRequest import AbstractAdvancedCommerceInAppRequest
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
 from .AdvancedCommerceSubscriptionReactivateItem import AdvancedCommerceSubscriptionReactivateItem
-from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
 @define
@@ -43,7 +42,7 @@ class AdvancedCommerceSubscriptionReactivateInAppRequestV1(AbstractAdvancedComme
     https://developer.apple.com/documentation/advancedcommerceapi/transactionid
     """
 
-    items: Optional[List[AdvancedCommerceSubscriptionReactivateItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    items: Optional[List[AdvancedCommerceSubscriptionReactivateItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An item in a subscription to reactivate.
 

@@ -6,6 +6,7 @@ from attr import define
 import attr
 
 from .GetImageListResponseItem import GetImageListResponseItem
+from .LibraryUtility import validate_not_none
 
 @define
 class GetImageListResponse:
@@ -15,7 +16,7 @@ class GetImageListResponse:
     https://developer.apple.com/documentation/retentionmessaging/getimagelistresponse
     """
 
-    imageIdentifiers: Optional[List[GetImageListResponseItem]] = attr.ib(default=None, kw_only=True)
+    imageIdentifiers: Optional[List[GetImageListResponseItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of all image identifiers and their image state.
 

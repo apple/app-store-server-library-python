@@ -12,6 +12,7 @@ from .AdvancedCommercePartner import AdvancedCommercePartner
 from .AdvancedCommercePeriod import AdvancedCommercePeriod
 from .AdvancedCommerceSeatPriceTier import AdvancedCommerceSeatPriceTier
 from .HelperValidationUtils import HelperValidationUtils
+from .LibraryUtility import validate_not_none
 
 @define
 class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
@@ -42,7 +43,7 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
-    bundleItems: Optional[List[AdvancedCommerceBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    bundleItems: Optional[List[AdvancedCommerceBundleItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     https://developer.apple.com/documentation/advancedcommerceapi/bundleitem
     """
@@ -66,7 +67,7 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/offer
     """
 
-    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The identifier and name of a mini app partner associated with a purchase.
 
@@ -75,7 +76,7 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
 
     period: Optional[AdvancedCommercePeriod] = AdvancedCommercePeriod.create_main_attr('rawPeriod', kw_only=True)
     """
-    The duration of a single cycle of an auto-renewable subscription.
+    The renewal period of the item.
 
     https://developer.apple.com/documentation/advancedcommerceapi/period
     """
@@ -99,7 +100,7 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/price
     """
 
-    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(HelperValidationUtils.items_validator, attr.validators.max_len(5))))
+    seatPriceTiers: Optional[List[AdvancedCommerceSeatPriceTier]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(attr.validators.deep_iterable(validate_not_none), attr.validators.and_(attr.validators.min_len(1), attr.validators.max_len(5)))))
     """
     The volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
 
@@ -108,7 +109,7 @@ class AdvancedCommerceSubscriptionCreateItem(AbstractAdvancedCommerceItem):
 
     taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
     """
-    A tax code that applies to a SKU.
+    The tax code for the item.
 
     https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

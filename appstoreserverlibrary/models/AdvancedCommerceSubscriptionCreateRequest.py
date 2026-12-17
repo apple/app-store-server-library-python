@@ -62,7 +62,7 @@ class AdvancedCommerceSubscriptionCreateRequest(AbstractAdvancedCommerceInAppReq
 
     period: Optional[AdvancedCommercePeriod] = AdvancedCommercePeriod.create_main_attr('rawPeriod', kw_only=True)
     """
-    The duration of a single cycle of an auto-renewable subscription.
+    The renewal period of the subscription.
 
     https://developer.apple.com/documentation/advancedcommerceapi/period
     """
@@ -86,7 +86,7 @@ class AdvancedCommerceSubscriptionCreateRequest(AbstractAdvancedCommerceInAppReq
 
     taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
     """
-    A tax code that applies to a SKU.
+    The tax code for the subscription.
 
     https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

@@ -5,7 +5,7 @@ from typing import Optional, List
 from attr import define
 import attr
 
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 from .OrderLookupStatus import OrderLookupStatus
 
 @define
@@ -28,7 +28,7 @@ class OrderLookupResponse(AttrsRawValueAware):
     See status
     """
 
-    signedTransactions: Optional[List[str]] = attr.ib(default=None, kw_only=True)
+    signedTransactions: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of in-app purchase transactions that are part of the order, signed by Apple, in JSON Web Signature format.
 

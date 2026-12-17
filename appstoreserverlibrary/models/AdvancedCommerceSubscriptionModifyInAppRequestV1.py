@@ -12,7 +12,6 @@ from .AdvancedCommerceSubscriptionModifyChangeItemV1 import AdvancedCommerceSubs
 from .AdvancedCommerceSubscriptionModifyDescriptors import AdvancedCommerceSubscriptionModifyDescriptors
 from .AdvancedCommerceSubscriptionModifyPeriodChange import AdvancedCommerceSubscriptionModifyPeriodChange
 from .AdvancedCommerceSubscriptionModifyRemoveItem import AdvancedCommerceSubscriptionModifyRemoveItem
-from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
 @define
@@ -54,14 +53,14 @@ class AdvancedCommerceSubscriptionModifyInAppRequestV1(AbstractAdvancedCommerceI
     https://developer.apple.com/documentation/advancedcommerceapi/transactionid
     """
 
-    addItems: Optional[List[AdvancedCommerceSubscriptionModifyAddItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    addItems: Optional[List[AdvancedCommerceSubscriptionModifyAddItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The data your app provides to add items when it makes changes to an auto-renewable subscription.
 
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyadditem
     """
 
-    changeItems: Optional[List[AdvancedCommerceSubscriptionModifyChangeItemV1]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    changeItems: Optional[List[AdvancedCommerceSubscriptionModifyChangeItemV1]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitemv1
     """
@@ -87,7 +86,7 @@ class AdvancedCommerceSubscriptionModifyInAppRequestV1(AbstractAdvancedCommerceI
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyperiodchange
     """
 
-    removeItems: Optional[List[AdvancedCommerceSubscriptionModifyRemoveItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    removeItems: Optional[List[AdvancedCommerceSubscriptionModifyRemoveItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The data your app provides to remove an item from an auto-renewable subscription.
 

@@ -1592,6 +1592,13 @@ class APIError(IntEnum):
     https://developer.apple.com/documentation/advancedcommerceapi/bundlemigratenotsupportederror
     """
 
+    PRORATED_PRICE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION = 4000301
+    """
+    An error that indicates the request includes a prorated price for a multiseat purchase.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/proratedpricenotallowedformultiseatsubscriptionerror
+    """
+
     UNAUTHORIZED = 4010000
     """
     Unauthorized.
@@ -1809,6 +1816,13 @@ class APIError(IntEnum):
     https://developer.apple.com/documentation/advancedcommerceapi/changepriceofbundleitemnotallowederror
     """
 
+    FORBIDDEN_APP_NOT_BUNDLE_PRINCIPAL_APP = 4030036
+    """
+    An error that indicates the requesting app isn’t the principal app of the subscription bundle or suite.
+
+    https://developer.apple.com/documentation/retentionmessaging/forbiddenappnotbundleprincipalapperror
+    """
+
     SUBSCRIPTION_ALREADY_CANCELLED = 4030037
     """
     The subscription has already been cancelled.
@@ -1828,6 +1842,20 @@ class APIError(IntEnum):
     The subscription is part of a bundle and can't have its metadata changed individually; change the metadata using the bundle transaction ID instead.
 
     https://developer.apple.com/documentation/advancedcommerceapi/changemetadataofbundleitemnotallowederror
+    """
+
+    MODIFY_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030041
+    """
+    An error that indicates the request modifies an individual item of a bundle.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/modifyofbundleitemnotallowederror
+    """
+
+    MIGRATION_INVITATION_MODE_CHANGE_NOT_ALLOWED = 4030042
+    """
+    An error that indicates the migration would change how the group subscription’s invitations are hosted.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/migrationinvitationmodechangenotallowederror
     """
 
     NOT_FOUND = 4040000

@@ -496,6 +496,26 @@ class APIModels(unittest.TestCase):
         self.assertEqual(100000, request.consumptionPercentage)
         request.consumptionPercentage = None
 
+    def test_no_list_holds_a_none_element(self):
+        from appstoreserverlibrary.models.HistoryResponse import HistoryResponse
+        from appstoreserverlibrary.models.MassExtendRenewalDateRequest import MassExtendRenewalDateRequest
+        from appstoreserverlibrary.models.ExtendReasonCode import ExtendReasonCode
+        # built, assigned and decoded
+        with self.assertRaises(ValueError):
+            HistoryResponse(signedTransactions=["a", None])
+        response = HistoryResponse(signedTransactions=["a"])
+        with self.assertRaises(ValueError):
+            response.signedTransactions = [None]
+        self.assertEqual(["a"], response.signedTransactions)
+        converter = _get_cattrs_converter(HistoryResponse)
+        with self.assertRaises(ClassValidationError):
+            converter.structure({"signedTransactions": ["a", None]}, HistoryResponse)
+        self.assertEqual(["a"], converter.structure({"signedTransactions": ["a"]}, HistoryResponse).signedTransactions)
+        self.assertIsNone(HistoryResponse().signedTransactions)
+        # a list with a per-element limit: None is rejected before the length check
+        with self.assertRaises(ValueError):
+            MassExtendRenewalDateRequest(requestIdentifier="id", extendByDays=1, extendReasonCode=ExtendReasonCode.UNDECLARED, productId="p", storefrontCountryCodes=["USA", None])
+
 
 if __name__ == '__main__':
     unittest.main()

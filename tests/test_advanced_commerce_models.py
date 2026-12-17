@@ -286,9 +286,11 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
                 AdvancedCommerceSubscriptionCreateRequestV1(requestInfo=request_info, currency="USD", descriptors=descriptors, items=invalid_items, taxCode="taxCode", period=AdvancedCommercePeriod.P1M)
             with self.assertRaises(ValueError):
                 AdvancedCommerceSubscriptionPriceChangeRequestV1(requestInfo=request_info, items=invalid_items)
-        for invalid_items in [[], [None]]:
+        # an optional list may be empty (only a required list must be non-empty); no list takes a None element
+        for invalid_items in [[None], [AdvancedCommerceSubscriptionModifyRemoveItem(SKU="sku"), None]]:
             with self.assertRaises(ValueError):
                 AdvancedCommerceSubscriptionModifyInAppRequestV1(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True, removeItems=invalid_items)
+        self.assertEqual([], AdvancedCommerceSubscriptionModifyInAppRequestV1(requestInfo=request_info, transactionId="transactionId", retainBillingCycle=True, removeItems=[]).removeItems)
 
         AdvancedCommerceSubscriptionCreateRequestV1(requestInfo=request_info, currency="USD", descriptors=descriptors, items=[create_item], taxCode="taxCode", period=AdvancedCommercePeriod.P1M)
         AdvancedCommerceSubscriptionPriceChangeRequestV1(requestInfo=request_info, items=[AdvancedCommerceSubscriptionPriceChangeItemV1(SKU="sku", price=1000)])
@@ -300,14 +302,17 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
     def test_reactivate_request_items_are_validated(self):
         request_info = AdvancedCommerceRequestInfo(requestReferenceId=UUID("550e8400-e29b-41d4-a716-446655440000"))
         item = AdvancedCommerceSubscriptionReactivateItem(SKU="sku")
-        for invalid_items in [[], [None], [item, None]]:
+        for invalid_items in [[None], [item, None]]:
             with self.assertRaises(ValueError):
                 AdvancedCommerceSubscriptionReactivateInAppRequestV1(requestInfo=request_info, transactionId="transactionId", items=invalid_items)
 
         reactivate_request = AdvancedCommerceSubscriptionReactivateInAppRequestV1(requestInfo=request_info, transactionId="transactionId")
         self.assertIsNone(reactivate_request.items)
+        # optional: an empty list is allowed, a None element is not (also on assignment)
+        reactivate_request.items = []
+        self.assertEqual([], reactivate_request.items)
         with self.assertRaises(ValueError):
-            reactivate_request.items = []
+            reactivate_request.items = [None]
 
         reactivate_request = AdvancedCommerceSubscriptionReactivateInAppRequestV1(requestInfo=request_info, transactionId="transactionId", items=[item])
         self.assertEqual([item], reactivate_request.items)
@@ -470,11 +475,12 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
             AdvancedCommerceSubscriptionRevokeRequest(requestInfo=AdvancedCommerceRequestInfo(requestReferenceId=UUID("550e8400-e29b-41d4-a716-446655440004")),
                                                       refundRiskingPreference=True, refundReason=AdvancedCommerceRefundReason.LEGAL, refundType=AdvancedCommerceRefundType.FULL, revokeSeatQuantity=0)
 
-    def test_advanced_commerce_migrate_bundle_items_limits_are_validated(self):
+    def test_advanced_commerce_migrate_bundle_items_are_validated(self):
         bundle_item = AdvancedCommerceMigrateBundleItem(SKU="sku", description="description", displayName="display name", price=1000)
-        for count in (2, 15):
+        # the published pages give bundleItems no item count: any number of items, none None
+        for count in (0, 1, 2, 15, 16):
             self.assertEqual(count, len(AdvancedCommerceSubscriptionMigrateItem(SKU="sku", description="description", displayName="display name", bundleItems=[bundle_item] * count).bundleItems))
-        for invalid in ([], [bundle_item], [bundle_item] * 16, [bundle_item, None]):
+        for invalid in ([None], [bundle_item, None]):
             with self.subTest(count=len(invalid)), self.assertRaises(ValueError):
                 AdvancedCommerceSubscriptionMigrateItem(SKU="sku", description="description", displayName="display name", bundleItems=invalid)
 
@@ -1210,7 +1216,7 @@ class AdvancedCommerceModelsTest(unittest.TestCase):
 
     def test_concrete_types_keep_the_inherited_attribute_order(self):
         expected = {
-            AdvancedCommerceOneTimeChargeItem: ['SKU', 'description', 'displayName', 'price', 'partners', 'taxCode'],
+            AdvancedCommerceOneTimeChargeItem: ['SKU', 'description', 'displayName', 'price', 'taxCode', 'partners'],
             AdvancedCommerceOneTimeChargeItemV1: ['SKU', 'description', 'displayName', 'price', 'partners'],
             AdvancedCommerceSubscriptionCreateItem: ['SKU', 'description', 'displayName', 'bundleItems', 'finalQuantity', 'isUnbundleable', 'offer', 'partners', 'period', 'previousTransactionId', 'price', 'seatPriceTiers', 'taxCode'],
             AdvancedCommerceSubscriptionCreateItemV1: ['SKU', 'description', 'displayName', 'offer', 'partners', 'price'],

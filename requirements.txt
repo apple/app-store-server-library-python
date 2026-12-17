@@ -5,4 +5,4 @@ cryptography >= 43.0.0
 pyOpenSSL >= 23.1.1
 asn1==3.3.0
 cattrs >= 23.1.2
-httpx==0.28.1
+httpx==0.29.0

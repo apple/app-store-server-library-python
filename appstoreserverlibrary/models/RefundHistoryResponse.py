@@ -5,6 +5,8 @@ from typing import Optional, List
 from attr import define
 import attr
 
+from .LibraryUtility import validate_not_none
+
 @define
 class RefundHistoryResponse:
     """
@@ -27,7 +29,7 @@ class RefundHistoryResponse:
     https://developer.apple.com/documentation/appstoreserverapi/revision
     """
 
-    signedTransactions: Optional[List[str]] = attr.ib(default=None, kw_only=True)
+    signedTransactions: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     A list of up to 20 JWS transactions, or an empty array if the customer hasn’t received any refunds in your app.
 

@@ -61,7 +61,7 @@ class AdvancedCommerceSubscriptionMigrateRequest(AdvancedCommerceRequest):
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
-    renewalItems: Optional[List[AdvancedCommerceSubscriptionMigrateItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    renewalItems: Optional[List[AdvancedCommerceSubscriptionMigrateItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An optional array of subscription items that represents the items that renew at the next renewal period, if they differ from items.
 

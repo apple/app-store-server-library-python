@@ -52,7 +52,7 @@ class AdvancedCommerceSubscriptionModifyAddItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/offerv1
     """
 
-    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The identifier and name of a mini app partner associated with a purchase.
 

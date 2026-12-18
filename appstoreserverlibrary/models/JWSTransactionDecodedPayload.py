@@ -74,6 +74,34 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
     See billingPlanType
     """
 
+    bundleOriginalTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The transaction identifier of the original purchase of the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid
+    """
+
+    bundleProductId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The product identifier of the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundleproductid
+    """
+
+    bundleSubscriptionGroupIdentifier: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The subscription group identifier of the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier
+    """
+
+    bundleTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The unique identifier of the transaction for the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid
+    """
+
     currency: Optional[str] = attr.ib(default=None, kw_only=True)
     """
     The three-letter ISO 4217 currency code associated with the price parameter.
@@ -187,9 +215,9 @@ class JWSTransactionDecodedPayload(AttrsRawValueAware):
 
     previousOriginalTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
     """
-    The subscription’s original transaction identifier, before you migrated the subscription.
+    The previous subscription’s original transaction identifier from before it migrated to the current subscription group.
 
-    https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid
+    https://developer.apple.com/documentation/appstoreserverapi/previousoriginaltransactionid
     """
 
     price: Optional[int] = attr.ib(default=None, kw_only=True)

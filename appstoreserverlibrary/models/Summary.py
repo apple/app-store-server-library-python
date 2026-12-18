@@ -7,7 +7,7 @@ from attr import define
 import attr
 
 from .Environment import Environment
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 
 @define
 class Summary(AttrsRawValueAware):
@@ -57,7 +57,7 @@ class Summary(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreservernotifications/productid
     """
 
-    storefrontCountryCodes: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(attr.validators.max_len(3))))
+    storefrontCountryCodes: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(attr.validators.deep_iterable(validate_not_none), attr.validators.deep_iterable(attr.validators.max_len(3)))))
     """
     A list of country codes that limits the App Store’s attempt to apply the subscription-renewal-date extension.
 

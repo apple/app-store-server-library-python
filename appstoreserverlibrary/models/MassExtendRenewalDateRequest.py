@@ -49,7 +49,7 @@ class MassExtendRenewalDateRequest(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/productid
     """
 
-    storefrontCountryCodes: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(attr.validators.max_len(3))))
+    storefrontCountryCodes: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(attr.validators.deep_iterable(validate_not_none), attr.validators.deep_iterable(attr.validators.max_len(3)))))
     """
     A list of storefront country codes you provide to limit the storefronts that are eligible to receive the subscription-renewal-date extension.
 

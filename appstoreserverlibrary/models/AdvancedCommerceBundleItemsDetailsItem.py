@@ -22,7 +22,7 @@ class AdvancedCommerceBundleItemsDetailsItem:
     https://developer.apple.com/documentation/advancedcommerceapi/sku
     """
 
-    bundleItems: List[AdvancedCommerceBundleItemsDetailsBundleItem] = attr.ib(kw_only=True, validator=validate_not_none)
+    bundleItems: List[AdvancedCommerceBundleItemsDetailsBundleItem] = attr.ib(kw_only=True, validator=[validate_not_none, attr.validators.deep_iterable(validate_not_none)])
     """
     https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsdetailsbundleitem
     """

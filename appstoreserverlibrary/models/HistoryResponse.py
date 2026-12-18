@@ -6,7 +6,7 @@ from attr import define
 import attr
 
 from .Environment import Environment
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 
 @define
 class HistoryResponse(AttrsRawValueAware):
@@ -56,7 +56,7 @@ class HistoryResponse(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/revision
     """
 
-    signedTransactions: Optional[List[str]] = attr.ib(default=None, kw_only=True)
+    signedTransactions: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of in-app purchase transactions for the customer, signed by Apple, in JSON Web Signature (JWS) format.
 

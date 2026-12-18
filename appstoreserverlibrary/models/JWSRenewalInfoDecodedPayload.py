@@ -10,7 +10,7 @@ from .AdvancedCommerceRenewalInfo import AdvancedCommerceRenewalInfo
 from .AutoRenewStatus import AutoRenewStatus
 from .Environment import Environment
 from .ExpirationIntent import ExpirationIntent
-from .LibraryUtility import AttrsRawValueAware
+from .LibraryUtility import AttrsRawValueAware, validate_not_none
 from .OfferDiscountType import OfferDiscountType
 from .OfferType import OfferType
 from .PriceIncreaseStatus import PriceIncreaseStatus
@@ -59,6 +59,34 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     See autoRenewStatus
     """
 
+    bundleOriginalTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The transaction identifier of the original purchase of the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid
+    """
+
+    bundleProductId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The product identifier of the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundleproductid
+    """
+
+    bundleSubscriptionGroupIdentifier: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The subscription group identifier of the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier
+    """
+
+    bundleTransactionId: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The unique identifier of the transaction for the bundle that includes this product.
+
+    https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid
+    """
+
     currency: Optional[str] = attr.ib(default=None, kw_only=True)
     """
     The currency code for the renewalPrice of the subscription.
@@ -73,7 +101,7 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo
     """
 
-    eligibleWinBackOfferIds: Optional[List[str]] = attr.ib(default=None, kw_only=True)
+    eligibleWinBackOfferIds: Optional[List[str]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The list of win-back offer IDs that the customer is eligible for.
 
@@ -234,6 +262,13 @@ class JWSRenewalInfoDecodedPayload(AttrsRawValueAware):
     The UNIX time, in milliseconds, that the App Store signed the JSON Web Signature (JWS) data.
 
     https://developer.apple.com/documentation/appstoreserverapi/signeddate
+    """
+
+    willUnbundle: Optional[bool] = attr.ib(default=None, kw_only=True)
+    """
+    A Boolean value that indicates the bundle doesn’t renew at the next renewal date, and the standalone subscription your app contributes to the bundle begins or resumes instead.
+
+    https://developer.apple.com/documentation/appstoreserverapi/willunbundle
     """
 
     advancedCommerceInfo: Optional[AdvancedCommerceRenewalInfo] = attr.ib(default=None, kw_only=True)

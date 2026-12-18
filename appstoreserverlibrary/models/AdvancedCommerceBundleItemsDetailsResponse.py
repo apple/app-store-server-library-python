@@ -14,7 +14,7 @@ class AdvancedCommerceBundleItemsDetailsResponse:
     https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsdetailsresponse
     """
 
-    items: List[AdvancedCommerceBundleItemsDetailsItem] = attr.ib(kw_only=True, validator=validate_not_none)
+    items: List[AdvancedCommerceBundleItemsDetailsItem] = attr.ib(kw_only=True, validator=[validate_not_none, attr.validators.deep_iterable(validate_not_none)])
     """
     https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsdetailsitem
     """

@@ -5,6 +5,7 @@ from typing import Optional, List
 from attr import define
 import attr
 
+from .LibraryUtility import validate_not_none
 from .NotificationHistoryResponseItem import NotificationHistoryResponseItem
 
 @define
@@ -15,7 +16,7 @@ class NotificationHistoryResponse:
     https://developer.apple.com/documentation/appstoreserverapi/notificationhistoryresponse
     """
 
-    notificationHistory: Optional[List[NotificationHistoryResponseItem]] = attr.ib(default=None, kw_only=True)
+    notificationHistory: Optional[List[NotificationHistoryResponseItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     An array of App Store Server Notifications history records.
 

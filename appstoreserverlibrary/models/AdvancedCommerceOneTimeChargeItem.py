@@ -46,16 +46,16 @@ class AdvancedCommerceOneTimeChargeItem(AbstractAdvancedCommerceItem):
     https://developer.apple.com/documentation/advancedcommerceapi/price
     """
 
-    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
+    """
+    The tax code for the item.
+
+    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
+    """
+
+    partners: Optional[List[AdvancedCommercePartner]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The identifier and name of a mini app partner associated with a purchase.
 
     https://developer.apple.com/documentation/advancedcommerceapi/partner
-    """
-
-    taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
-    """
-    A tax code that applies to a SKU.
-
-    https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

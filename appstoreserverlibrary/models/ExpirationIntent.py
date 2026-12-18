@@ -34,3 +34,8 @@ class ExpirationIntent(IntEnum, metaclass=AppStoreServerLibraryEnumMeta):
     """
     The subscription expired for some other reason.
     """
+
+    LEFT_SUBSCRIPTION_BUNDLE = 6
+    """
+    The customer left the subscription bundle that includes this product, and the subscription renews as a standalone subscription.
+    """

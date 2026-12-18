@@ -9,7 +9,6 @@ from .AdvancedCommerceRequest import AdvancedCommerceRequest
 from .AdvancedCommerceRequestInfo import AdvancedCommerceRequestInfo
 from .AdvancedCommerceSubscriptionChangeMetadataDescriptors import AdvancedCommerceSubscriptionChangeMetadataDescriptors
 from .AdvancedCommerceSubscriptionChangeMetadataItemV1 import AdvancedCommerceSubscriptionChangeMetadataItemV1
-from .HelperValidationUtils import HelperValidationUtils
 from .LibraryUtility import validate_not_none
 
 @define
@@ -32,7 +31,7 @@ class AdvancedCommerceSubscriptionChangeMetadataRequestV1(AdvancedCommerceReques
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionchangemetadatadescriptors
     """
 
-    items: Optional[List[AdvancedCommerceSubscriptionChangeMetadataItemV1]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    items: Optional[List[AdvancedCommerceSubscriptionChangeMetadataItemV1]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     https://developer.apple.com/documentation/advancedcommerceapi/subscriptionchangemetadataitemv1
     """

@@ -46,7 +46,7 @@ class AdvancedCommerceSubscriptionChangeMetadataRequest(AdvancedCommerceRequest)
     https://developer.apple.com/documentation/advancedcommerceapi/displayname
     """
 
-    items: Optional[List[AdvancedCommerceSubscriptionChangeMetadataItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(HelperValidationUtils.items_validator))
+    items: Optional[List[AdvancedCommerceSubscriptionChangeMetadataItem]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.deep_iterable(validate_not_none)))
     """
     The metadata to change for an item, specifically its SKU, description, and display name.
 

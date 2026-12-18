@@ -14,7 +14,7 @@ class AdvancedCommerceTransactionsResponse:
     https://developer.apple.com/documentation/advancedcommerceapi/transactionsresponse
     """
 
-    transactions: List[AdvancedCommerceTransaction] = attr.ib(kw_only=True, validator=validate_not_none)
+    transactions: List[AdvancedCommerceTransaction] = attr.ib(kw_only=True, validator=[validate_not_none, attr.validators.deep_iterable(validate_not_none)])
     """
     https://developer.apple.com/documentation/advancedcommerceapi/transaction
     """

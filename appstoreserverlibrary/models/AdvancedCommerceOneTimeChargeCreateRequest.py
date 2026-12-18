@@ -49,7 +49,7 @@ class AdvancedCommerceOneTimeChargeCreateRequest(AbstractAdvancedCommerceInAppRe
 
     items: List[AdvancedCommerceOneTimeChargeItem] = attr.ib(kw_only=True, validator=HelperValidationUtils.items_validator)
     """
-    The details of a one-time charge product, including its display name, price, SKU, and metadata.
+    The details of the products for purchase.
 
     https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem
     """
@@ -63,7 +63,7 @@ class AdvancedCommerceOneTimeChargeCreateRequest(AbstractAdvancedCommerceInAppRe
 
     taxCode: Optional[str] = attr.ib(default=None, kw_only=True)
     """
-    The tax code for this product.
+    The tax code for the products.
 
     https://developer.apple.com/documentation/advancedcommerceapi/taxcode
     """

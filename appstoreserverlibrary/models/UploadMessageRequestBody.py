@@ -39,7 +39,7 @@ class UploadMessageRequestBody(AttrsRawValueAware):
     https://developer.apple.com/documentation/retentionmessaging/uploadmessageimage
     """
 
-    bulletPoints: Optional[List[BulletPoint]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.max_len(5)))
+    bulletPoints: Optional[List[BulletPoint]] = attr.ib(default=None, kw_only=True, validator=attr.validators.optional(attr.validators.and_(attr.validators.deep_iterable(validate_not_none), attr.validators.max_len(5))))
     """
     An optional array of up to five bullet points.
 

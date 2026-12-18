@@ -1,5 +1,24 @@
 # Changelog
 
+## Version 4.0.0
+- Add URLs to the package metadata [https://github.com/apple/app-store-server-library-python/pull/193] from @Tenzer
+- Add the Retry-After header value to API exceptions [https://github.com/apple/app-store-server-library-python/pull/211]
+- Incorporate changes for App Store Server Notifications v2.17 [https://github.com/apple/app-store-server-library-python/pull/210]
+- Add Advanced Commerce API client calls [https://github.com/apple/app-store-server-library-python/pull/213]
+- Incorporate changes for App Store Server API v1.22, and align the models with the documentation [https://github.com/apple/app-store-server-library-python/pull/218]
+  - Fields the documentation marks as required are now required: omitting one raises TypeError, None raises ValueError, and decoding fails when a required field is missing or null, which is a breaking change
+  - Model constructors take keyword arguments only, which is a breaking change
+  - The deprecated *_ERROR aliases of APIError and the unused FirstSendAttemptResult are removed, which is a breaking change
+  - UUID fields such as appAccountToken and PerformanceTestResponse.requestId are typed uuid.UUID, and get_performance_test_results takes a UUID, which is a breaking change
+  - Documented limits are checked when a request is built and when a response is decoded
+  - ReceiptUtility raises ValueError for a malformed transaction receipt instead of returning None
+  - Path parameters are percent-encoded, and an empty, "." or ".." value is rejected before the request is sent
+- Incorporate changes for App Store Server API v1.23 through v1.25, Advanced Commerce API v1.3 and Retention Messaging API v1.6 [https://github.com/apple/app-store-server-library-python/pull/223] from @riyazpanjwani
+  - The Advanced Commerce API models use the V2 shapes under their existing names, the V1 shapes are new ...V1 types, and the V1 client calls are new ..._v1 methods, which is a breaking change
+- Incorporate changes for App Store Server API v1.26, Retention Messaging API v1.7 and new Advanced Commerce API error codes [https://github.com/apple/app-store-server-library-python/pull/225]
+  - Optional lists may be empty, and lists reject None elements
+  - Enum members follow the order of the documentation in ImageSize, NotificationTypeV2, RevocationReason, SendAttemptResult and Subtype
+
 ## Version 3.1.2
 - Support validity with SKEW checking with cryptography 43 methods [https://github.com/apple/app-store-server-library-python/pull/197]
 

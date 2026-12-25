@@ -23,13 +23,17 @@ class TestInAppRequest(AdvancedCommerceInAppRequest):
     test_value: str
 
 class JWSSignatureCreatorTest(unittest.TestCase):
+    def _verify_signature(self, signature, signing_key, audience):
+        public_key = serialization.load_pem_private_key(signing_key, password=None).public_key()
+        return jwt.decode(signature, public_key, algorithms=['ES256'], audience=audience)
+
     def test_promotional_offer_signature_creator(self):
         signing_key = read_data_from_binary_file('tests/resources/certs/testSigningKey.p8')
         signature_creator = PromotionalOfferV2SignatureCreator(signing_key, 'keyId', 'issuerId', 'bundleId')
         signature = signature_creator.create_signature("productId", "offerIdentifier", "transactionId")
         self.assertIsNotNone(signature)
         headers = jwt.get_unverified_header(signature)
-        payload = jwt.decode(signature, options={"verify_signature": False})
+        payload = self._verify_signature(signature, signing_key, 'promotional-offer')
 
         # Header
         self.assertEqual("JWT", headers["typ"])
@@ -50,14 +54,14 @@ class JWSSignatureCreatorTest(unittest.TestCase):
         signing_key = read_data_from_binary_file('tests/resources/certs/testSigningKey.p8')
         signature_creator = PromotionalOfferV2SignatureCreator(signing_key, 'keyId', 'issuerId', 'bundleId')
         signature = signature_creator.create_signature("productId", "offerIdentifier", None)
-        payload = jwt.decode(signature, options={"verify_signature": False})
+        payload = self._verify_signature(signature, signing_key, 'promotional-offer')
         self.assertFalse('transactionId' in payload)
 
     def test_promotional_offer_signature_creator_transaction_id_omitted(self):
         signing_key = read_data_from_binary_file('tests/resources/certs/testSigningKey.p8')
         signature_creator = PromotionalOfferV2SignatureCreator(signing_key, 'keyId', 'issuerId', 'bundleId')
         signature = signature_creator.create_signature("productId", "offerIdentifier")
-        payload = jwt.decode(signature, options={"verify_signature": False})
+        payload = self._verify_signature(signature, signing_key, 'promotional-offer')
         self.assertEqual('productId', payload['productId'])
         self.assertEqual('offerIdentifier', payload['offerIdentifier'])
         self.assertFalse('transactionId' in payload)
@@ -80,7 +84,7 @@ class JWSSignatureCreatorTest(unittest.TestCase):
         signature = signature_creator.create_signature("productId", True, "transactionId")
         self.assertIsNotNone(signature)
         headers = jwt.get_unverified_header(signature)
-        payload = jwt.decode(signature, options={"verify_signature": False})
+        payload = self._verify_signature(signature, signing_key, 'introductory-offer-eligibility')
 
         # Header
         self.assertEqual("JWT", headers["typ"])
@@ -122,7 +126,7 @@ class JWSSignatureCreatorTest(unittest.TestCase):
         signature = signature_creator.create_signature(request)
         self.assertIsNotNone(signature)
         headers = jwt.get_unverified_header(signature)
-        payload = jwt.decode(signature, options={"verify_signature": False})
+        payload = self._verify_signature(signature, signing_key, 'advanced-commerce-api')
 
         # Header
         self.assertEqual("JWT", headers["typ"])
@@ -157,8 +161,7 @@ class JWSSignatureCreatorTest(unittest.TestCase):
             currency="USD"
         )
         signature = signature_creator.create_signature(request)
-        public_key = serialization.load_pem_private_key(signing_key, password=None).public_key()
-        payload = jwt.decode(signature, public_key, algorithms=['ES256'], audience='advanced-commerce-api')
+        payload = self._verify_signature(signature, signing_key, 'advanced-commerce-api')
         self.assertEqual('advanced-commerce-api', payload['aud'])
         decode_json = json.loads(base64.b64decode(payload['request']).decode('utf-8'))
         self.assertEqual({
@@ -197,8 +200,7 @@ class JWSSignatureCreatorTest(unittest.TestCase):
             currency="USD"
         )
         signature = signature_creator.create_signature(request)
-        public_key = serialization.load_pem_private_key(signing_key, password=None).public_key()
-        payload = jwt.decode(signature, public_key, algorithms=['ES256'], audience='advanced-commerce-api')
+        payload = self._verify_signature(signature, signing_key, 'advanced-commerce-api')
         self.assertEqual('advanced-commerce-api', payload['aud'])
         decode_json = json.loads(base64.b64decode(payload['request']).decode('utf-8'))
         self.assertEqual({
